@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 5,
+  "turn": 3,
+  "side": 0,
+  "selectedUnitId": 1,
+  "map": {
+    "width": 24,
+    "height": 24,
+    "depth": 1
+  },
+  "units": [
+    {
+      "id": 1,
+      "faction": 0,
+      "originalFaction": 0,
+      "position": [
+        7,
+        8,
+        0
+      ],
+      "name": "Synthetic Soldier 1",
+      "health": 37,
+      "timeUnits": 50,
+      "kneeled": false,
+      "activeHand": "STR_RIGHT_HAND",
+      "hands": {
+        "right": {
+          "itemType": "STR_RIFLE",
+          "battleType": 1
+        },
+        "left": null
+      },
+      "inventory": [],
+      "condition": {
+        "energy": 48,
+        "maxEnergy": 60,
+        "morale": 35,
+        "stunLevel": 0,
+        "alive": true,
+        "conscious": true,
+        "engineStatus": "standing",
+        "engineStatusId": 0,
+        "floating": false,
+        "movementTypeId": 0,
+        "movementType": "walk"
+      }
+    },
+    {
+      "id": 3,
+      "faction": 1,
+      "originalFaction": 0,
+      "position": [
+        8,
+        9,
+        0
+      ],
+      "kneeled": false,
+      "facing": {
+        "direction": 2,
+        "label": "east",
+        "vector": {
+          "dx": 1,
+          "dy": 0
+        }
+      }
+    },
+    {
+      "id": 1000007,
+      "faction": 1,
+      "originalFaction": 1,
+      "position": [
+        18,
+        15,
+        0
+      ],
+      "kneeled": false,
+      "facing": {
+        "direction": 2,
+        "label": "east",
+        "vector": {
+          "dx": 1,
+          "dy": 0
+        }
+      }
+    }
+  ],
+  "eventLog": {
+    "sessionId": "22222222222222222222222222222222",
+    "oldestSeq": 0,
+    "latestSeq": 0,
+    "droppedCount": 0,
+    "events": []
+  },
+  "perceptionLog": {
+    "sessionId": "22222222222222222222222222222222",
+    "oldestSeq": 0,
+    "latestSeq": 0,
+    "droppedCount": 0,
+    "events": []
+  },
+  "terrain": {
+    "memoryNote": "Synthetic visible floor cells.",
+    "tiles": [
+      {
+        "p": [
+          7,
+          8,
+          0
+        ],
+        "disc": 7,
+        "inLos": true,
+        "body": {
+          "noFloor": false,
+          "elev": 0,
+          "walkF": 4
+        }
+      },
+      {
+        "p": [
+          8,
+          9,
+          0
+        ],
+        "disc": 7,
+        "inLos": true,
+        "body": {
+          "noFloor": false,
+          "elev": 0,
+          "walkF": 4
+        }
+      },
+      {
+        "p": [
+          18,
+          15,
+          0
+        ],
+        "disc": 7,
+        "inLos": true,
+        "body": {
+          "noFloor": false,
+          "elev": 0,
+          "walkF": 4
+        }
+      }
+    ]
+  }
+}

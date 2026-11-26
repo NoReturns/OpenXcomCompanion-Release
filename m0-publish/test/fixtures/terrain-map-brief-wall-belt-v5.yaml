@@ -1,0 +1,1019 @@
+# Synthetic floor and north-edge fixture for map rendering and relay sizing.
+schemaVersion: 5
+turn: 3
+side: 0
+selectedUnitId: 1
+missionContext:
+  schemaVersion: 1
+  missionType: STR_TERROR_SITE
+  missionClass: terror
+map: {width: 40, height: 40, depth: 1}
+terrain:
+  memoryNote: Synthetic house floor and structural wall belt.
+  tiles:
+    - p: [9, 21, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [10, 21, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [11, 21, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [12, 21, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [13, 21, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [14, 21, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [15, 21, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [16, 21, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [17, 21, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [18, 21, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [19, 21, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [20, 21, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [21, 21, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [22, 21, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [23, 21, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [24, 21, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [9, 22, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [10, 22, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [11, 22, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [12, 22, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [13, 22, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [14, 22, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [15, 22, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [16, 22, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [17, 22, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [18, 22, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [19, 22, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [20, 22, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [21, 22, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [22, 22, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [23, 22, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [24, 22, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [9, 23, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [10, 23, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [11, 23, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [12, 23, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [13, 23, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [14, 23, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [15, 23, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [16, 23, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [17, 23, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [18, 23, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [19, 23, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [20, 23, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [21, 23, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [22, 23, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [23, 23, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [24, 23, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [9, 24, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [10, 24, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [11, 24, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [12, 24, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [13, 24, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [14, 24, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [15, 24, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [16, 24, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [17, 24, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [18, 24, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [19, 24, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [20, 24, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [21, 24, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [22, 24, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [23, 24, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [24, 24, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [9, 25, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [10, 25, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [11, 25, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [12, 25, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [13, 25, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [14, 25, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [15, 25, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [16, 25, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [17, 25, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [18, 25, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [19, 25, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [20, 25, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [21, 25, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [22, 25, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [23, 25, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [24, 25, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [9, 26, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [10, 26, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [11, 26, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [12, 26, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [13, 26, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [14, 26, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [15, 26, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [16, 26, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [17, 26, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [18, 26, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [19, 26, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [20, 26, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [21, 26, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [22, 26, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [23, 26, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [24, 26, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [9, 27, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [10, 27, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [11, 27, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [12, 27, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [13, 27, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+      north: {walk: 255, blockSight: true}
+    - p: [14, 27, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+      north: {walk: 8, blockSight: false}
+    - p: [15, 27, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+      north: {walk: 255, blockSight: true}
+    - p: [16, 27, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [17, 27, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [18, 27, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [19, 27, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [20, 27, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [21, 27, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [22, 27, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [23, 27, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [24, 27, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [9, 28, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [10, 28, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [11, 28, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [12, 28, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [13, 28, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [14, 28, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [15, 28, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [16, 28, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [17, 28, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [18, 28, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [19, 28, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [20, 28, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [21, 28, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [22, 28, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [23, 28, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [24, 28, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [9, 29, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [10, 29, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [11, 29, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [12, 29, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [13, 29, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [14, 29, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [15, 29, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+      north: {walk: 8, blockSight: false}
+    - p: [16, 29, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [17, 29, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [18, 29, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [19, 29, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [20, 29, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [21, 29, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [22, 29, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [23, 29, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [24, 29, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [9, 30, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [10, 30, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [11, 30, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [12, 30, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [13, 30, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [14, 30, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [15, 30, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [16, 30, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [17, 30, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [18, 30, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [19, 30, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [20, 30, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [21, 30, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [22, 30, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [23, 30, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [24, 30, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [9, 31, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [10, 31, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [11, 31, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [12, 31, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [13, 31, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [14, 31, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [15, 31, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [16, 31, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [17, 31, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [18, 31, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [19, 31, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [20, 31, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [21, 31, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [22, 31, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [23, 31, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [24, 31, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [9, 32, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [10, 32, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [11, 32, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [12, 32, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [13, 32, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [14, 32, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [15, 32, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [16, 32, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [17, 32, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [18, 32, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [19, 32, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [20, 32, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [21, 32, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [22, 32, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [23, 32, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [24, 32, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [9, 33, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [10, 33, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [11, 33, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [12, 33, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [13, 33, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [14, 33, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [15, 33, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [16, 33, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [17, 33, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [18, 33, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [19, 33, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [20, 33, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [21, 33, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [22, 33, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [23, 33, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [24, 33, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [9, 34, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [10, 34, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [11, 34, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [12, 34, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [13, 34, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [14, 34, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [15, 34, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [16, 34, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [17, 34, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [18, 34, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [19, 34, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [20, 34, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [21, 34, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [22, 34, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [23, 34, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [24, 34, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [9, 35, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [10, 35, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [11, 35, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [12, 35, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [13, 35, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [14, 35, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [15, 35, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [16, 35, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [17, 35, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [18, 35, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [19, 35, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [20, 35, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [21, 35, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [22, 35, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [23, 35, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+    - p: [24, 35, 0]
+      disc: 7
+      inLos: true
+      body: {noFloor: false, elev: 0, walkF: 4}
+units:
+  - id: 1
+    faction: 0
+    originalFaction: 0
+    position:
+      - 14
+      - 30
+      - 0
+    name: Synthetic Scout
+    health: 40
+    timeUnits: 50
+    kneeled: false
+    activeHand: STR_RIGHT_HAND
+    hands:
+      right:
+        itemType: STR_RIFLE
+        battleType: 1
+      left: null
+    inventory: []
+  - id: 1000001
+    faction: 1
+    originalFaction: 1
+    position:
+      - 19
+      - 23
+      - 0
+eventLog:
+  sessionId: bd81925b0c97800e7c6cbad57d6f73da
+  oldestSeq: 1
+  latestSeq: 1
+  droppedCount: 0
+  events:
+    - seq: 1
+      type: weapon_fired
+      turn: 3
+      actorUnitId: 1
+      weaponItemType: STR_RIFLE
+      actionType: snap
+      target:
+        x: 19
+        y: 23
+        z: 0
