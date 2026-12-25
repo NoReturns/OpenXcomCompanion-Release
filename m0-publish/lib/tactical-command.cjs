@@ -3222,6 +3222,7 @@ function validateTacticalCommandAgainstSnapshotFile(
 
 module.exports = {
   COMMAND_SCHEMA_VERSION,
+  COMMAND_ID_PATTERN,
   RESULT_SCHEMA_VERSION,
   COMMAND_TYPE_MOVE,
   COMMAND_TYPE_HWP_MOVE,

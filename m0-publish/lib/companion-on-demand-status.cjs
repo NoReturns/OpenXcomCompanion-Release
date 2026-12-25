@@ -187,6 +187,12 @@ function buildOnDemandStatusPayload(fields) {
   if (fields.retrieve_outcome) {
     payload.retrieve_outcome = fields.retrieve_outcome;
   }
+  // Stage 4 D6: additive remote-write evidence for failed requests (no new phases).
+  if (fields.remote_outcome) {
+    payload.remote_outcome = fields.remote_outcome;
+    if (fields.remote_outcome_source) payload.remote_outcome_source = fields.remote_outcome_source;
+    if (fields.remote_outcome_op) payload.remote_outcome_op = fields.remote_outcome_op;
+  }
   const attempt = buildRetrieveAttemptFields(fields);
   if (attempt) {
     Object.assign(payload, attempt);
@@ -316,6 +322,11 @@ function mapDirectPublishToSendFields(direct, options = {}) {
     outcome: RELAY_OUTCOME.FAILED,
     terminal: true,
     message: sanitize(direct.reason || 'Publish failed.'),
+    ...(direct.remote_outcome ? {
+      remote_outcome: direct.remote_outcome,
+      remote_outcome_source: direct.remote_outcome_source,
+      remote_outcome_op: direct.remote_outcome_op,
+    } : {}),
   };
 }
 

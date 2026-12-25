@@ -25,6 +25,7 @@ const {
 } = require('./lib/on-demand-daemon-diagnostics.cjs');
 const {
   writeDaemonHealth,
+  waitForHealthWritesIdle,
   DAEMON_STATE,
 } = require('./lib/on-demand-daemon-health.cjs');
 const {
@@ -38,6 +39,7 @@ const {
 } = require('./lib/on-demand-game-session.cjs');
 const { createTestSupervisorWatchdog } = require('./lib/on-demand-test-supervisor.cjs');
 const { reconcileDaemonMarkersForStoppedPid } = require('./lib/on-demand-daemon-health.cjs');
+const { createProcessQueryCache } = require('./lib/process-query-cache.cjs');
 const {
   adoptDaemonIntoPlaySessionLease,
   readPlaySessionLease,
@@ -209,13 +211,13 @@ async function main() {
     releaseOwnershipIfTokenMatches(snapshotDir, ownershipToken);
   };
 
-  const shutdown = (signal) => {
+  const shutdown = async (signal, failed = false) => {
     if (shuttingDown) {
       return;
     }
     shuttingDown = true;
     if (daemon) {
-      daemon.stop();
+      await daemon.stop();
     }
     const watchdogBound = daemonOptions.gameSessionWatchdog?.state?.boundSessionId ?? null;
     const signalText = String(signal || '');
@@ -233,18 +235,22 @@ async function main() {
         deps: { ownershipToken },
       });
     }
-    recordExit('clean', { reason: signal || 'shutdown', code: 0 });
+    recordExit(failed ? 'unexpected' : 'clean', { reason: signal || 'shutdown', code: failed ? 1 : 0 });
     reconcileDaemonMarkersForStoppedPid(snapshotDir, snapshotPath, process.pid, {
       ownershipToken,
       exitReason: signal || 'shutdown',
     });
-    process.exit(0);
+    process.exit(failed ? 1 : 0);
   };
 
   if (!args.once && !gameSessionGateDisabled() && !Number.isFinite(args.testSupervisorPid)) {
     daemonOptions.gameSessionWatchdog = createGameSessionWatchdog({
       snapshotPath,
       daemonPid: process.pid,
+      // RETRIEVE-FIX-01: cached identity / split-brain queries refreshed off the event loop.
+      // Stage 4 final: no synchronous fallback; expired answers are unknown until the background
+      // refresh answers, and delivery awaits refreshForDelivery().
+      processQueryCache: createProcessQueryCache({ syncFallback: false }),
       onShutdown: (reason) => shutdown(`game_session:${reason}`),
     });
   }
@@ -259,6 +265,7 @@ async function main() {
     });
   }
 
+  daemonOptions.onTransportFault = (error) => shutdown(error.code ?? 'transport_fault', true);
   daemon = createOnDemandRelayDaemon(daemonOptions);
 
   process.on('uncaughtException', (error) => {
@@ -267,8 +274,12 @@ async function main() {
       pid: process.pid,
       message: error.message || String(error),
     });
-    recordExit('unexpected', { reason: 'uncaught_exception', code: 1 });
-    process.exit(1);
+    // R04-01: let an in-flight asynchronous heartbeat finish (bounded) so it cannot land after
+    // the final record.
+    waitForHealthWritesIdle(1000).finally(() => {
+      recordExit('unexpected', { reason: 'uncaught_exception', code: 1 });
+      process.exit(1);
+    });
   });
   process.on('unhandledRejection', (reason) => {
     appendDiagnosticEvent(snapshotDir, {
@@ -276,8 +287,10 @@ async function main() {
       pid: process.pid,
       message: reason && reason.message ? reason.message : String(reason),
     });
-    recordExit('unexpected', { reason: 'unhandled_rejection', code: 1 });
-    process.exit(1);
+    waitForHealthWritesIdle(1000).finally(() => {
+      recordExit('unexpected', { reason: 'unhandled_rejection', code: 1 });
+      process.exit(1);
+    });
   });
 
   if (args.once) {

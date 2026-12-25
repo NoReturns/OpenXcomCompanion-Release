@@ -1,9 +1,11 @@
 'use strict';
 
+const { runWatchPoll, stopWatchPoll } = require('./github-transport.cjs');
+
 const fs = require('node:fs');
 const YAML = require('yaml');
 const {
-  buildRelayPayload,
+  buildObservedRelayPayload,
   computeSnapshotId,
   loadAndValidateSnapshotFromText,
   ValidationError,
@@ -72,8 +74,10 @@ class TacticalWatcher {
   }
 
   async _tickAsync() {
-    await this._pollOnce();
-    await this._maybeFlushPending(false);
+    await runWatchPoll(this, async () => {
+      await this._pollOnce();
+      await this._maybeFlushPending(false);
+    });
     if (this.githubQuotaMonitor && typeof this.githubQuotaMonitor.tick === 'function') {
       this.githubQuotaMonitor.tick();
     }
@@ -123,7 +127,7 @@ class TacticalWatcher {
 
     this.log('Snapshot validated.');
     const digest = sha256HexLower(Buffer.from(text, 'utf8'));
-    this.pendingRelay = buildRelayPayload(tactical, new Date(this.now()).toISOString(), null, {
+    this.pendingRelay = await buildObservedRelayPayload(tactical, new Date(this.now()).toISOString(), null, {
       snapshotSha256: digest,
       snapshotPath: this.inputPath,
     });
@@ -206,6 +210,7 @@ class TacticalWatcher {
   }
 
   stop(failed = false) {
+    stopWatchPoll(this);
     const wasRunning = this.running;
     this.running = false;
     if (this._timer) {

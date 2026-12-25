@@ -1,24 +1,14 @@
 'use strict';
 
 const { parseGhApiIncludeStdout } = require('./github-quota-telemetry.cjs');
+const { httpStatusFromError, readStatusLine } = require('./github-http-response.cjs');
 
 function parseHttpStatusFromHeaderText(headerText) {
-  const match = String(headerText || '').match(/^HTTP\/[\d.]+\s+(\d{3})/m);
-  if (!match) {
-    return null;
-  }
-  const status = Number.parseInt(match[1], 10);
-  return Number.isFinite(status) ? status : null;
+  return readStatusLine(headerText);
 }
 
 function parseHttpStatusFromGhError(error) {
-  const blob = `${error && error.stderr ? error.stderr : ''}\n${error && error.message ? error.message : ''}`;
-  const match = blob.match(/HTTP\/[\d.]+\s+(\d{3})/i) || blob.match(/\b(429|403|404|409|401|5\d{2})\b/);
-  if (!match) {
-    return null;
-  }
-  const status = Number.parseInt(match[1], 10);
-  return Number.isFinite(status) ? status : null;
+  return error?.httpStatus ?? httpStatusFromError(error);
 }
 
 /**

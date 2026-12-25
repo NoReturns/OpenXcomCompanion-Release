@@ -33,6 +33,7 @@ const {
 } = require('./move-exposure-policy.cjs');
 const { getExplosivePerceptionContractMarkdown } = require('./explosive-perception-consumer.cjs');
 
+const { OUTCOME_UNCERTAIN_GUIDANCE } = require('./outcome-certainty.cjs');
 const WORKFLOW_VERSION = 3;
 
 const MANDATORY_TERMINAL_MOVE_REVIEW = {
@@ -40,6 +41,13 @@ const MANDATORY_TERMINAL_MOVE_REVIEW = {
   title: 'Mandatory MOVE result verification before the next command',
   detail:
     'After terminal MOVE, call runMandatoryPostCommandPrelude({ result, command }). mayContinuePriorMovePlan / readyForNextCommand means safe to chain the same movement plan only. When false after INTERRUPTED/FAILED/unverified COMPLETED, do not auto-continue — but mayPublishAfterFreshBinding is true: after SEND or post-command m0/state.json, publish a new independently planned command with fresh commandBinding.',
+};
+
+/** REMEDIATION-P0 Stage 4 §6.4: the explicit uncertain terminal (any command type). */
+const OUTCOME_UNCERTAIN_RULE = {
+  step: 'post_retrieve_outcome_uncertain',
+  title: 'Outcome uncertain (INTERRUPTED, outcome_certainty "uncertain", reason_code EXECUTION_OUTCOME_UNCERTAIN)',
+  detail: `${OUTCOME_UNCERTAIN_GUIDANCE} Make no claim about position, placement, hits or TU spent from this result.`,
 };
 
 const MANDATORY_F6_REVIEW_SEQUENCE = [
@@ -123,14 +131,16 @@ function getAiBriefingInstructionsMarkdown() {
     '',
     `**${MANDATORY_TERMINAL_MOVE_REVIEW.title}** — ${MANDATORY_TERMINAL_MOVE_REVIEW.detail}`,
     '',
+    `**${OUTCOME_UNCERTAIN_RULE.title}** — ${OUTCOME_UNCERTAIN_RULE.detail}`,
+    '',
     'Programmatic mirror after RETRIEVE: `runMandatoryMoveResultReview(result, command)` and `runMandatoryPostCommandPrelude({ result, command })` in this module.',
     '',
     'When post-command state refresh publishes `lastMoveOutcomeBrief` on m0/state.json, treat it as derived guidance; engine `m0/tactical-result.json` remains authoritative.',
     '',
-    '## Example assessment (synthetic snapshot)',
+    '## Stage D reference assessment (Battleship harness, turn 3)',
     '',
-    '- **Synthetic Soldier 3 (#3):** Confirmed under alien mind control (`mind_controlled_roster_soldier`). Not available for X-COM orders.',
-    '- **Synthetic Soldier 1 (#1):** Low morale (`low_morale_heuristic`). No confirmed active panic at this snapshot.',
+    '- **Virender Shah (#3):** Confirmed under alien mind control (`mind_controlled_roster_soldier`). Not available for X-COM orders.',
+    '- **Eric Reyes (#1):** Low morale (`low_morale_heuristic`). No confirmed active panic at this snapshot.',
     '- **Historical panic:** Unknown. Current snapshots cannot establish whether an earlier panic episode occurred between exports.',
     '',
   );
@@ -302,6 +312,7 @@ module.exports = {
   WORKFLOW_VERSION,
   MANDATORY_F6_REVIEW_SEQUENCE,
   MANDATORY_TERMINAL_MOVE_REVIEW,
+  OUTCOME_UNCERTAIN_RULE,
   HOSTILE_INTELLIGENCE_CONSUMER_RULES,
   getAiBriefingInstructionsMarkdown,
   getHostileIntelligenceContractMarkdown,

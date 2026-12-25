@@ -86,7 +86,7 @@ function parseRateLimitHeadersFromText(text) {
 }
 
 function classifyGhErrorKind(error) {
-  const blob = `${error && error.stderr ? error.stderr : ''}\n${error && error.message ? error.message : ''}`;
+  const blob = `${error?.stdout ?? ''}\n${error?.stderr ?? ''}`;
   if (error && error.code === 'AUTH_FAILED') {
     return 'AUTH_FAILED';
   }
@@ -96,7 +96,7 @@ function classifyGhErrorKind(error) {
   if (error && error.code === 'RATE_LIMIT') {
     return 'PRIMARY_RATE_LIMIT';
   }
-  if (isRateLimitBlob(blob)) {
+  if (!error?.code && isRateLimitBlob(blob)) {
     return 'PRIMARY_RATE_LIMIT';
   }
   return null;
@@ -164,7 +164,7 @@ function createGithubQuotaTelemetryStore(options = {}) {
   }
 
   function recordFromGhError(error, now = nowFn()) {
-    const blob = `${error && error.stderr ? error.stderr : ''}\n${error && error.message ? error.message : ''}`;
+    const blob = `${error?.stdout ?? ''}\n${error?.stderr ?? ''}`;
     const parsed = parseRateLimitHeadersFromText(blob);
     if (parsed.resource && parsed.resource !== HUD_RATE_LIMIT_RESOURCE) {
       const kind = classifyGhErrorKind(error);

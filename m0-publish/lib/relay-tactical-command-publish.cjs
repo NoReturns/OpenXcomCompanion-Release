@@ -6,17 +6,17 @@ const path = require('node:path');
 const {
   DEFAULTS,
   DEFAULT_COMMAND_MAX_BYTES,
+  DEFAULT_RESULT_MAX_BYTES,
   RELAY_CONTENT_PATHS,
   checkGhAuthReadiness,
   createRelayContentClient,
   readRemoteContentFile,
-  readRemoteContentMeta,
   putRemoteContentFileCreate,
-  isNotFoundError,
 } = require('./github-relay.cjs');
 const { ValidationError } = require('./tactical-publish.cjs');
-const { parseTacticalCommand } = require('./tactical-command.cjs');
+const { isTerminalStatus, parseTacticalCommand } = require('./tactical-command.cjs');
 const { buildRelayOptionsFromConfig } = require('./relay-isolation-config.cjs');
+const { createCommandPublishLedger } = require('./command-publish-ledger.cjs');
 
 class TacticalCommandPublishError extends Error {
   constructor(code, message, meta = {}) {
@@ -132,138 +132,55 @@ function evaluateInboxBeforeCreate(remote, command, serialized) {
   );
 }
 
-function remoteInboxMatchesCommand(deps, contentPath, commandId, serialized) {
-  try {
-    const remote = readRemoteContentFile(deps, contentPath, DEFAULT_COMMAND_MAX_BYTES);
-    if (!remote || !remote.text) {
-      return { matches: false, reason: 'absent' };
-    }
-    const parsed = parseRemoteInboxCommand(remote);
-    if (!parsed || parsed.command_id !== commandId) {
-      return {
-        matches: false,
-        reason: 'command_id_mismatch',
-        remote_command_id: parsed?.command_id ?? null,
-      };
-    }
-    const remoteCanonical = `${JSON.stringify(parsed, null, 2)}\n`;
-    if (remoteCanonical !== serialized) {
-      return {
-        matches: false,
-        reason: 'content_mismatch',
-        remote_command_id: commandId,
-      };
-    }
-    return { matches: true };
-  } catch (error) {
-    if (error instanceof TacticalCommandPublishError) {
-      return { matches: false, reason: 'absent' };
-    }
-    throw error;
-  }
-}
-
-function classifyPutFailure(error) {
-  if (error.code === 'SHA_CONFLICT') {
-    return 'sha_conflict';
-  }
-  if (error.code === 'RATE_LIMIT') {
-    return 'rate_limit';
-  }
-  if (error.code === 'AUTH_FAILED') {
-    return 'auth_failed';
-  }
-  if (error.code === 'NOT_FOUND') {
-    return 'not_found';
-  }
-  if (error.code === 'NETWORK_FAILED') {
-    return 'ambiguous';
-  }
-  const stderr = error.stderr ? String(error.stderr) : '';
-  if (isNotFoundError(error)) {
-    return 'not_found';
-  }
-  if (/409|Conflict/i.test(stderr) || /422|Unprocessable Entity/i.test(stderr)) {
-    return 'sha_conflict';
-  }
-  if (/429|rate limit|secondary rate limit/i.test(`${stderr}\n${error.message}`)) {
-    return 'rate_limit';
-  }
-  if (/403/.test(stderr) && !/rate limit/i.test(stderr)) {
-    return 'auth_failed';
-  }
-  return 'ambiguous';
-}
-
-function resolveVerifiedInboxAfterPutFailure(deps, contentPath, commandId, serialized) {
-  const check = remoteInboxMatchesCommand(deps, contentPath, commandId, serialized);
-  if (check.matches) {
-    return { verified: true };
-  }
-  if (check.reason === 'content_mismatch') {
-    throw new TacticalCommandPublishError(
-      'inbox_occupied',
-      'Remote inbox holds the same command_id with different content after PUT failure; refusing idempotent success.',
-      { remote_command_id: commandId },
-    );
-  }
-  return { verified: false, check };
-}
-
 function putCreateWithSafety(deps, contentPath, serialized, commitMessage, commandId) {
-  const attemptPut = () => putRemoteContentFileCreate(deps, contentPath, serialized, commitMessage);
-
   try {
-    attemptPut();
+    putRemoteContentFileCreate(deps, contentPath, serialized, commitMessage);
     return { created: true, verified: false, retried: false };
-  } catch (firstError) {
-    const kind = classifyPutFailure(firstError);
-    if (kind === 'rate_limit') {
-      throw new TacticalCommandPublishError('rate_limit', firstError.message, { cause: firstError });
+  } catch (error) {
+    if (error.code === 'RATE_LIMIT' || error.code === 'AUTH_FAILED') {
+      throw new TacticalCommandPublishError(error.code.toLowerCase(), error.message, { cause: error });
     }
-    if (kind === 'auth_failed') {
-      throw new TacticalCommandPublishError('auth_failed', firstError.message, { cause: firstError });
-    }
-    const verifiedAfterFailure = resolveVerifiedInboxAfterPutFailure(deps, contentPath, commandId, serialized);
-    if (verifiedAfterFailure.verified) {
-      return { created: false, verified: true, retried: false, reason: 'verified_after_put_failure' };
-    }
-    if (kind === 'sha_conflict') {
-      const remote = readRemoteContentFile(deps, contentPath, DEFAULT_COMMAND_MAX_BYTES);
-      if (remote && remote.text) {
-        const existing = parseRemoteInboxCommand(remote);
-        throw new TacticalCommandPublishError(
-          'inbox_occupied',
-          `Create refused after SHA conflict; remote inbox holds ${existing?.command_id ?? 'unknown'}.`,
-          { remote_command_id: existing?.command_id ?? null, cause: firstError },
-        );
-      }
-      throw new TacticalCommandPublishError('sha_conflict', firstError.message, { cause: firstError });
-    }
-    if (kind !== 'ambiguous') {
-      throw firstError;
-    }
-
-    const remoteAfter = readRemoteContentMeta(deps, contentPath);
-    if (remoteAfter) {
-      const existing = parseRemoteInboxCommand(readRemoteContentFile(deps, contentPath, DEFAULT_COMMAND_MAX_BYTES));
-      throw new TacticalCommandPublishError(
-        'inbox_occupied',
-        `Remote inbox occupied during ambiguous PUT (${existing?.command_id ?? 'unknown'}).`,
-        { remote_command_id: existing?.command_id ?? null, cause: firstError },
-      );
-    }
+    if (error.code !== 'SHA_CONFLICT' && !error.ambiguous) throw error;
 
     try {
-      attemptPut();
-      return { created: true, verified: false, retried: true };
-    } catch (retryError) {
-      const verifiedAfterRetry = resolveVerifiedInboxAfterPutFailure(deps, contentPath, commandId, serialized);
-      if (verifiedAfterRetry.verified) {
-        return { created: false, verified: true, retried: true, reason: 'verified_after_retry_failure' };
+      const remote = readRemoteContentFile(deps, contentPath, DEFAULT_COMMAND_MAX_BYTES);
+      if (remote) {
+        const decision = evaluateInboxBeforeCreate(remote, JSON.parse(serialized), serialized);
+        if (decision.action === 'skip') {
+          return { created: false, verified: true, retried: false, reason: 'verified_after_put_failure' };
+        }
       }
-      throw retryError;
+      if (error.code === 'SHA_CONFLICT') {
+        throw new TacticalCommandPublishError('sha_conflict', error.message, { cause: error });
+      }
+      const receipt = readRemoteContentFile(
+        deps, deps.contentPaths?.tacticalResult ?? RELAY_CONTENT_PATHS.tacticalResult, DEFAULT_RESULT_MAX_BYTES,
+      );
+      const value = receipt && JSON.parse(receipt.text);
+      const command = JSON.parse(serialized);
+      if (value?.command_id === commandId && value.session_id === command.session_id && isTerminalStatus(value.status)) {
+        return { created: false, verified: true, retried: false, reason: 'verified_terminal_receipt' };
+      }
+    } catch (verificationError) {
+      if (verificationError instanceof TacticalCommandPublishError) throw verificationError;
+      if (!error.ambiguous) throw verificationError;
     }
+    throw new TacticalCommandPublishError(
+      'ambiguous_unverified', 'Command delivery could not be verified. Retain the original command identity.',
+      { command_id: commandId, cause: error },
+    );
+  }
+}
+
+function readTerminalReceipt(deps, commandId, sessionId) {
+  try {
+    const receipt = readRemoteContentFile(
+      deps, deps.contentPaths?.tacticalResult ?? RELAY_CONTENT_PATHS.tacticalResult, DEFAULT_RESULT_MAX_BYTES,
+    );
+    const value = receipt && JSON.parse(receipt.text);
+    return Boolean(value?.command_id === commandId && value.session_id === sessionId && isTerminalStatus(value.status));
+  } catch {
+    return false;
   }
 }
 
@@ -308,10 +225,37 @@ async function publishTacticalCommandOnce(options = {}) {
   });
   const deps = client.deps;
 
+  // Stage 4 §6.5.6: durable CLI publish ledger (identity and ambiguous-create protection
+  // across separate invocations and restarts).
+  const publishLedger = options.publishLedger ?? createCommandPublishLedger(options);
+  const blocking = await publishLedger.findBlockingPrior(command);
+  if (blocking) {
+    const receipt = readTerminalReceipt(deps, blocking.command_id, blocking.session_id);
+    if (receipt) {
+      await publishLedger.settle(blocking.command_id, 'verified_receipt');
+    } else {
+      throw new TacticalCommandPublishError(
+        'ambiguous_prior_command',
+        `Command ${blocking.command_id} for the same binding may still be applied by GitHub; `
+          + 'refresh state from a new export before publishing a different command.',
+        { prior_command_id: blocking.command_id, command_id: command.command_id },
+      );
+    }
+  }
+  const started = await publishLedger.begin(command, serialized);
+  if (started.conflict) {
+    throw new TacticalCommandPublishError('command_id_reused',
+      'This command_id was published earlier with different content; command ids are single-use.',
+      { command_id: command.command_id });
+  }
+  const wasUnresolved = Boolean(started.existing && ['dispatching', 'ambiguous'].includes(started.existing.state));
+  const settleWithoutDispatch = () => publishLedger.settle(command.command_id, wasUnresolved ? 'ambiguous' : 'not_dispatched');
+
   let remote;
   try {
     remote = readRemoteContentFile(deps, remotePath, DEFAULT_COMMAND_MAX_BYTES);
   } catch (error) {
+    await settleWithoutDispatch();
     if (error.code === 'RATE_LIMIT') {
       throw new TacticalCommandPublishError('rate_limit', error.message, { cause: error });
     }
@@ -321,8 +265,15 @@ async function publishTacticalCommandOnce(options = {}) {
     throw error;
   }
 
-  const inboxDecision = evaluateInboxBeforeCreate(remote, command, serialized);
+  let inboxDecision;
+  try {
+    inboxDecision = evaluateInboxBeforeCreate(remote, command, serialized);
+  } catch (error) {
+    await settleWithoutDispatch();
+    throw error;
+  }
   if (inboxDecision.action === 'skip') {
+    await publishLedger.settle(command.command_id, 'verified_present');
     return {
       ok: true,
       dryRun: false,
@@ -335,7 +286,46 @@ async function publishTacticalCommandOnce(options = {}) {
     };
   }
 
-  const putOutcome = putCreateWithSafety(deps, remotePath, serialized, commitMessage, command.command_id);
+  if (wasUnresolved) {
+    // An earlier create of this command may still apply; absence does not authorize a retry.
+    if (readTerminalReceipt(deps, command.command_id, command.session_id)) {
+      await publishLedger.settle(command.command_id, 'verified_receipt');
+      return {
+        ok: true, dryRun: false, skipped: true, reason: 'verified_terminal_receipt', remotePath,
+        command_id: command.command_id, githubApiCalls: options.apiCallLog?.countApiCalls?.() ?? null,
+        githubOps: options.apiCallLog?.entries ?? [],
+      };
+    }
+    await publishLedger.settle(command.command_id, 'ambiguous');
+    throw new TacticalCommandPublishError(
+      'ambiguous_unverified', 'An earlier create of this command is unresolved and the inbox is empty; it is not re-sent. '
+        + 'Wait for its result, or refresh state from a new export and compose a new command.',
+      { command_id: command.command_id },
+    );
+  }
+
+  // Another invocation may have installed write-ahead while this one awaited storage.
+  const concurrent = await publishLedger.findBlockingPrior(command);
+  if (concurrent) {
+    await settleWithoutDispatch();
+    throw new TacticalCommandPublishError('ambiguous_prior_command',
+      'Another command for this binding is unresolved.', { prior_command_id: concurrent.command_id });
+  }
+
+  let putOutcome;
+  try {
+    putOutcome = putCreateWithSafety(deps, remotePath, serialized, commitMessage, command.command_id);
+  } catch (error) {
+    let state = 'ambiguous';
+    if (error.code === 'sha_conflict' || error.code === 'rate_limit' || error.code === 'auth_failed') state = 'rejected';
+    else if (error.dispatched === false && error.code !== 'ambiguous_unverified') state = 'not_dispatched';
+    await publishLedger.settle(command.command_id, state, { last_error_code: error.code ?? null });
+    throw error;
+  }
+  let settledState = 'verified_present';
+  if (putOutcome.created) settledState = 'created_confirmed';
+  else if (putOutcome.reason === 'verified_terminal_receipt') settledState = 'verified_receipt';
+  await publishLedger.settle(command.command_id, settledState);
 
   const githubOps = options.apiCallLog?.entries ? [...options.apiCallLog.entries] : [];
   const putStatuses = githubOps
@@ -367,6 +357,5 @@ module.exports = {
   loadLocalTacticalCommandFromFile,
   evaluateInboxBeforeCreate,
   putCreateWithSafety,
-  remoteInboxMatchesCommand,
   resolveTacticalCommandRemotePath,
 };

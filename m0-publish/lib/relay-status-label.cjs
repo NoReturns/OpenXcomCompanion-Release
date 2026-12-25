@@ -5,6 +5,7 @@
  * Keep in sync with engine/OpenXcom/src/Engine/CompanionOnDemandRelayCore.cpp.
  */
 
+const { OUTCOME_UNCERTAIN_LABEL, OUTCOME_UNCERTAIN_REASON_CODE, isOutcomeUncertain } = require('./outcome-certainty.cjs');
 const RETRIEVAL_TRANSPORT_ERROR_CODES = new Set([
   'RETRIEVAL_ERROR',
   'NETWORK_FAILED',
@@ -54,6 +55,9 @@ function allowedHudCommandRejectCode(rawRejectCode) {
 }
 
 function classifyHudCommandReject(result) {
+  if (result?.status === 'INTERRUPTED' && isOutcomeUncertain(result)) {
+    return OUTCOME_UNCERTAIN_REASON_CODE;
+  }
   if (result?.status !== 'REJECTED') {
     return null;
   }
@@ -74,7 +78,8 @@ function tryFormatTerminalCommandOrderLabel(lastCommandStatus, lastCommandReject
     return 'Order completed';
   }
   if (lastCommandStatus === 'INTERRUPTED') {
-    return 'Order interrupted';
+    // Stage 4 §6.4: the uncertain terminal never reads as "interrupted" (did not happen).
+    return lastCommandRejectCode === OUTCOME_UNCERTAIN_REASON_CODE ? OUTCOME_UNCERTAIN_LABEL : 'Order interrupted';
   }
   if (lastCommandStatus === 'FAILED') {
     return 'Order failed';
@@ -94,7 +99,9 @@ function tryFormatRetrieveIncompleteCommandLabel(lastCommandStatus, lastCommandR
     return 'Order done; relay incomplete';
   }
   if (lastCommandStatus === 'INTERRUPTED') {
-    return 'Interrupted; relay incomplete';
+    return lastCommandRejectCode === OUTCOME_UNCERTAIN_REASON_CODE
+      ? 'Outcome uncertain; relay incomplete'
+      : 'Interrupted; relay incomplete';
   }
   if (lastCommandStatus === 'FAILED') {
     return 'Order failed; relay incomplete';
@@ -207,6 +214,14 @@ function formatRelayStatusLabel(status) {
     return 'Published';
   }
   if (effective.phase === 'failed') {
+    // Stage 4 D6: a failed request whose remote write applied, or may have applied, is not
+    // presented as unapplied or as safe to retry.
+    if (effective.remote_outcome === 'applied') {
+      return 'Failed; remote write applied';
+    }
+    if (effective.remote_outcome === 'uncertain') {
+      return 'Failed; remote write uncertain';
+    }
     if (effective.action === 'retrieve') {
       if (isRetrievalTransportError(effective.error_code)) {
         return 'Retrieve error';

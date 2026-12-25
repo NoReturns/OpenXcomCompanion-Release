@@ -1,0 +1,5 @@
+# Windows batch files must keep CRLF line endings: cmd.exe misreads labels and jumps in
+# LF-only batch files. -text stores the exact bytes, so a checkout and a git blob read both
+# yield CRLF regardless of core.autocrlf. Release packaging reads committed blobs.
+*.bat -text
+*.cmd -text

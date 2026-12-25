@@ -1,5 +1,7 @@
 'use strict';
 
+const { assertOperationCurrent } = require('./github-transport.cjs');
+
 const path = require('node:path');
 const { RELAY_SHRINK_EXHAUSTED } = require('./relay-payload-adaptive-shrink.cjs');
 const { isRelayShrinkExhausted } = require('./relay-publish-error.cjs');
@@ -68,6 +70,7 @@ async function publishRelayWithManualFallback(options) {
 
   try {
     const result = await publishRelayState(relay);
+    assertOperationCurrent();
     clearNodeManualUploadNotice(snapshotDir, {
       sessionId,
       reason: 'relay_published',
@@ -78,6 +81,7 @@ async function publishRelayWithManualFallback(options) {
       result,
     };
   } catch (error) {
+    assertOperationCurrent();
     const code = error.code ?? 'PUBLISH_FAILED';
     if (code === 'RATE_LIMIT') {
       const deferMessage = error.message || 'GitHub rate limit cooldown.';

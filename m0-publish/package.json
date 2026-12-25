@@ -4,7 +4,6 @@
   "version": "0.1.0",
   "description": "GitHub relay tooling for Open X-Com Companion (operator-configured private repo)",
   "scripts": {
-    "test": "node scripts/run-all-node-tests.cjs",
     "dry-run": "node publish-tactical-once.cjs --dry-run",
     "briefing-watch-dry-run": "node publish-tactical-once.cjs --briefing-watch --dry-run",
     "command-relay-watch-dry-run": "node publish-tactical-once.cjs --command-relay-watch --dry-run"

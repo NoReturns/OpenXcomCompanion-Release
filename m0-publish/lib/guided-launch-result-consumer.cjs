@@ -7,9 +7,11 @@
 
 const COMMAND_TYPE_GUIDED_LAUNCH = 'GUIDED_LAUNCH';
 
+const { OUTCOME_UNCERTAIN_CLASS, OUTCOME_UNCERTAIN_GUIDANCE, isOutcomeUncertain } = require('./outcome-certainty.cjs');
 const TERMINAL_GUIDED_LAUNCH_STATUSES = new Set(['REJECTED', 'COMPLETED', 'INTERRUPTED', 'FAILED']);
 
 const GUIDED_LAUNCH_OUTCOME_CLASS = Object.freeze({
+  OUTCOME_UNCERTAIN: OUTCOME_UNCERTAIN_CLASS,
   PROJECTILE_LAUNCHED: 'projectile_launched',
   REJECTED_BEFORE_EXECUTION: 'rejected_before_execution',
   FAILED_AFTER_ACCEPTANCE: 'failed_after_acceptance',
@@ -27,7 +29,7 @@ const GUIDED_LAUNCH_RESULT_CONSUMER_RULES = [
   {
     id: 'rejected_vs_failed',
     rule:
-      'REJECTED means the command did not execute. FAILED means execution began but did not reach successful launch completion.',
+      'REJECTED means the command did not execute. FAILED and INTERRUPTED alone do not establish whether a projectile launched.',
   },
   {
     id: 'preflight_waypoints',
@@ -63,6 +65,9 @@ function buildGuidedLaunchTerminalMessage(result) {
     ? result.public_reason.trim()
     : '';
 
+  if (isOutcomeUncertain(result)) {
+    return `Guided launch outcome uncertain. ${OUTCOME_UNCERTAIN_GUIDANCE}`;
+  }
   if (status === 'COMPLETED') {
     return 'Guided launch completed. Detonation or damage not confirmed.';
   }
@@ -95,6 +100,10 @@ function resolveGuidedLaunchOutcomeClass(result) {
   if (status === 'EXECUTING' || status === 'ACCEPTED') {
     return GUIDED_LAUNCH_OUTCOME_CLASS.NON_TERMINAL;
   }
+  if (isOutcomeUncertain(result)) {
+    // Stage 4 §6.4: never implies that no projectile was launched.
+    return GUIDED_LAUNCH_OUTCOME_CLASS.OUTCOME_UNCERTAIN;
+  }
   if (status === 'COMPLETED') {
     return GUIDED_LAUNCH_OUTCOME_CLASS.PROJECTILE_LAUNCHED;
   }
@@ -123,7 +132,10 @@ function buildGuidedLaunchOutcomeBrief(result) {
   }
   const message = buildGuidedLaunchTerminalMessage(result);
   const status = result.status;
-  const executionLaunched = status === 'COMPLETED';
+  // A verified interruption can occur on either side of launch.
+  let executionLaunched = null;
+  if (outcomeClass === GUIDED_LAUNCH_OUTCOME_CLASS.PROJECTILE_LAUNCHED) executionLaunched = true;
+  if (outcomeClass === GUIDED_LAUNCH_OUTCOME_CLASS.REJECTED_BEFORE_EXECUTION) executionLaunched = false;
 
   return {
     command_type: result.command_type,

@@ -1,0 +1,223 @@
+{
+  "schema_version": 1,
+  "release": "UFO-B03",
+  "engine": {
+    "upstream_base": "4a4bae5fa2e5a09282928e84943fc84b093e34ff",
+    "checkpoint": "ffe71cea87800c3999e03c5fa756f135ef516d9f"
+  },
+  "companion": {
+    "checkpoint": "46f0c4f943c0a92b956167921ded8ea4f2ee9c10",
+    "tree": "076ee434fc372caf348c4820ffe6a19b89b8cfa2",
+    "inputs": "git blobs of the checkpoint",
+    "dist_baseline": "39da7b8cbff2e0fd9f48f138cb1e10b2542f9dbf",
+    "projection": "release pin, stock resources, beta and agent documentation"
+  },
+  "transport_supervisor": {
+    "machine": "x64",
+    "sha256": "a221b3a8867f15175dc965839a3ad1f9f6a5a32ba4efcc44036ba94d2d8cb31c"
+  },
+  "node": {
+    "platform": "win32",
+    "arch": "x64",
+    "minimum_major": 22,
+    "yaml": {
+      "version": "2.7.0",
+      "resolved": "https://registry.npmjs.org/yaml/-/yaml-2.7.0.tgz",
+      "integrity": "sha512-+hSoy/QHluxmC9kCIJyL/uyFmLmc+e5CFR5Wa+bpIhIj85LVb9ZH2nVnqrHoSvKogwODv0ClqZkmiSSaIH5LTA==",
+      "license": "ISC",
+      "bin": {
+        "yaml": "bin.mjs"
+      },
+      "engines": {
+        "node": ">= 14"
+      }
+    },
+    "tree_sha256": "04b44bb2a0bfb9c14444f5101aad6717208f808dbc02ece5ec43b57b9b0bd27b"
+  },
+  "source": {
+    "inventory_sha256": "d08f4884de21f0ab0153eb42473910ff6b9a583f7d43b39f84772053f5c56b49",
+    "inventory_file": "source-inventory.json",
+    "files_count": 1082
+  },
+  "dependencies": {
+    "win32_import_libraries": [
+      {
+        "name": "SDL.lib",
+        "bytes": 42356,
+        "sha256": "4db1adc46384ceb4a3eb6749bc7f0ffb2e38f2b8d190a608846b7d0c585d77fb"
+      },
+      {
+        "name": "SDL_gfx.lib",
+        "bytes": 28294,
+        "sha256": "3582a73633f4d02da43a8dceb4aa8c75e8ba997023699a67e942124bb261c04f"
+      },
+      {
+        "name": "SDL_image.lib",
+        "bytes": 8650,
+        "sha256": "f5a17fd2115a6b056640f40d7149ef41bb40d36b021ac191b2ca4b1a81023316"
+      },
+      {
+        "name": "SDL_mixer.lib",
+        "bytes": 17006,
+        "sha256": "9ffaeaa3cac415679237f525b08ff1ae7d429d8d692dce9ac19ac7539116940c"
+      },
+      {
+        "name": "SDLmain.lib",
+        "bytes": 22002,
+        "sha256": "ad8150aedbf1ac13c1337e5df3e487e2f1d7670e7cbaad3c2674c7f2d8935010"
+      },
+      {
+        "name": "yaml-cpp.lib",
+        "bytes": 109096,
+        "sha256": "88b5451d1ff87d60ce26afb3a3acf4cb2694e730ba8686b9c3835d98b62bd727"
+      },
+      {
+        "name": "yaml-cppd.lib",
+        "bytes": 109360,
+        "sha256": "0a96c8fb52997b2cbedf8b76ac501c6f1f910b3a17b1756cfce44483c12f9f5a"
+      }
+    ],
+    "win32_dlls": [
+      {
+        "name": "libFLAC-8.dll",
+        "bytes": 172032,
+        "sha256": "36ea625a3856916e744fabefaaca8d50ec8c96a4301b0ba66fa8e1c6181c66ca",
+        "version": "1.3.0",
+        "version_evidence": "embedded string"
+      },
+      {
+        "name": "libjpeg-8.dll",
+        "bytes": 203776,
+        "sha256": "47859e0f007cc1c143d310bdfe3fef301b246841807cdb534920e5ae90dcde4e",
+        "version": null,
+        "version_evidence": "IJG 8d string; implementation unresolved"
+      },
+      {
+        "name": "libmikmod-2.dll",
+        "bytes": 188928,
+        "sha256": "da75b5df593fe907687dda4865acf8320168800a5081811d1cb5250299227d97",
+        "version": "3.1.22",
+        "version_evidence": "MikMod_GetVersion export; source revision unresolved"
+      },
+      {
+        "name": "libmpg123-0.dll",
+        "bytes": 167936,
+        "sha256": "0a704c0403bc7b8ebd2f83123a2cc0ac8d9550e78eec626edf0006fe0ac52724",
+        "version": null,
+        "version_evidence": "ABI name only; exact version unresolved"
+      },
+      {
+        "name": "libogg-0.dll",
+        "bytes": 18944,
+        "sha256": "efa67d41c664c3d9d64e34f34dd45698c9d302af05efd3d2c53a46f5642ce7e4",
+        "version": null,
+        "version_evidence": "exact version not established"
+      },
+      {
+        "name": "libpng15-15.dll",
+        "bytes": 150016,
+        "sha256": "7ebd70c4f0d1cb5287843821c19e992e12389ac1a42229dec9c90fb6a75645d9",
+        "version": "1.5.13",
+        "version_evidence": "embedded string"
+      },
+      {
+        "name": "libtiff-5.dll",
+        "bytes": 373248,
+        "sha256": "1401a6c8a8112abe3d9117ae98bb4bf039bfdb218d9a062f698f84d16478f8f6",
+        "version": "4.2.0",
+        "version_evidence": "embedded string"
+      },
+      {
+        "name": "libvorbis-0.dll",
+        "bytes": 150016,
+        "sha256": "336c52269d37a879f02c084b2e9f5eb5bc962a3f92eca701596aa8c8fdd34f47",
+        "version": "1.3.5",
+        "version_evidence": "embedded string"
+      },
+      {
+        "name": "libvorbisfile-3.dll",
+        "bytes": 28160,
+        "sha256": "ba8cef51cc0b59e962e7953ff0a78efa3f85efa5994c1b1c029351267b53ad43",
+        "version": null,
+        "version_evidence": "exact version not established"
+      },
+      {
+        "name": "libwebp-7.dll",
+        "bytes": 408064,
+        "sha256": "7146a206ed88c991bc33bc4e7e95c0ded66b87d045387a5712a22bb05d724470",
+        "version": null,
+        "version_evidence": "exact version not established"
+      },
+      {
+        "name": "SDL.dll",
+        "bytes": 274944,
+        "sha256": "85f4c4bd1de39d973b3dc8c1f83eb346b08acd3cceb936cd30de818d483de311",
+        "version": "1.2.16",
+        "version_evidence": "PE VERSIONINFO and paired header; source revision unresolved"
+      },
+      {
+        "name": "SDL_gfx.dll",
+        "bytes": 68608,
+        "sha256": "d0085fd7afd03e4c4b263aa1960b64914c98f3c05e8b000cd653d154c88640f7",
+        "version": "2.0.26",
+        "version_evidence": "paired header"
+      },
+      {
+        "name": "SDL_image.dll",
+        "bytes": 42496,
+        "sha256": "117146ced53c9c63b85e456c62e33372799e1b803933d6452cf91472c42fe9e2",
+        "version": "1.2.13",
+        "version_evidence": "PE metadata and paired header"
+      },
+      {
+        "name": "SDL_mixer.dll",
+        "bytes": 156672,
+        "sha256": "73bdcff4f64d8b6c624854b9015008711cac739d52a193aeeac88888a1e34504",
+        "version": "1.2.13",
+        "version_evidence": "PE metadata and paired header"
+      },
+      {
+        "name": "yaml-cpp.dll",
+        "bytes": 169472,
+        "sha256": "764b50fa89a6ddd32613c2585dea577e2749cf60dd2203764c03a807dc15855c",
+        "version": null,
+        "version_evidence": "exact version not established"
+      },
+      {
+        "name": "yaml-cppd.dll",
+        "bytes": 911872,
+        "sha256": "0d9f2bcac4071a54acaa42ff5ce4c017737f94405844f60aac89ab0a1294104d",
+        "version": null,
+        "version_evidence": "exact version not established"
+      },
+      {
+        "name": "zlib1.dll",
+        "bytes": 86528,
+        "sha256": "3a72ed30ed59260ce395f36d6c786807f5153b407ada6605c2749639b78f8e82",
+        "version": "1.2.8",
+        "version_evidence": "PE metadata"
+      }
+    ],
+    "node_yaml": {
+      "version": "2.7.0",
+      "license": "ISC"
+    }
+  },
+  "upstream_dependencies": "01276f2313ba4b410a5a33db08e30f21c1dd2458",
+  "toolchain": {
+    "generator": "Visual Studio 17 2022",
+    "platform": "Win32",
+    "configuration": "Release",
+    "compiler": "MSVC 19.44.35230",
+    "sdk": "10.0.26100.0",
+    "DEV_BUILD": true,
+    "BUILD_PACKAGE": true
+  },
+  "build": {
+    "executable_name": "openxcom.exe",
+    "executable_bytes": 4950016,
+    "executable_sha256": "9f7bf746d27e7ce46b8691a2d433fba706f0d4d504683b4b330ac859cafb8cdd",
+    "version_suffix": ".ffe71cea8",
+    "generated_version_header_sha256": "b41317c9726270fcee9d6a926e62093a7a3e7d750a165da85fde9bede5f4fa79"
+  }
+}

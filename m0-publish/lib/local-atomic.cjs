@@ -2,6 +2,9 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
+const testIsolation = require('./test-isolation-guard.cjs');
+
+testIsolation.ensureInstalled();
 
 const DEFAULT_ATOMIC_RENAME_ATTEMPTS = 5;
 const DEFAULT_ATOMIC_RENAME_BACKOFF_MS = 8;
@@ -56,6 +59,8 @@ function renameWithBoundedRetry(tmp, filePath, renameSync, options = {}) {
 }
 
 function writeTextAtomic(filePath, text, writeFileSync = fs.writeFileSync, renameSync = fs.renameSync, options = {}) {
+  // AUD-027: always creates the real parent folder, so check before any write.
+  testIsolation.assertTestWriteAllowed(filePath, 'writeTextAtomic');
   const dir = path.dirname(filePath);
   fs.mkdirSync(dir, { recursive: true });
   const tmp = uniqueAtomicTempPath(filePath);

@@ -44,6 +44,8 @@ const MOVE_RESULT_CONSUMER_RULES = [
   },
 ];
 
+const { OUTCOME_UNCERTAIN_CLASS, OUTCOME_UNCERTAIN_GUIDANCE, isOutcomeUncertain } = require('./outcome-certainty.cjs');
+
 const TERMINAL_MOVE_STATUSES = new Set(['COMPLETED', 'INTERRUPTED', 'FAILED', 'REJECTED']);
 
 /** Engine movement_stop_reason values observed in CompanionCommandCore (authoritative only). */
@@ -56,6 +58,7 @@ const KNOWN_MOVEMENT_STOP_REASONS = new Set([
   'insufficient_energy',
   'actor_incapacitated',
   'authority_lost',
+  'authority_context_unavailable',
   'movement_incomplete',
   'no_progress',
 ]);
@@ -69,6 +72,7 @@ const MOVEMENT_STOP_REASON_LABELS = Object.freeze({
   insufficient_energy: 'Insufficient stamina',
   actor_incapacitated: 'Actor incapacitated',
   authority_lost: 'Authority lost (no longer AI-controlled)',
+  authority_context_unavailable: 'AI ownership context unavailable',
   movement_incomplete: 'Movement incomplete',
   no_progress: 'No progress toward destination',
 });
@@ -132,6 +136,7 @@ function resolveMoveInterruptionCause(result) {
 }
 
 const MOVE_OUTCOME_CLASS = Object.freeze({
+  OUTCOME_UNCERTAIN: OUTCOME_UNCERTAIN_CLASS,
   COMPLETED_VERIFIED_DESTINATION: 'completed_verified_destination',
   INTERRUPTED_KNOWN_FINAL_POSITION: 'interrupted_known_final_position',
   FAILED_OR_REJECTED: 'failed_or_rejected',
@@ -147,6 +152,10 @@ function resolveMoveOutcomeClass(result, command, classified) {
   const status = classified?.status ?? result.status;
   if (status === 'ACCEPTED' || status === 'EXECUTING') {
     return MOVE_OUTCOME_CLASS.NON_TERMINAL;
+  }
+  if (isOutcomeUncertain(result)) {
+    // Stage 4 §6.4: neither success nor failure; no position claim.
+    return MOVE_OUTCOME_CLASS.OUTCOME_UNCERTAIN;
   }
   if (status === 'REJECTED' || status === 'FAILED') {
     return MOVE_OUTCOME_CLASS.FAILED_OR_REJECTED;
@@ -266,7 +275,9 @@ function classifyMoveTerminalOutcome(result, command = null) {
   });
 
   let terminalMeaning = 'non_terminal_or_unknown';
-  if (status === 'COMPLETED') {
+  if (isOutcomeUncertain(result)) {
+    terminalMeaning = 'outcome_uncertain_refresh_required';
+  } else if (status === 'COMPLETED') {
     terminalMeaning = tacticalSuccess
       ? 'walk_finished_on_commanded_destination'
       : 'completed_status_but_destination_not_verified';
@@ -381,6 +392,10 @@ function buildMoveTerminalMessage(result, command = null) {
     return lines.join('\n');
   }
 
+  if (isOutcomeUncertain(result)) {
+    return ['MOVE outcome uncertain', OUTCOME_UNCERTAIN_GUIDANCE].join('\n');
+  }
+
   if (status === 'INTERRUPTED') {
     const lines = ['MOVE interrupted'];
     const stopLine = formatStopCausePresentationLine(stopCause);
@@ -461,7 +476,9 @@ function buildMoveOutcomeBrief(result, command = null) {
   const stopCause = resolveMoveInterruptionCause(result);
   const terminalMessage = buildMoveTerminalMessage(result, command);
   const lines = [];
-  if (classified.outcomeClass === MOVE_OUTCOME_CLASS.COMPLETED_VERIFIED_DESTINATION) {
+  if (classified.outcomeClass === MOVE_OUTCOME_CLASS.OUTCOME_UNCERTAIN) {
+    lines.push(`MOVE ${OUTCOME_UNCERTAIN_GUIDANCE} No position is claimed for the unit.`);
+  } else if (classified.outcomeClass === MOVE_OUTCOME_CLASS.COMPLETED_VERIFIED_DESTINATION) {
     const p = classified.finalPosition;
     lines.push(
       `MOVE verified on commanded destination (x:${p.x}, y:${p.y}, z:${p.z}). Safe to refresh binding before the next order — do not auto-chain without fresh commandBinding.`,

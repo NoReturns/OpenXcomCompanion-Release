@@ -28,6 +28,13 @@ const DEFAULT_STARTUP_TIMEOUT_MS = 15000;
 const CANONICAL_STARTUP_TIMEOUT_MS = 30000;
 const STARTUP_POST_DEADLINE_VERIFY_MS = 5000;
 const DEFAULT_STARTUP_POLL_MS = 50;
+const PROCESS_QUERY_ASYNC_TIMEOUT_MS = 20000;
+/**
+ * TECH-DEBT-01: every synchronous PowerShell/WMI query is bounded. Three of these (inventory +
+ * game identity + this worker's identity) fit inside WORKER_MAX_UNCLAIMED_BLOCK_MS (15 s).
+ * Measured healthy queries take 0.2-0.8 s.
+ */
+const PROCESS_QUERY_SYNC_TIMEOUT_MS = 5000;
 const START_LOCK_STALE_MS = 30000;
 
 let inProcessEnsurePromise = null;
@@ -866,6 +873,55 @@ function parseWmiCreationDateToMs(creationDate) {
   return Number.isFinite(parsed) ? parsed : null;
 }
 
+/*
+ * TECH-DEBT-01: process-query outcomes are three-way.
+ *   - ok: true                     the query answered and the process exists.
+ *   - ok: false (definitive)       the query answered: no such process (process_not_found,
+ *                                  invalid_pid). This is evidence of termination.
+ *   - ok: false, unknown: true     the query did not answer (failed, timed out, skipped by the
+ *                                  blocking budget or failure backoff). This is NOT evidence of
+ *                                  termination and NOT evidence of identity.
+ */
+const PROCESS_QUERY_FAILED_REASON = 'process_creation_query_failed';
+const PROCESS_QUERY_TIMEOUT_REASON = 'process_creation_query_timeout';
+const PROCESS_QUERY_BUDGET_REASON = 'process_query_budget_exhausted';
+const PROCESS_QUERY_BACKOFF_REASON = 'process_query_backoff';
+/** Stage 4 final: the async query was aborted (shutdown), or no fresh answer exists for the caller. */
+const PROCESS_QUERY_CANCELLED_REASON = 'process_query_cancelled';
+const PROCESS_QUERY_NOT_REFRESHED_REASON = 'process_query_not_refreshed';
+const PROCESS_QUERY_UNKNOWN_REASONS = new Set([
+  PROCESS_QUERY_FAILED_REASON,
+  PROCESS_QUERY_CANCELLED_REASON,
+  PROCESS_QUERY_NOT_REFRESHED_REASON,
+  PROCESS_QUERY_TIMEOUT_REASON,
+  PROCESS_QUERY_BUDGET_REASON,
+  PROCESS_QUERY_BACKOFF_REASON,
+  'process_inventory_query_failed',
+  'process_inventory_query_timeout',
+]);
+
+function isProcessQueryUnknownReason(reason) {
+  return PROCESS_QUERY_UNKNOWN_REASONS.has(reason);
+}
+
+function isProcessQueryUnknownResult(result) {
+  if (!result || typeof result !== 'object') {
+    return true;
+  }
+  if (result.ok !== false) {
+    return false;
+  }
+  return result.unknown === true || isProcessQueryUnknownReason(result.reason);
+}
+
+function unknownQueryResult(reason, extra = {}) {
+  return { ok: false, unknown: true, reason, ...extra };
+}
+
+function isQueryTimeoutError(error) {
+  return Boolean(error) && (error.code === 'ETIMEDOUT' || (error.killed === true && Boolean(error.signal)));
+}
+
 function defaultGetProcessCreationIdentity(pid, deps = {}) {
   if (deps.getProcessCreationIdentity) {
     return deps.getProcessCreationIdentity(pid, deps);
@@ -873,7 +929,7 @@ function defaultGetProcessCreationIdentity(pid, deps = {}) {
   if (!Number.isFinite(pid) || pid <= 0) {
     return { ok: false, reason: 'invalid_pid' };
   }
-  if (process.platform !== 'win32') {
+  if ((deps.platform ?? process.platform) !== 'win32') {
     return {
       ok: true,
       creationMs: null,
@@ -881,30 +937,73 @@ function defaultGetProcessCreationIdentity(pid, deps = {}) {
       commandLine: null,
     };
   }
+  let out;
   try {
-    const script = [
-      `$p = Get-CimInstance Win32_Process -Filter \"ProcessId=${pid}\" -ErrorAction SilentlyContinue`,
-      'if (-not $p) { Write-Output \"{}\"; exit 0 }',
-      '$ms = [DateTimeOffset]::new($p.CreationDate.ToUniversalTime()).ToUnixTimeMilliseconds()',
-      '[pscustomobject]@{ creationMs = $ms; executablePath = $p.ExecutablePath; commandLine = $p.CommandLine } | ConvertTo-Json -Compress',
-    ].join('; ');
-    const out = execFileSyncHidden('powershell.exe', ['-NoProfile', '-Command', script], {
+    out = execFileSyncHidden('powershell.exe', ['-NoProfile', '-Command', buildCreationIdentityScript(pid)], {
       encoding: 'utf8',
       stdio: ['ignore', 'pipe', 'ignore'],
-    }).trim();
-    if (!out || out === '{}') {
-      return { ok: false, reason: 'process_not_found' };
-    }
-    const row = JSON.parse(out);
-    return {
-      ok: true,
-      creationMs: parseWmiCreationDateToMs(row.creationMs),
-      executablePath: row.executablePath ?? null,
-      commandLine: row.commandLine ?? null,
-    };
-  } catch {
-    return { ok: false, reason: 'process_creation_query_failed' };
+      timeout: deps.processQueryTimeoutMs ?? PROCESS_QUERY_SYNC_TIMEOUT_MS,
+      killSignal: 'SIGKILL',
+    });
+  } catch (error) {
+    return unknownQueryResult(isQueryTimeoutError(error) ? PROCESS_QUERY_TIMEOUT_REASON : PROCESS_QUERY_FAILED_REASON);
   }
+  try {
+    return parseCreationIdentityOutput(out);
+  } catch {
+    return unknownQueryResult(PROCESS_QUERY_FAILED_REASON);
+  }
+}
+
+function buildCreationIdentityScript(pid) {
+  return [
+    `$p = Get-CimInstance Win32_Process -Filter \"ProcessId=${Number(pid)}\" -ErrorAction SilentlyContinue`,
+    'if (-not $p) { Write-Output \"{}\"; exit 0 }',
+    '$ms = [DateTimeOffset]::new($p.CreationDate.ToUniversalTime()).ToUnixTimeMilliseconds()',
+    '[pscustomobject]@{ creationMs = $ms; executablePath = $p.ExecutablePath; commandLine = $p.CommandLine } | ConvertTo-Json -Compress',
+  ].join('; ');
+}
+
+function parseCreationIdentityOutput(rawOut) {
+  const out = String(rawOut ?? '').trim();
+  if (!out || out === '{}') {
+    return { ok: false, reason: 'process_not_found' };
+  }
+  const row = JSON.parse(out);
+  if (!row || typeof row !== 'object' || Array.isArray(row)) {
+    // Malformed output is not an answer (Stage 4 final): callers map the throw to unknown.
+    throw new Error('process creation identity output malformed');
+  }
+  return {
+    ok: true,
+    creationMs: parseWmiCreationDateToMs(row.creationMs),
+    executablePath: row.executablePath ?? null,
+    commandLine: row.commandLine ?? null,
+  };
+}
+
+/**
+ * Non-blocking creation-identity query (RETRIEVE-FIX-01). Same WMI query and result shape as
+ * getProcessCreationIdentity; rejects on query failure so callers can keep a prior good value.
+ */
+async function getProcessCreationIdentityAsync(pid, deps = {}) {
+  if (typeof deps.getProcessCreationIdentityAsync === 'function') {
+    return deps.getProcessCreationIdentityAsync(pid, deps);
+  }
+  if (!Number.isFinite(pid) || pid <= 0) {
+    return { ok: false, reason: 'invalid_pid' };
+  }
+  if ((deps.platform ?? process.platform) !== 'win32') {
+    return defaultGetProcessCreationIdentity(pid, {});
+  }
+  const { execFileHiddenAsync } = require('./exec-file-sync.cjs');
+  const out = await execFileHiddenAsync('powershell.exe', ['-NoProfile', '-Command', buildCreationIdentityScript(pid)], {
+    timeout: deps.processQueryTimeoutMs ?? PROCESS_QUERY_ASYNC_TIMEOUT_MS,
+    killSignal: 'SIGKILL',
+    maxBuffer: 1024 * 1024,
+    ...(deps.signal ? { signal: deps.signal } : {}),
+  });
+  return parseCreationIdentityOutput(out);
 }
 
 function pidIsRunningForDeps(pid, deps = {}) {
@@ -914,27 +1013,22 @@ function pidIsRunningForDeps(pid, deps = {}) {
   return isProcessRunning(pid, deps.platform);
 }
 
-function isProcessRunning(pid, platform = process.platform) {
+/**
+ * Lightweight liveness probe: signal 0 sends nothing, it only asks the OS whether the PID is a
+ * live process (libuv checks STILL_ACTIVE on Windows). EPERM means it exists but is not ours to
+ * signal. Replaces a per-call PowerShell spawn (~300 ms each) that stalled the daemon tick
+ * (RETRIEVE-FIX-01). PID-reuse protection stays with getProcessCreationIdentity.
+ */
+function isProcessRunning(pid, platform = process.platform, killImpl = process.kill) {
+  void platform;
   if (!Number.isFinite(pid) || pid <= 0) {
     return false;
   }
-  if (platform !== 'win32') {
-    try {
-      process.kill(pid, 0);
-      return true;
-    } catch {
-      return false;
-    }
-  }
   try {
-    const out = execFileSyncHidden('powershell.exe', [
-      '-NoProfile',
-      '-Command',
-      `(Get-Process -Id ${pid} -ErrorAction SilentlyContinue) -ne $null`,
-    ], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
-    return out.toLowerCase() === 'true';
-  } catch {
-    return false;
+    killImpl.call(process, pid, 0);
+    return true;
+  } catch (error) {
+    return Boolean(error && error.code === 'EPERM');
   }
 }
 
@@ -948,28 +1042,82 @@ function defaultListOnDemandDaemonProcesses(deps = {}) {
   if (deps.listProcesses) {
     return deps.listProcesses(deps);
   }
-  if (process.platform !== 'win32') {
-    return [];
-  }
+  // Legacy contract: a failed inventory reads as "no daemons". Callers that must tell
+  // "none" from "unknown" use listOnDemandDaemonProcessesChecked (TECH-DEBT-01).
   try {
-    const script = 'Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like "*companion-on-demand-relay-daemon.cjs*" } | Select-Object ProcessId, CommandLine | ConvertTo-Json -Compress';
-    const out = execFileSyncHidden('powershell.exe', ['-NoProfile', '-Command', script], {
-      encoding: 'utf8',
-      maxBuffer: 4 * 1024 * 1024,
-      stdio: ['ignore', 'pipe', 'pipe'],
-    }).trim();
-    if (!out) {
-      return [];
-    }
-    const parsed = JSON.parse(out);
-    const rows = Array.isArray(parsed) ? parsed : [parsed];
-    return rows
-      .filter((row) => row && row.ProcessId)
-      .filter((row) => !/powershell(\.exe)?/i.test(row.CommandLine || ''))
-      .map((row) => ({ pid: row.ProcessId, commandLine: row.CommandLine || '' }));
+    return listOnDemandDaemonProcessesChecked(deps);
   } catch {
     return [];
   }
+}
+
+/**
+ * Bounded synchronous daemon inventory that throws on failure instead of returning [] so a
+ * failed query is never mistaken for "no competing workers" (TECH-DEBT-01). The thrown error
+ * carries code PROCESS_INVENTORY_TIMEOUT or PROCESS_INVENTORY_FAILED.
+ */
+function listOnDemandDaemonProcessesChecked(deps = {}) {
+  if ((deps.platform ?? process.platform) !== 'win32') {
+    return [];
+  }
+  let out;
+  try {
+    out = execFileSyncHidden('powershell.exe', ['-NoProfile', '-Command', DAEMON_LIST_SCRIPT], {
+      encoding: 'utf8',
+      maxBuffer: 4 * 1024 * 1024,
+      stdio: ['ignore', 'pipe', 'pipe'],
+      timeout: deps.processQueryTimeoutMs ?? PROCESS_QUERY_SYNC_TIMEOUT_MS,
+      killSignal: 'SIGKILL',
+    });
+  } catch (error) {
+    const wrapped = new Error(`daemon inventory query ${isQueryTimeoutError(error) ? 'timed out' : 'failed'}`);
+    wrapped.code = isQueryTimeoutError(error) ? 'PROCESS_INVENTORY_TIMEOUT' : 'PROCESS_INVENTORY_FAILED';
+    throw wrapped;
+  }
+  try {
+    return parseDaemonListOutput(out);
+  } catch {
+    const wrapped = new Error('daemon inventory output unparseable');
+    wrapped.code = 'PROCESS_INVENTORY_FAILED';
+    throw wrapped;
+  }
+}
+
+const DAEMON_LIST_SCRIPT = 'Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like "*companion-on-demand-relay-daemon.cjs*" } | Select-Object ProcessId, CommandLine | ConvertTo-Json -Compress';
+
+function parseDaemonListOutput(rawOut) {
+  const out = String(rawOut ?? '').trim();
+  if (!out) {
+    return [];
+  }
+  const parsed = JSON.parse(out);
+  const rows = Array.isArray(parsed) ? parsed : [parsed];
+  return rows
+    .filter((row) => row && row.ProcessId)
+    .filter((row) => !/powershell(\.exe)?/i.test(row.CommandLine || ''))
+    .map((row) => ({ pid: row.ProcessId, commandLine: row.CommandLine || '' }));
+}
+
+/**
+ * Non-blocking daemon process inventory (RETRIEVE-FIX-01). Same query and row shape as
+ * defaultListOnDemandDaemonProcesses; rejects on failure instead of returning [] so a cache
+ * never replaces a good inventory with an empty one.
+ */
+async function listOnDemandDaemonProcessesAsync(deps = {}) {
+  if (typeof deps.listProcessesAsync === 'function') {
+    return deps.listProcessesAsync(deps);
+  }
+  if ((deps.platform ?? process.platform) !== 'win32') {
+    return [];
+  }
+  const { execFileHiddenAsync } = require('./exec-file-sync.cjs');
+  const out = await execFileHiddenAsync('powershell.exe', ['-NoProfile', '-Command', DAEMON_LIST_SCRIPT], {
+    timeout: deps.processQueryTimeoutMs ?? PROCESS_QUERY_ASYNC_TIMEOUT_MS,
+    killSignal: 'SIGKILL',
+    maxBuffer: 4 * 1024 * 1024,
+    ...(deps.signal ? { signal: deps.signal } : {}),
+  });
+  return parseDaemonListOutput(out);
 }
 
 function findLegacyContinuousWatchers(deps = {}) {
@@ -1016,6 +1164,21 @@ module.exports = {
   CANONICAL_STARTUP_TIMEOUT_MS,
   STARTUP_POST_DEADLINE_VERIFY_MS,
   getProcessCreationIdentity: defaultGetProcessCreationIdentity,
+  getProcessCreationIdentityAsync,
+  buildCreationIdentityScript,
+  parseCreationIdentityOutput,
+  PROCESS_QUERY_ASYNC_TIMEOUT_MS,
+  PROCESS_QUERY_SYNC_TIMEOUT_MS,
+  PROCESS_QUERY_FAILED_REASON,
+  PROCESS_QUERY_TIMEOUT_REASON,
+  PROCESS_QUERY_BUDGET_REASON,
+  PROCESS_QUERY_BACKOFF_REASON,
+  PROCESS_QUERY_CANCELLED_REASON,
+  PROCESS_QUERY_NOT_REFRESHED_REASON,
+  isProcessQueryUnknownReason,
+  isProcessQueryUnknownResult,
+  unknownQueryResult,
+  isQueryTimeoutError,
   parseWmiCreationDateToMs,
   resolveDaemonPidPath,
   resolveDaemonReadyPath,
@@ -1031,6 +1194,10 @@ module.exports = {
   tryReuseLiveDaemonForStart,
   waitForEstablishedDaemonReady,
   defaultListOnDemandDaemonProcesses,
+  listOnDemandDaemonProcessesChecked,
+  listOnDemandDaemonProcessesAsync,
+  parseDaemonListOutput,
+  DAEMON_LIST_SCRIPT,
   findLegacyContinuousWatchers,
   stopProcessTree,
   startOnDemandDaemonVerified,

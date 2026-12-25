@@ -8,6 +8,7 @@ const {
   RELAY_CONTENT_PATHS,
   DEFAULT_COMMAND_MAX_BYTES,
   DEFAULT_RESULT_MAX_BYTES,
+  tacticalResultPublication,
 } = require('./github-relay.cjs');
 const { assertRelayOptionsMatchContract } = require('./relay-isolation-config.cjs');
 const { redactSecrets } = require('./on-demand-daemon-diagnostics.cjs');
@@ -317,10 +318,11 @@ function bindTransactionScopeToContext(ctx, scope) {
       result,
       `M1 tactical result ${commandId.slice(0, 8)} ${result.status}`,
       DEFAULT_RESULT_MAX_BYTES,
+      tacticalResultPublication(content.deps?.ledger, commandId, result),
     );
   };
   watcher.fetchRemoteResult = async () => {
-    const remote = content.readFile(paths.tacticalResult, DEFAULT_RESULT_MAX_BYTES);
+    const remote = await content.readFile(paths.tacticalResult, DEFAULT_RESULT_MAX_BYTES);
     if (!remote) {
       return null;
     }

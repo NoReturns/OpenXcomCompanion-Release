@@ -1,11 +1,13 @@
 'use strict';
 
+const { assertOperationCurrent, runWatchPoll, stopWatchPoll } = require('./github-transport.cjs');
+
 const fs = require('node:fs');
 const path = require('node:path');
 const YAML = require('yaml');
 const { parseBriefingRequestJson, BriefingRequestError } = require('./briefing-request.cjs');
 const { verifyBriefingSnapshot, BriefingSnapshotError } = require('./briefing-snapshot.cjs');
-const { buildRelayPayload } = require('./tactical-publish.cjs');
+const { buildObservedRelayPayload } = require('./tactical-publish.cjs');
 const { tryAttachDropOutcomeBriefToRelayOptions } = require('./drop-result-ground-placement.cjs');
 const {
   loadJournal,
@@ -57,6 +59,9 @@ class BriefingWatcher {
     this.pendingRequestId = null;
     this._timer = null;
     this._loggedTerminal = new Set();
+    // A10-07: the latest retryable publish failure. It writes no ack or journal record, so
+    // runSendOnce reads it here instead of mistaking the previous request's ack for its outcome.
+    this.lastRetryableOutcome = null;
 
     if (this.signal) {
       this.signal.addEventListener('abort', () => this.stop(), { once: true });
@@ -79,6 +84,7 @@ class BriefingWatcher {
   }
 
   writeAck(ack) {
+    assertOperationCurrent();
     writeBriefingAckAtomic(this.ackDir, {
       ...ack,
       acked_at: new Date(this.now()).toISOString(),
@@ -185,6 +191,7 @@ class BriefingWatcher {
         error_code: code,
         message,
       });
+      assertOperationCurrent();
       persistJournal(this.stateDir, journal);
       this.writeAck({
         request_id: request.request_id,
@@ -222,7 +229,7 @@ class BriefingWatcher {
       existsSync: this.existsSync,
       readFileSync: this.readFileSync,
     });
-    const relay = buildRelayPayload(verified.tactical, publishedAt, {
+    const relay = await buildObservedRelayPayload(verified.tactical, publishedAt, {
       request_id: request.request_id,
       session_id: request.session_id,
       turn: request.turn,
@@ -302,6 +309,7 @@ class BriefingWatcher {
         error_code: code,
         message: publishOutcome.error.message,
       });
+      assertOperationCurrent();
       persistJournal(this.stateDir, journal);
       this.writeAck({
         request_id: request.request_id,
@@ -330,6 +338,12 @@ class BriefingWatcher {
     }
 
     if (publishOutcome.kind === 'retryable') {
+      this.lastRetryableOutcome = {
+        request_id: request.request_id,
+        snapshot_sha256: verified.digest,
+        code: publishOutcome.code,
+        message: publishOutcome.error.message || String(publishOutcome.error),
+      };
       this.log(`Publish failed (retryable): ${publishOutcome.error.message || String(publishOutcome.error)}`);
       return;
     }
@@ -342,6 +356,7 @@ class BriefingWatcher {
         error_code: code,
         message: publishOutcome.writeError?.message || 'Manual artifact write failed.',
       });
+      assertOperationCurrent();
       persistJournal(this.stateDir, journal);
       this.writeAck({
         request_id: request.request_id,
@@ -368,6 +383,7 @@ class BriefingWatcher {
         snapshot_sha256: verified.digest,
         manual_artifact_sha256: publishOutcome.exportResult.sha256,
       });
+      assertOperationCurrent();
       persistJournal(this.stateDir, journal);
       const artifactPath = publishOutcome.exportResult.path;
       this.writeAck({
@@ -405,6 +421,7 @@ class BriefingWatcher {
         snapshot_sha256: verified.digest,
         skipped_remote: true,
       });
+      assertOperationCurrent();
       persistJournal(this.stateDir, journal);
       this.writeAck({
         request_id: request.request_id,
@@ -466,7 +483,7 @@ class BriefingWatcher {
     if (!this.running || this.signal?.aborted) {
       return;
     }
-    this._pollOnce()
+    runWatchPoll(this, () => this._pollOnce())
       .catch((error) => {
         this.log(`Briefing watcher error: ${error.message || String(error)}`);
       })
@@ -490,6 +507,7 @@ class BriefingWatcher {
   stop(failed = false) {
     const wasRunning = this.running;
     this.running = false;
+    stopWatchPoll(this);
     if (this._timer) {
       clearInterval(this._timer);
       this._timer = null;

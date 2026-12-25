@@ -1,5 +1,6 @@
 'use strict';
 
+const { observeSnapshotForFreshness } = require('./relay-write-ledger-default.cjs');
 const crypto = require('node:crypto');
 const { decodePackedV1Base64, maxPackedTerrainDataBase64Length } = require('./terrain-packed-v1.cjs');
 const { decodeSparseV1Base64 } = require('./terrain-semantics-sparse-v1.cjs');
@@ -624,12 +625,26 @@ function isRosterSoldierCasualtySubjectNameAllowed(subjectUnitId, units) {
  * no longer appears in export-time units[] (KIA, removed). When still exported, enforce origin
  * consistency only — never invent or require current positions, health, or visibility.
  */
-function assertHistoricalPerceptionUnitRowWhenExported(unitId, unitById, index, roleLabel) {
+/**
+ * @param {{ hostileBattleUnitOnly?: boolean }} [options] hostileBattleUnitOnly: battle-unit
+ *   ids must have hostile originalFaction (no neutral, no friendly HWP). Casualty
+ *   attribution allows neutral civilians (PERCEPTION-B4) and friendly HWPs (M1-HWP-S5);
+ *   reaction shooters do not: the engine attaches a reaction subjectUnitId only for
+ *   hostile-origin or roster-soldier actors (shouldAttachReactionAttackSubjectId).
+ */
+function assertHistoricalPerceptionUnitRowWhenExported(unitId, unitById, index, roleLabel, options = {}) {
   const row = unitById.get(unitId);
   if (!row) {
     return;
   }
   if (unitId >= 1_000_000) {
+    if (options.hostileBattleUnitOnly) {
+      assert(
+        row.originalFaction === FACTION_HOSTILE,
+        `perceptionLog.events[${index}] ${roleLabel} hostile origin invalid`,
+      );
+      return;
+    }
     if (isFriendlyHwpUnit(row)) {
       return;
     }
@@ -2214,7 +2229,9 @@ function validatePerceptionEvent(raw, index, friendlyUnitIds, units) {
         shooterIsRoster || shooterIsHostile,
         `perceptionLog.events[${index}].subjectUnitId must be roster soldier or hostile reactor`,
       );
-      assertHistoricalPerceptionUnitRowWhenExported(subjectUnitId, unitById, index, 'reaction shooter');
+      assertHistoricalPerceptionUnitRowWhenExported(subjectUnitId, unitById, index, 'reaction shooter', {
+        hostileBattleUnitOnly: true,
+      });
       if (shooterIsHostile) {
         assert(
           confidence === 'source_visible',
@@ -2789,6 +2806,12 @@ function computeSnapshotId(tactical) {
   return crypto.createHash('sha256').update(canonicalTacticalJson(tactical), 'utf8').digest('hex');
 }
 
+async function buildObservedRelayPayload(tactical, publishedAt, briefingMeta = null, options = {}) {
+  const relay = buildRelayPayload(tactical, publishedAt, briefingMeta, options);
+  await observeSnapshotForFreshness(relay.snapshot_id);
+  return relay;
+}
+
 function buildRelayPayload(tactical, publishedAt, briefingMeta = null, options = {}) {
   const snapshotId = computeSnapshotId(tactical);
   const payload = {
@@ -2910,6 +2933,7 @@ module.exports = {
   canonicalTacticalJson,
   computeSnapshotId,
   buildRelayPayload,
+  buildObservedRelayPayload,
   loadAndValidateSnapshotFromText,
   maxPackedTerrainDataBase64Length,
 };

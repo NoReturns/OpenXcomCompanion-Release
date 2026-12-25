@@ -3,8 +3,9 @@
 const fs = require('node:fs');
 const crypto = require('node:crypto');
 const { DEFAULT_BASE_STATE_PATH } = require('./relay-config.cjs');
-const { createRelayPublisher, checkGhAuthReadiness } = require('./github-relay.cjs');
+const { createRelayPublisher, checkGhAuthReadiness, observedPublication } = require('./github-relay.cjs');
 const { sha256HexLower } = require('./briefing-snapshot.cjs');
+const { isGhAuthBypassAllowed } = require('./test-isolation-guard.cjs');
 
 const BASE_INTELLIGENCE_FILENAME = 'companion-base-intelligence.json';
 /** Relay-only snapshot staged at strategic SEND (isolated from F8/manual canonical export). */
@@ -106,7 +107,7 @@ async function publishStrategicBaseState(ctx, pending = null) {
     ctx.log?.(`Dry-run strategic base-state publish ${readiness.digest.slice(0, 12)}.`);
     return { ok: true, dryRun: true, digest: readiness.digest };
   }
-  if (!checkGhAuthReadiness()) {
+  if (!isGhAuthBypassAllowed(ctx) && !await checkGhAuthReadiness(ctx.dispatcher)) {
     return { ok: false, reason: 'GitHub CLI not authenticated.', code: 'AUTH_FAILED' };
   }
   const publishedAt = new Date(ctx.now()).toISOString();
@@ -125,6 +126,9 @@ async function publishStrategicBaseState(ctx, pending = null) {
     statePath: baseStatePath,
     maxBytes: STRATEGIC_EXPORT_MAX_BYTES + 4096,
     commitMessagePrefix: 'M1 strategic base snapshot',
+    // Stage 4 D4: ordered by first observation of the strategic export digest.
+    publication: observedPublication(publisher.deps?.ledger, 'strategic_export', readiness.digest,
+      (value) => value?.snapshot_sha256 ?? null),
   });
     if (outcome.skipped) {
       return { ok: true, skipped: true, digest: readiness.digest };

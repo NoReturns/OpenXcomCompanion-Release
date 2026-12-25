@@ -85,6 +85,176 @@ function writeDaemonHealth(snapshotDir, payload, io = {}) {
   return true;
 }
 
+// R04-01: the periodic heartbeat used writeDaemonHealth (synchronous mkdir, write and rename),
+// which blocked the event loop for hundreds of milliseconds on a stalled SMR drive. The writer
+// below does the same ownership check and the same atomic temp-file + rename publication with
+// fs.promises. At most one write is in flight and at most one (the newest) waits behind it, so
+// work stays bounded and an older heartbeat can never be renamed over a newer one. Terminal
+// writes (failure exit) queue behind the in-flight write and close the writer, and drain() lets
+// shutdown wait for it before the synchronous STOPPED/EXITED records. Lifecycle callers keep
+// using writeDaemonHealth unchanged.
+const asyncHealthWritesInFlight = new Set();
+const HEALTH_RENAME_ATTEMPTS = 5;
+const HEALTH_RENAME_BACKOFF_MS = 8;
+
+async function readOwnershipRecordAsync(snapshotDir, fsp = fs.promises) {
+  const { resolveOwnershipPath } = require('./on-demand-daemon-ownership.cjs');
+  try {
+    return JSON.parse(await fsp.readFile(resolveOwnershipPath(snapshotDir), 'utf8'));
+  } catch {
+    return null;
+  }
+}
+
+async function writeDaemonHealthAsyncOnce(snapshotDir, payload, io = {}) {
+  const fsp = io.promises ?? fs.promises;
+  const token = io.ownershipToken;
+  if (token && !ownershipMatchesToken(await readOwnershipRecordAsync(snapshotDir, fsp), token)) {
+    return false;
+  }
+  const {
+    uniqueAtomicTempPath, isTransientRenameError,
+  } = require('./local-atomic.cjs');
+  const { assertTestWriteAllowed } = require('./test-isolation-guard.cjs');
+  const healthPath = resolveHealthPath(snapshotDir);
+  assertTestWriteAllowed(healthPath, 'writeDaemonHealthAsync');
+  const text = `${JSON.stringify({
+    schema_version: 1,
+    script: DAEMON_SCRIPT_NAME,
+    updated_at_ms: Date.now(),
+    ...payload,
+  }, null, 2)}\n`;
+  const tmp = uniqueAtomicTempPath(healthPath);
+  try {
+    try {
+      await fsp.writeFile(tmp, text, 'utf8');
+    } catch (error) {
+      if (error?.code !== 'ENOENT') throw error;
+      await fsp.mkdir(path.dirname(healthPath), { recursive: true });
+      await fsp.writeFile(tmp, text, 'utf8');
+    }
+    for (let attempt = 1; ; attempt += 1) {
+      try {
+        await fsp.rename(tmp, healthPath);
+        return true;
+      } catch (error) {
+        if (attempt >= HEALTH_RENAME_ATTEMPTS || !isTransientRenameError(error)) throw error;
+        await new Promise((resolve) => setTimeout(resolve, HEALTH_RENAME_BACKOFF_MS * attempt));
+      }
+    }
+  } catch (error) {
+    await fsp.unlink(tmp).catch(() => {});
+    if (io.recordMarkerWriteFailure !== false) {
+      const { appendDiagnosticEvent } = require('./on-demand-daemon-diagnostics.cjs');
+      appendDiagnosticEvent(snapshotDir, {
+        kind: 'marker_write_failed',
+        marker: 'daemon_health',
+        pid: payload?.pid ?? process.pid,
+        state: payload?.state ?? null,
+        code: error?.code ?? null,
+        message: error?.message ? String(error.message).slice(0, 240) : 'unknown',
+      }, io);
+    }
+    throw error;
+  }
+}
+
+/**
+ * Asynchronous heartbeat writer. Callbacks report the outcome of each write:
+ * onWritten(payload) after publication, onOwnershipLost(payload) when the ownership token no longer
+ * matches (nothing written), onError(error, payload) when the write failed.
+ */
+function createAsyncHealthWriter(snapshotDir, io = {}, callbacks = {}) {
+  let running = null;
+  let pending = null;
+  let pendingWaiters = [];
+  let closed = false;
+
+  function releasePendingWaiters() {
+    const waiters = pendingWaiters;
+    pendingWaiters = [];
+    for (const resolve of waiters) resolve();
+  }
+
+  function start(payload) {
+    const job = writeDaemonHealthAsyncOnce(snapshotDir, payload, io).then((written) => {
+      if (written === false) callbacks.onOwnershipLost?.(payload);
+      else callbacks.onWritten?.(payload);
+    }, (error) => {
+      callbacks.onError?.(error, payload);
+    }).finally(() => {
+      asyncHealthWritesInFlight.delete(job);
+      running = null;
+      if (pending && !closed) {
+        const next = pending;
+        const waiters = pendingWaiters;
+        pending = null;
+        pendingWaiters = [];
+        start(next).finally(() => { for (const resolve of waiters) resolve(); });
+      } else {
+        releasePendingWaiters();
+      }
+    });
+    running = job;
+    asyncHealthWritesInFlight.add(job);
+    return job;
+  }
+
+  return {
+    /**
+     * Latest wins: replaces any heartbeat still waiting behind the in-flight write. The returned
+     * promise settles once this heartbeat, or a newer one that replaced it, has been published
+     * (or dropped by close); it never rejects. Callers that must publish before acting (the
+     * Retrieve claim) await it; the periodic heartbeat does not.
+     */
+    write(payload) {
+      if (closed) return Promise.resolve();
+      if (!running) return start(payload);
+      pending = payload;
+      return new Promise((resolve) => { pendingWaiters.push(resolve); });
+    },
+    /** Final record: closes the writer, drops the waiting heartbeat, writes after the in-flight one. */
+    writeTerminal(payload) {
+      if (closed) return running ?? Promise.resolve();
+      closed = true;
+      pending = null;
+      releasePendingWaiters();
+      const previous = running ?? Promise.resolve();
+      const job = previous.then(() => writeDaemonHealthAsyncOnce(snapshotDir, payload, io)).then(
+        (written) => { if (written !== false) callbacks.onWritten?.(payload); },
+        (error) => { callbacks.onError?.(error, payload); },
+      ).finally(() => {
+        asyncHealthWritesInFlight.delete(job);
+        if (running === job) running = null;
+      });
+      running = job;
+      asyncHealthWritesInFlight.add(job);
+      return job;
+    },
+    /** Closes the writer (no further heartbeats) and resolves once nothing is in flight. */
+    async drain() {
+      closed = true;
+      pending = null;
+      releasePendingWaiters();
+      while (running) await running;
+    },
+    get pending() { return Boolean(pending); },
+    get inFlight() { return Boolean(running); },
+  };
+}
+
+/** Resolves once no asynchronous heartbeat write is in flight, or after maxMs. */
+async function waitForHealthWritesIdle(maxMs = 2000) {
+  const deadline = Date.now() + maxMs;
+  while (asyncHealthWritesInFlight.size > 0 && Date.now() < deadline) {
+    await Promise.race([
+      Promise.allSettled([...asyncHealthWritesInFlight]),
+      new Promise((resolve) => setTimeout(resolve, Math.max(1, deadline - Date.now())).unref?.()),
+    ]);
+  }
+  return asyncHealthWritesInFlight.size === 0;
+}
+
 function normalizeSnapshotPathArg(commandLine, snapshotPath) {
   return findAllDaemonsForSnapshot(snapshotPath, {
     listProcesses: () => [{ pid: 0, commandLine: commandLine || '' }],
@@ -477,6 +647,8 @@ module.exports = {
   resolveHealthPath,
   readDaemonHealth,
   writeDaemonHealth,
+  createAsyncHealthWriter,
+  waitForHealthWritesIdle,
   assessOnDemandDaemonHealth,
   verifyDaemonProcessIdentity,
   verifyDaemonProcessIdentityForPid,

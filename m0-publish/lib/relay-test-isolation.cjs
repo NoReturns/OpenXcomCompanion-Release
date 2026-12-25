@@ -125,7 +125,12 @@ function classifyProductionJournalActive(journal) {
   return { kind: 'active_other', active: journal.active, record };
 }
 
-function auditProductionCommandRelayJournal(filePath = getProductionCommandRelayJournalPath()) {
+/**
+ * Read-only audit of a command-relay journal.
+ * @param {{ filePath?: string }} [options] journal to audit; defaults to the production journal.
+ */
+function auditProductionCommandRelayJournal(options = {}) {
+  const filePath = options.filePath ?? getProductionCommandRelayJournalPath();
   if (!fs.existsSync(filePath)) {
     return {
       filePath,

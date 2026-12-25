@@ -29,6 +29,7 @@ const { buildSidecarTacticalValidationOptions } = require('./rules-reference-sid
 const { loadAndValidateSnapshotFromText } = require('./tactical-publish.cjs');
 const { readSnapshotByteBuffer, sha256HexLower } = require('./briefing-snapshot.cjs');
 const { execFileSyncHidden } = require('./exec-file-sync.cjs');
+const { resolveOperationalStatePath } = require('./test-isolation-guard.cjs');
 
 const DEFAULT_LIVE_SNAPSHOT = path.resolve(__dirname, '../../../local/m0/tactical-live.yaml');
 const DEFAULT_BRIEFING_STATE_DIR = path.resolve(__dirname, '../.briefing-sidecar-state');
@@ -60,8 +61,9 @@ function resolvePaths(snapshotPath) {
     engineCommandJournal: path.join(snapshotDir, 'tactical-command-journal.json'),
     localCommand: local.command,
     localResult: local.result,
-    briefingStateDir: DEFAULT_BRIEFING_STATE_DIR,
-    commandRelayStateDir: DEFAULT_COMMAND_RELAY_STATE_DIR,
+    // AUD-027 item 2: production defaults; under test isolation they resolve to COMPANION_STATE_ROOT.
+    briefingStateDir: resolveOperationalStatePath(DEFAULT_BRIEFING_STATE_DIR),
+    commandRelayStateDir: resolveOperationalStatePath(DEFAULT_COMMAND_RELAY_STATE_DIR),
     publishOnce: PUBLISH_ONCE,
     relayRepo: (tryRelayConfig() || {}).repo ?? '(not configured)',
     relayBranch: (tryRelayConfig() || {}).branch ?? 'main',

@@ -5,6 +5,8 @@
  * Engine immediate evidence vs independent tactical snapshot confirmation.
  */
 
+const { OUTCOME_UNCERTAIN_CLASS, OUTCOME_UNCERTAIN_GUIDANCE, isOutcomeUncertain } = require('./outcome-certainty.cjs');
+
 const TERMINAL_DROP_STATUSES = new Set(['COMPLETED', 'FAILED', 'INTERRUPTED', 'REJECTED']);
 
 function classifyDropResult(result) {
@@ -17,6 +19,10 @@ function classifyDropResult(result) {
   const status = result.status;
   if (!TERMINAL_DROP_STATUSES.has(status)) {
     return { category: 'non_terminal', canClaimPlacement: false };
+  }
+  if (isOutcomeUncertain(result)) {
+    // Stage 4 §6.4: not "not dropped"; placement is never claimed.
+    return { category: OUTCOME_UNCERTAIN_CLASS, canClaimPlacement: false };
   }
   if (status === 'REJECTED') {
     return { category: 'drop_rejected', canClaimPlacement: false };
@@ -171,6 +177,9 @@ function compareDropGroundPlacementToSnapshot(result, tactical, options = {}) {
 }
 
 function resolveDropVerificationClass(result, comparison, classification) {
+  if (classification.category === OUTCOME_UNCERTAIN_CLASS) {
+    return OUTCOME_UNCERTAIN_CLASS;
+  }
   if (classification.category === 'drop_rejected') {
     return 'drop_rejected';
   }
@@ -232,6 +241,8 @@ function buildDropOutcomeBrief(result, command = null, context = {}) {
     message = 'DROP completed without verified ground placement evidence.';
   } else if (verificationClass === 'drop_verification_inconsistent') {
     message = 'DROP completed but tactical snapshot disagrees with engine placement evidence.';
+  } else if (verificationClass === OUTCOME_UNCERTAIN_CLASS) {
+    message = `DROP outcome uncertain. ${OUTCOME_UNCERTAIN_GUIDANCE}`;
   } else if (verificationClass === 'drop_rejected') {
     message = `DROP rejected (${result.public_reason || result.reject_code || 'unknown'}).`;
   }

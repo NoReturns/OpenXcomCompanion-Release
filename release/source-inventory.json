@@ -1,0 +1,5412 @@
+[
+  {
+    "path": "BUILD.md",
+    "bytes": 2802,
+    "sha256": "09637c91de0aa6af996e454abd97887af5b4af275085c542927f2bd1e421d6b9"
+  },
+  {
+    "path": "CHANGELOG.txt",
+    "bytes": 37631,
+    "sha256": "11d2008205a440c411739023dd4614f12904f6678e4b9c6fe079f13b17b00dad"
+  },
+  {
+    "path": "CMakeLists.txt",
+    "bytes": 8552,
+    "sha256": "b3413a0790035793d57d799350be41c02df5e6da40c2858eb51ddfd0c222bd66"
+  },
+  {
+    "path": "LICENSE.txt",
+    "bytes": 35819,
+    "sha256": "b3d1eae7f524fc9ddd48562a4652efd2bcd848e38b03f05e388bcce943e73df2"
+  },
+  {
+    "path": "MODIFICATIONS.md",
+    "bytes": 13982,
+    "sha256": "e463d2629aca269a2fe7cd41612fd2df6d70f5ba0974a7b23745aff6c7f264a3"
+  },
+  {
+    "path": "README.md",
+    "bytes": 7280,
+    "sha256": "47cae258893f88f2ac9d88666bc7e1869dd83bda1aa39243eec470f9710dc71a"
+  },
+  {
+    "path": "bin/common/Language/Font.dat",
+    "bytes": 126928,
+    "sha256": "ac1c4c25a3898f572f3471c029dfee7629e148bf0c992839c23386632006878d"
+  },
+  {
+    "path": "bin/common/Language/FontBig.png",
+    "bytes": 9220,
+    "sha256": "84e785531e457adf1d7da71a050d10e00295a6330f85430979933ee790d653fb"
+  },
+  {
+    "path": "bin/common/Language/FontBig_jp.png",
+    "bytes": 187086,
+    "sha256": "626058efd5d8f80c47fcaf0be008d106b87b5364f2067c6d8650207dbf35879b"
+  },
+  {
+    "path": "bin/common/Language/FontBig_ko.png",
+    "bytes": 42240,
+    "sha256": "7b9b3d5e53da29d2ff12d84ed50fce284d62231a7099d112894ee9b18e3e29cf"
+  },
+  {
+    "path": "bin/common/Language/FontBig_zh-TW.png",
+    "bytes": 136219,
+    "sha256": "fbbe127a876cafecb99650cd7c421c2638b1796ed68fba1fb08218308a916bec"
+  },
+  {
+    "path": "bin/common/Language/FontGeoBig.png",
+    "bytes": 1652,
+    "sha256": "7161dccf1aa785a416f259c379f25a5567b199b3b9806fda1cc85b95ff8cc314"
+  },
+  {
+    "path": "bin/common/Language/FontGeoBig_jp.png",
+    "bytes": 53078,
+    "sha256": "59a76372a3a38336a1cc2e318c03411dd4f51d7f94de6d0d6fbc90f00dd84c51"
+  },
+  {
+    "path": "bin/common/Language/FontGeoBig_ko.png",
+    "bytes": 2891,
+    "sha256": "a44887f3102711494f989707bbcf6ff624ed423b6a249e5b1381dc4a93a55ab3"
+  },
+  {
+    "path": "bin/common/Language/FontGeoSmall.png",
+    "bytes": 875,
+    "sha256": "613f93a39eaf013832a1542f8918d72ee1d9a1a95ae54d7933ea977047b6055e"
+  },
+  {
+    "path": "bin/common/Language/FontGeoSmall_jp.png",
+    "bytes": 51217,
+    "sha256": "477400493ce254235fc94654141a02fb8fda47d49e02cb506e52f21f317971e5"
+  },
+  {
+    "path": "bin/common/Language/FontGeoSmall_ko.png",
+    "bytes": 275,
+    "sha256": "23678a404be53a03ee3c2c52b4100cb3eb83ad7ae68d877bb73732d12b984689"
+  },
+  {
+    "path": "bin/common/Language/FontGeoSmall_zh-TW.png",
+    "bytes": 165,
+    "sha256": "97efc562ec0e20fc65cd5b8d4c7b1d742b763a4c7ab6e8d93c77af00d6d55fd3"
+  },
+  {
+    "path": "bin/common/Language/FontSmall.png",
+    "bytes": 4130,
+    "sha256": "d5675618c1595de73493a72267a67b275a72608f73b1cccdfe9f70122484ce5f"
+  },
+  {
+    "path": "bin/common/Language/FontSmall_jp.png",
+    "bytes": 66272,
+    "sha256": "4a72f96f202e1f4c64d10f19f121aed3ebbea3ef525cd933f243b8b71fd3125e"
+  },
+  {
+    "path": "bin/common/Language/FontSmall_ko.png",
+    "bytes": 32006,
+    "sha256": "febde20ec625674bd69644dd1c8dc73aa76bd6af1d6615c6ad1fad92b2075176"
+  },
+  {
+    "path": "bin/common/Language/FontSmall_zh-TW.png",
+    "bytes": 47029,
+    "sha256": "512010f2fc81715e2bd28f9dbd5562c98fe0615f282fbda011b744ea5055dbf5"
+  },
+  {
+    "path": "bin/common/Language/en-GB.yml",
+    "bytes": 24363,
+    "sha256": "5ca151226f2a9d02a1599a01e62b80885c9670b25212e195a9af7c771c8e2f17"
+  },
+  {
+    "path": "bin/common/Language/en-US.yml",
+    "bytes": 24636,
+    "sha256": "3d6d115c0a9b0baf490e87486f50f53c3ad7b16c2465a405ebc79fb1bd9d95bf"
+  },
+  {
+    "path": "bin/common/Resources/Pathfinding/Pathfinding.png",
+    "bytes": 1634,
+    "sha256": "e3ce27e359edc953369d91ccd2f3216070a228ee879afef220858092a093a9ab"
+  },
+  {
+    "path": "bin/common/Shaders/5xBR_Rounded.OpenGL.shader",
+    "bytes": 7090,
+    "sha256": "abb49f710ecea017a3d254f75a1261324788b0083eba74311f056ae325f351d2"
+  },
+  {
+    "path": "bin/common/Shaders/5xBR_Semi-Rounded.OpenGL.shader",
+    "bytes": 7538,
+    "sha256": "a209475e83db8b5dc647c9975842cde832b2c610c4935e3641db0ba68ca1d622"
+  },
+  {
+    "path": "bin/common/Shaders/5xBR_Squared.OpenGL.shader",
+    "bytes": 7705,
+    "sha256": "1d692df96727dd75d053cc21daa9402f550d5a89c88e141b6f455f0ceda0b6bb"
+  },
+  {
+    "path": "bin/common/Shaders/CRT-Lottes-Warp.OpenGL.shader",
+    "bytes": 12336,
+    "sha256": "81148977ea8b0fcc8ff2effbf9f1ebacdcf3d7a924cd5a065f7a0c84e1558a1d"
+  },
+  {
+    "path": "bin/common/Shaders/CRT-Lottes.OpenGL.shader",
+    "bytes": 11483,
+    "sha256": "cd70fda6234469ceef0a45d17a90bf20302424fb0e5a426511c8e137682bd31b"
+  },
+  {
+    "path": "bin/common/Shaders/CRT-interlaced.OpenGL.shader",
+    "bytes": 15093,
+    "sha256": "8e96c81a6bea5d552b532bc4cf6fa49b4c82e6608a1c0d194dc49b29513ffb96"
+  },
+  {
+    "path": "bin/common/Shaders/CRT-simple.OpenGL.shader",
+    "bytes": 6916,
+    "sha256": "9e5990a17bac3e5153cf816b6a10160baaab72c5a8549e91001dc9c82beaadbd"
+  },
+  {
+    "path": "bin/common/Shaders/CRT.OpenGL.shader",
+    "bytes": 14633,
+    "sha256": "94e59ee0c0bea0a10851b6cf7c86c33aaf4bde0f1425a1fa0ce7a9cf15bc5779"
+  },
+  {
+    "path": "bin/common/Shaders/Curvature.OpenGL.shader",
+    "bytes": 551,
+    "sha256": "e98f57b28d7f551cda74f8ea2ad067003e58c48a9e997f298925a6e8a451df88"
+  },
+  {
+    "path": "bin/common/Shaders/HQ2x.OpenGL.shader",
+    "bytes": 2715,
+    "sha256": "3c372fa9da67f3cd911d1ed83004c37d84eee8e95c3b31c9a7a8217cd2035d87"
+  },
+  {
+    "path": "bin/common/Shaders/Openxcom.OpenGL.shader",
+    "bytes": 10462,
+    "sha256": "1af102460623dbe1473a43a1f2e3583a9525cc8cb858b79fc6bc772846c92ba6"
+  },
+  {
+    "path": "bin/common/Shaders/Phosphor-simple.OpenGL.shader",
+    "bytes": 1583,
+    "sha256": "61e37b564e175d9c044d0bffad80e49f84b67c2dc7a1b9abd7349fa4571cd81a"
+  },
+  {
+    "path": "bin/common/Shaders/Pixellate.OpenGL.shader",
+    "bytes": 1669,
+    "sha256": "91ef1fa1c54e00ca2034693e885a9e3fde073dc980b73223231cb8ea7d959e75"
+  },
+  {
+    "path": "bin/common/Shaders/Quilez.OpenGL.shader",
+    "bytes": 895,
+    "sha256": "72f3fb91c06fcf998d96f36fde7d52f163b5c26c809e02d076c0b918ef169f68"
+  },
+  {
+    "path": "bin/common/Shaders/Raw.OpenGL.shader",
+    "bytes": 282,
+    "sha256": "5a2c2f6be3b8a43f7895f325a8e95fa6ccf0de1861ea1e9e85b65b8c966ae537"
+  },
+  {
+    "path": "bin/common/Shaders/SABR-XCOMified.OpenGL.shader",
+    "bytes": 19645,
+    "sha256": "401e33de27f82406b87c7360a24ff6e6843717ec83edb7f67e60c8f73f286f71"
+  },
+  {
+    "path": "bin/common/Shaders/SABR.OpenGL.shader",
+    "bytes": 11608,
+    "sha256": "4e0440f2a4a3b1b3ea258431450df8b17f205baa94c9ff3eb7edfb55840794e0"
+  },
+  {
+    "path": "bin/common/Shaders/Scale2x.OpenGL.shader",
+    "bytes": 1787,
+    "sha256": "b1b42600beb296b600aeff6ac03cfccc06e1ea00a22e497908e7d126abc845e3"
+  },
+  {
+    "path": "bin/common/Shaders/Scale4xHQ.OpenGL.shader",
+    "bytes": 4799,
+    "sha256": "6c743fb89e48bc3130ec7de01b1e3a9100fa1114e3f237740de9449253ecbbf2"
+  },
+  {
+    "path": "bin/common/Shaders/dot_n_bloom.OpenGL.shader",
+    "bytes": 2878,
+    "sha256": "1a39448210344358b8e7e950c108037cecf2d1d3a786f10c99b482c215eaf89c"
+  },
+  {
+    "path": "bin/common/Shaders/heavybloom.OpenGL.shader",
+    "bytes": 1841,
+    "sha256": "06f93b6106aab50f30072f78cf2129535fc2f20ade831c57e060451467847562"
+  },
+  {
+    "path": "bin/common/Shaders/scanline-3x.OpenGL.shader",
+    "bytes": 1517,
+    "sha256": "f995ad076ded55898f530aa7e8bfb9d30d79889983ab97556b6f6b8c928177dd"
+  },
+  {
+    "path": "bin/common/Shaders/scanline-4x.OpenGL.shader",
+    "bytes": 1510,
+    "sha256": "a4f75fdc3a94e5161ba35f83709eb1f9abbb95a768bf17a1fb97e275f0443f0c"
+  },
+  {
+    "path": "bin/common/Shaders/simplebloom.OpenGL.shader",
+    "bytes": 1842,
+    "sha256": "d5bde09e403f17bafe705ab1b9d19bf52569f1a1df00f5d203e26a48ecac184d"
+  },
+  {
+    "path": "bin/common/SoldierName/American.nam",
+    "bytes": 2399,
+    "sha256": "3b31f5812a8c65e75f89cc9c32fa99e8928add82cb31971492e7b8244cff67c6"
+  },
+  {
+    "path": "bin/common/SoldierName/Arabic.nam",
+    "bytes": 850,
+    "sha256": "f0955d19a3add842dfc35927717e51453497de89440227b9263abf641fd3cff7"
+  },
+  {
+    "path": "bin/common/SoldierName/Argentina.nam",
+    "bytes": 3265,
+    "sha256": "8cff60441a5dac725e904ae8f2b0a151af84066751afd02ae7d5c435a8c52cf2"
+  },
+  {
+    "path": "bin/common/SoldierName/Belgium.nam",
+    "bytes": 1131,
+    "sha256": "b97cd296376c8d23f5e90a82ade004c02ee7db94860c43dcbedcf8a6b5ba3568"
+  },
+  {
+    "path": "bin/common/SoldierName/British.nam",
+    "bytes": 3691,
+    "sha256": "6e6b08da9eb97c9dbc9f653bcf724d560fcddb4e47b8799b890bf054d356ea00"
+  },
+  {
+    "path": "bin/common/SoldierName/Bulgarian.nam",
+    "bytes": 3597,
+    "sha256": "15ba43384182b0a37fc7d6b1e4ec01b7f46f3ca1193758d066c68bafbdebe7bc"
+  },
+  {
+    "path": "bin/common/SoldierName/Chinese.nam",
+    "bytes": 9743,
+    "sha256": "bb93b36ffc7dead1e2a7b9c93381e68ea6a8a7f880702b99da3b3d0dbde7d204"
+  },
+  {
+    "path": "bin/common/SoldierName/Congolese.nam",
+    "bytes": 6245,
+    "sha256": "5cd185388e74906bb68a071d41b36efc2034e6d099bd7dc3793a596580e3d3d5"
+  },
+  {
+    "path": "bin/common/SoldierName/Czech.nam",
+    "bytes": 5445,
+    "sha256": "c07cdb1b8ed0ccc57050189cda1c005704e40f03a36a3f1a26175e3cc0b7eec5"
+  },
+  {
+    "path": "bin/common/SoldierName/Danish.nam",
+    "bytes": 9579,
+    "sha256": "5405923d9c826ee6721cb23b52b73924b8e0e99073ed9635877bcdd3f1d72d0f"
+  },
+  {
+    "path": "bin/common/SoldierName/Dutch.nam",
+    "bytes": 940,
+    "sha256": "cabc3ad6aae846153a00ddaabe7c9096603f72cd74fa5a01085948923621752a"
+  },
+  {
+    "path": "bin/common/SoldierName/Ethiopian.nam",
+    "bytes": 2082,
+    "sha256": "9eec03aad9850b105423160e750300a261289e47efc44ca23ea4353cdb8b02aa"
+  },
+  {
+    "path": "bin/common/SoldierName/Finnish.nam",
+    "bytes": 2540,
+    "sha256": "65d7f0945e082259c905a5fdf18c8e9372c8d3b28c467c6f7aa667452a006848"
+  },
+  {
+    "path": "bin/common/SoldierName/French.nam",
+    "bytes": 2322,
+    "sha256": "b63350c078a1726c636d039bd783e051fbee0da47ae71ccfd3c73753f1408a51"
+  },
+  {
+    "path": "bin/common/SoldierName/German.nam",
+    "bytes": 919,
+    "sha256": "5c58ce6f903a4fb17a410bd2cdc0ce0be0b13c773628ab3ca52c9db28a34c2c3"
+  },
+  {
+    "path": "bin/common/SoldierName/Greek.nam",
+    "bytes": 15347,
+    "sha256": "bd10f40bc180ef165ebed48c5cbc36ff831d2cfb8973e9ed9d467941a692f49d"
+  },
+  {
+    "path": "bin/common/SoldierName/Hindi.nam",
+    "bytes": 991,
+    "sha256": "6acec28552ad1e7d91aefa85ea6ae7fc84e0023c0c117850b8c4e4e8b474f171"
+  },
+  {
+    "path": "bin/common/SoldierName/Hungarian.nam",
+    "bytes": 5854,
+    "sha256": "a75c0af7572d9dc968c539838ea997d0e8283b656b8ccee09e183968d48f665b"
+  },
+  {
+    "path": "bin/common/SoldierName/Irish.nam",
+    "bytes": 1155,
+    "sha256": "2c7268c8239af2771f8c28da015f7fc44296492b6859a83a4083b06d50578506"
+  },
+  {
+    "path": "bin/common/SoldierName/Italian.nam",
+    "bytes": 1354,
+    "sha256": "32ff365cffc73db935c80aa3cdf9541100fa0864331cbed46e5910d818b5fdd3"
+  },
+  {
+    "path": "bin/common/SoldierName/Japanese.nam",
+    "bytes": 1561,
+    "sha256": "dec48997127ccbad8bdad1bab8f730d5cdc8eb8ca54e202e7f3092f21d763907"
+  },
+  {
+    "path": "bin/common/SoldierName/Kenyan.nam",
+    "bytes": 8659,
+    "sha256": "8f9203e217288445d105538afe77323fabde9abb11797462956bb1ef9d6119cd"
+  },
+  {
+    "path": "bin/common/SoldierName/Korean.nam",
+    "bytes": 2405,
+    "sha256": "f8f4053ea8a8a6e271c2bf09c1abfd97d937e42cf0d9918aa7bcd457ec55f4d0"
+  },
+  {
+    "path": "bin/common/SoldierName/Nigerian.nam",
+    "bytes": 5028,
+    "sha256": "62ba6f849625db348ca991d0ab053902c4f3b9cf0cdc50c46244280fd2e6d31f"
+  },
+  {
+    "path": "bin/common/SoldierName/Norwegian.nam",
+    "bytes": 6984,
+    "sha256": "ab52e476b9ad5b8d8b7241162113f3fd4021e304aca80eb77be1a5c23b6c2e3f"
+  },
+  {
+    "path": "bin/common/SoldierName/Polish.nam",
+    "bytes": 1705,
+    "sha256": "23c11f2f0405aea03e47bf523a08e3f372a9ea721df1a439358a4297c72f25ac"
+  },
+  {
+    "path": "bin/common/SoldierName/Polynesia.nam",
+    "bytes": 10256,
+    "sha256": "dc2558855c3d39ba8e8a5668ab7b2b4991d6bc0e873814832158979421a940fd"
+  },
+  {
+    "path": "bin/common/SoldierName/Portuguese.nam",
+    "bytes": 4410,
+    "sha256": "4f2bf11407defa403cc8cd9f76ae0a9751d41b95d311cc1f030956c137e82191"
+  },
+  {
+    "path": "bin/common/SoldierName/Romanian.nam",
+    "bytes": 1538,
+    "sha256": "7c93b3feef85857ee5c1da660e94a30a7312834cd9477411cdb27398badaa8c7"
+  },
+  {
+    "path": "bin/common/SoldierName/Russian.nam",
+    "bytes": 2129,
+    "sha256": "43b597d3c46c94fc92ba406570c89a8064c8fee791384a0db21b986fb9f2e468"
+  },
+  {
+    "path": "bin/common/SoldierName/Slovak.nam",
+    "bytes": 2285,
+    "sha256": "f2ec9502a27b08c7dcc542ecafac1d89d3eab196c27f12626ac6a702d018064b"
+  },
+  {
+    "path": "bin/common/SoldierName/Spanish.nam",
+    "bytes": 3007,
+    "sha256": "6196e39602383fc2657a8e65e7ab7507aadc1c15d73f243df58cbf9a10ef547c"
+  },
+  {
+    "path": "bin/common/SoldierName/Swedish.nam",
+    "bytes": 1130,
+    "sha256": "0abb531005ebbf6e271228a6d08304db495413646f5fb6003f68958c07ebc7f5"
+  },
+  {
+    "path": "bin/common/SoldierName/Turkish.nam",
+    "bytes": 4505,
+    "sha256": "4120eb5a9b657824cb202101f2e78e9614fe24f1c1cfad8b0b2553bcb42c55db"
+  },
+  {
+    "path": "bin/common/openxcom.png",
+    "bytes": 1761,
+    "sha256": "9e644644d2abff70c573bc8937be5376bc06e85fd4d9a51fe228a53b086a8f73"
+  },
+  {
+    "path": "bin/standard/xcom1/Language/en-GB.yml",
+    "bytes": 77852,
+    "sha256": "b342c85728ce9d17916ccdf30676ea6c9cfb65685c0d18efcf0bb0f095fe5709"
+  },
+  {
+    "path": "bin/standard/xcom1/Language/en-US.yml",
+    "bytes": 77822,
+    "sha256": "2f99e6c06f16fd44d4b7340b6155f92b326b19ce34f990d446727365298646a2"
+  },
+  {
+    "path": "bin/standard/xcom1/Resources/BulletSprites/BulletSprites.png",
+    "bytes": 1149,
+    "sha256": "9b6a90d5fc43bacecea9454bf44f6bded693886cae39e22e243713bc2d583639"
+  },
+  {
+    "path": "bin/standard/xcom1/Resources/UI/globe_ufo.png",
+    "bytes": 15339,
+    "sha256": "722f12d8afb87ed6f042a61134265f5fb868a56e3bd0115467f5026bf29d0b2d"
+  },
+  {
+    "path": "bin/standard/xcom1/Resources/UI/invcopy.png",
+    "bytes": 1118,
+    "sha256": "360e394192ddabb8a52f332dc91541ffbf1c886646cf65a1b8737a2bbdbc80b0"
+  },
+  {
+    "path": "bin/standard/xcom1/Resources/UI/invcopy_active.png",
+    "bytes": 1127,
+    "sha256": "e1bb3620a1c16ca81f2e8d490313fd5e9d261525b7fe34e487580d7ab7355491"
+  },
+  {
+    "path": "bin/standard/xcom1/Resources/UI/invpaste.png",
+    "bytes": 1129,
+    "sha256": "7b9ae15b05a901ee97974e456e15b93c9651052d37f8a948efbd0c707922f375"
+  },
+  {
+    "path": "bin/standard/xcom1/Resources/UI/invpaste_empty.png",
+    "bytes": 1139,
+    "sha256": "e62952f71d344051939dc97ff59b74ea5cfe4d91ddb036e79ec33e9eff7383f7"
+  },
+  {
+    "path": "bin/standard/xcom1/Resources/UI/kneelButton.png",
+    "bytes": 1169,
+    "sha256": "a51b66228bd1f6537f6da4c34dca61f92dc3d3724bde51f2d8086b50b59d940c"
+  },
+  {
+    "path": "bin/standard/xcom1/Resources/UI/reserve.png",
+    "bytes": 1167,
+    "sha256": "c0d13aaf2732e58c2728b8a629b520e32d82ddeaa10113364e2a295c19e2ff83"
+  },
+  {
+    "path": "bin/standard/xcom1/Resources/Weapons/Terror.png",
+    "bytes": 3369,
+    "sha256": "ff2cd3e947c7f854a2d845479e423acd726dc7fc2b8f1f7282fa862567d7221b"
+  },
+  {
+    "path": "bin/standard/xcom1/Resources/Weapons/Zombie.png",
+    "bytes": 1893,
+    "sha256": "355b98dad4a8e8d1ff436cdb50bf77fd1ff512a07ffe951d7b1ebfcd8ff5fcf8"
+  },
+  {
+    "path": "bin/standard/xcom1/Resources/Weapons/license.txt",
+    "bytes": 313,
+    "sha256": "921564b326fcb011e39a836f46b356f709859e5555e9537bbef52eb37d1b932a"
+  },
+  {
+    "path": "bin/standard/xcom1/alienDeployments.rul",
+    "bytes": 36274,
+    "sha256": "35d77af4b9782a453ef481e6d87397d6851fc795686b5c64d19afd81fbf8b49b"
+  },
+  {
+    "path": "bin/standard/xcom1/alienItemLevels.rul",
+    "bytes": 376,
+    "sha256": "2a766842b516028f0a486d6b6aae2fdac64cb4bec0f23ac1c5ddf2cb0cb82b0a"
+  },
+  {
+    "path": "bin/standard/xcom1/alienMissions.rul",
+    "bytes": 7640,
+    "sha256": "e8d2e236ca665afacb850e1f83d90498208c256bf7d638f61fb582631ee9119d"
+  },
+  {
+    "path": "bin/standard/xcom1/alienRaces.rul",
+    "bytes": 1671,
+    "sha256": "d96e274307d61c68dd074b23fbfb05873e16bbb9e897ce043d0f4278bb813765"
+  },
+  {
+    "path": "bin/standard/xcom1/armors.rul",
+    "bytes": 12355,
+    "sha256": "80c5949bd805d7b299ffff4820344d48d24f942c7cbb146da20ceae43307bd8f"
+  },
+  {
+    "path": "bin/standard/xcom1/converter.rul",
+    "bytes": 13140,
+    "sha256": "93e4f520e90444e0212fa6e4f18c5ee3c4d95d5b8f7b227fedb5ca7129d62be4"
+  },
+  {
+    "path": "bin/standard/xcom1/countries.rul",
+    "bytes": 2956,
+    "sha256": "5aaf3a489d70b3fd4f8201578e801a773fc49cf891354b0d73e3e611b17f4712"
+  },
+  {
+    "path": "bin/standard/xcom1/craftWeapons.rul",
+    "bytes": 1816,
+    "sha256": "c675213a9312668e3609fc3f75cffc60c622a0058848aaaebc8dfdcc75988d48"
+  },
+  {
+    "path": "bin/standard/xcom1/crafts.rul",
+    "bytes": 2761,
+    "sha256": "044396996a7ec91aaeab479954eb73d42b3b58e0953e47163cf243ed28ffe04e"
+  },
+  {
+    "path": "bin/standard/xcom1/cutscenes.rul",
+    "bytes": 1497,
+    "sha256": "8d80ff306a4bafa53417b72521b2f9d7f64e3f7106f1418151b40ae1a4b326d8"
+  },
+  {
+    "path": "bin/standard/xcom1/difficulty.rul",
+    "bytes": 711,
+    "sha256": "e1ab478ff5d29b3d320af4950404a111d2d84138b0b3c9854b764fc7739a517b"
+  },
+  {
+    "path": "bin/standard/xcom1/extraSprites.rul",
+    "bytes": 1435,
+    "sha256": "81a555b5c7df90bf20ee32a5d5ca35dbedea61039297cad13f467b7b1e344e51"
+  },
+  {
+    "path": "bin/standard/xcom1/facilities.rul",
+    "bytes": 3686,
+    "sha256": "32626df19c2c61e56999ab170d0f7cd74f5cf637113c59d7a068c1c6f9df0a90"
+  },
+  {
+    "path": "bin/standard/xcom1/globe.rul",
+    "bytes": 4212,
+    "sha256": "d62dd2a1abdeff5aae3eedcbf875d0f36f4bfd1402d7f3356739f674abcc14ef"
+  },
+  {
+    "path": "bin/standard/xcom1/interfaces.rul",
+    "bytes": 38617,
+    "sha256": "e3ca165145ccc2220d35e425d50888662e39c6be0b6c59a6ff4d7af51513cff0"
+  },
+  {
+    "path": "bin/standard/xcom1/inventories.rul",
+    "bytes": 2783,
+    "sha256": "1e56f21480857033f4f54930ccdd5679a2a585628e61bbfa85abc8953d6d29f4"
+  },
+  {
+    "path": "bin/standard/xcom1/items.rul",
+    "bytes": 29955,
+    "sha256": "e0e4e09683823855c4f173689b00a601913b16d40ffcc6875779f852914f048d"
+  },
+  {
+    "path": "bin/standard/xcom1/manufacture.rul",
+    "bytes": 7051,
+    "sha256": "93a87c523a5697dd5a296072f98dbc73eb8006e001331ce6c79564ad1d22eb2a"
+  },
+  {
+    "path": "bin/standard/xcom1/mapScripts.rul",
+    "bytes": 3462,
+    "sha256": "62fe6014f913e0e73b4cb64e4a576f735f92a7d2e6b281efd1a4f285d39940c7"
+  },
+  {
+    "path": "bin/standard/xcom1/mcdPatches.rul",
+    "bytes": 5950,
+    "sha256": "b8a5fe1cba605afd7872878210cef665a08757eaed9b346957e861d633ff5aba"
+  },
+  {
+    "path": "bin/standard/xcom1/metadata.yml",
+    "bytes": 238,
+    "sha256": "a4be866259d4dc0da888e18b4e8eca89228fb85bca24de3a6611314d6345931a"
+  },
+  {
+    "path": "bin/standard/xcom1/missionScripts.rul",
+    "bytes": 5476,
+    "sha256": "c3a942b96a7ff39535aaca7ce9e758dd2532ac4db7c11d34179b09a48733b835"
+  },
+  {
+    "path": "bin/standard/xcom1/music.rul",
+    "bytes": 1192,
+    "sha256": "4190b6bbf459b0c1ad81573e2fb4fcadc5c0d85df758348fbebe358be6688d58"
+  },
+  {
+    "path": "bin/standard/xcom1/regions.rul",
+    "bytes": 22274,
+    "sha256": "1005cfecb3ce5a0071cedd50f8bdc8019b31f28a0bcad412cca969b20ee01429"
+  },
+  {
+    "path": "bin/standard/xcom1/research.rul",
+    "bytes": 19341,
+    "sha256": "c4747b9da9c0336beccecb1a5939de4953881950cd485efe711bcc1207fae925"
+  },
+  {
+    "path": "bin/standard/xcom1/soldiers.rul",
+    "bytes": 946,
+    "sha256": "814b3a92cb2082b4bdc04b798735e90d55253b2587b19d22217168709fde560b"
+  },
+  {
+    "path": "bin/standard/xcom1/startingBase.rul",
+    "bytes": 1763,
+    "sha256": "b8873a5dba378424a7fd2a66bfb1b1ab0485f11da7d2c16aaa103073e1013df7"
+  },
+  {
+    "path": "bin/standard/xcom1/terrains.rul",
+    "bytes": 11189,
+    "sha256": "b9453af0aa7b4553a4275757def163c5c1ec1984eaeca6655b0198eb961bdfd8"
+  },
+  {
+    "path": "bin/standard/xcom1/ufoTrajectories.rul",
+    "bytes": 1902,
+    "sha256": "67cc401293084f69f81f14a0d5e6cc9281e201393a8e29cc6c1c4508d571a3f3"
+  },
+  {
+    "path": "bin/standard/xcom1/ufopaedia.rul",
+    "bytes": 20567,
+    "sha256": "7495e0236080cc9bf8367c4490b33e76613d733eaad2844f73d6888f8f0c17d2"
+  },
+  {
+    "path": "bin/standard/xcom1/ufos.rul",
+    "bytes": 3423,
+    "sha256": "926cb4974823fd712dfbda68f463eb0521aa45da3bb3b176430b224e6aa83ae2"
+  },
+  {
+    "path": "bin/standard/xcom1/units.rul",
+    "bytes": 17562,
+    "sha256": "4e7122d15ba5213dc1c34c999c36ed46226ba066b4474c877b4f67a9471d5f6d"
+  },
+  {
+    "path": "bin/standard/xcom1/vars.rul",
+    "bytes": 378,
+    "sha256": "c50aaf1678b105ae08781526e7ecdeae765b05a5f41837a00edf07f6a52b440d"
+  },
+  {
+    "path": "cmake/modules/BuildType.cmake",
+    "bytes": 725,
+    "sha256": "e0bfd39eeaa116167d67bb928e8fd76700539eb708e36889b62ff8a567e52bfd"
+  },
+  {
+    "path": "cmake/modules/Description.txt",
+    "bytes": 282,
+    "sha256": "8910b043f0bb1f2ca862a9c2de341357490c768c4f9a3b85f7a0057929ff54a5"
+  },
+  {
+    "path": "cmake/modules/FindSDL2.cmake",
+    "bytes": 10715,
+    "sha256": "36f8c4c37866f7b0fe02a519c27f4710ed96b7206c27a1821517d1b6c96c03df"
+  },
+  {
+    "path": "cmake/modules/FindSDL_gfx.cmake",
+    "bytes": 2699,
+    "sha256": "8b40471cf14f89b8b060daa61405e1775b9f81759e859c12f59c502c7a0e4e8d"
+  },
+  {
+    "path": "cmake/modules/FindYaml_cpp.cmake",
+    "bytes": 2524,
+    "sha256": "f39789691afc88ba33fab9c1feee51f08e10466155274d1fd4b3b0792f6c4c67"
+  },
+  {
+    "path": "cmake/modules/LinuxDEB.cmake",
+    "bytes": 743,
+    "sha256": "81cbda9892f2c69b80f54d4a60e334698f68746378f01646e517fa95e95a0d98"
+  },
+  {
+    "path": "cmake/modules/LinuxRPM.cmake",
+    "bytes": 424,
+    "sha256": "c393a95dc6fec2f8da9e21a87c63533c01fda8d3cc1dd84094fe6b78fa61aef3"
+  },
+  {
+    "path": "cmake/modules/NSIS.template.in",
+    "bytes": 29345,
+    "sha256": "dfc12278c1529f8553e9a2cbfb61c808c8be32194a4cc8bdc274057569aeee60"
+  },
+  {
+    "path": "cmake/modules/PostprocessBundle.cmake",
+    "bytes": 1986,
+    "sha256": "851bcd5c5f72e27c9ab170f11e0ef40683c6b9da3884d13a653e4a9de2de7cf7"
+  },
+  {
+    "path": "cmake/modules/apple.cmake",
+    "bytes": 191,
+    "sha256": "59c78d4b7479b788674165e623d1f60f13142ef749d6baf5cb8dc17ddbf6a6a6"
+  },
+  {
+    "path": "cmake/modules/nsis.cmake",
+    "bytes": 114,
+    "sha256": "a1d9fb0dd8faa9477f3b7908731fcc2e2959052eb7d27d9aad0a7bca5be8043a"
+  },
+  {
+    "path": "deps/include/SDL/SDL.h",
+    "bytes": 3334,
+    "sha256": "2ba5a04283b28ad510e23792b2ec788fa11e84f344eea4abcb9d35ea89c5fe4a"
+  },
+  {
+    "path": "deps/include/SDL/SDL_active.h",
+    "bytes": 1996,
+    "sha256": "e68e7fcc14a4e39d80e2c0d581a2eaa42aa8cc9e05a8f476cb1f06ff3bbf0b4f"
+  },
+  {
+    "path": "deps/include/SDL/SDL_audio.h",
+    "bytes": 11499,
+    "sha256": "318231b270806aa404aa77182705c55a843a41c4d530ee8bc4d214ec1d81de2a"
+  },
+  {
+    "path": "deps/include/SDL/SDL_byteorder.h",
+    "bytes": 1015,
+    "sha256": "25c07088091c8d6ed3acd958cef39c2c59e7dc80483f39132943a7a6c992f9a0"
+  },
+  {
+    "path": "deps/include/SDL/SDL_cdrom.h",
+    "bytes": 6250,
+    "sha256": "4d883cf77b06c5131cb5e2a6d808290a46b5e5fb067ac31c7fc43ea8a5ee1f92"
+  },
+  {
+    "path": "deps/include/SDL/SDL_config.h",
+    "bytes": 1519,
+    "sha256": "949332d347dfc209183100ac3aa2ec42918f83da648cc3a9e6d888cf1d27c629"
+  },
+  {
+    "path": "deps/include/SDL/SDL_config.h.in",
+    "bytes": 8456,
+    "sha256": "72b3f2977e5775957bfd1a0c5b72ababc5f62702eeb16c83e8eff74a80d279af"
+  },
+  {
+    "path": "deps/include/SDL/SDL_config_dreamcast.h",
+    "bytes": 2909,
+    "sha256": "8dccc4833d01ecc52b960bebe08000c2af5aa85b56ccccb8839840c918fe6a2e"
+  },
+  {
+    "path": "deps/include/SDL/SDL_config_macos.h",
+    "bytes": 2913,
+    "sha256": "2b653d9539a296765bbbb36acb2d5795f9b22bc3a7f218d66cc88a43a744ad23"
+  },
+  {
+    "path": "deps/include/SDL/SDL_config_macosx.h",
+    "bytes": 4395,
+    "sha256": "fcba3e269f75730b25887da13659522a79df8e074402aa80da8a3e7455914d75"
+  },
+  {
+    "path": "deps/include/SDL/SDL_config_minimal.h",
+    "bytes": 2044,
+    "sha256": "8eec5b11cf3ad9d7bb0b1d453054dcc0420338389280ba99fac2c4032e101823"
+  },
+  {
+    "path": "deps/include/SDL/SDL_config_nds.h",
+    "bytes": 3094,
+    "sha256": "ffd953e5e5fa5fc25e84e7cd0d395e8e74b60aa93f5c7219a50839d6140fa4f8"
+  },
+  {
+    "path": "deps/include/SDL/SDL_config_os2.h",
+    "bytes": 3427,
+    "sha256": "a1216d53b13d7b3fc16788f7a5c00d7ab7459e584e89197ff430759b71d322aa"
+  },
+  {
+    "path": "deps/include/SDL/SDL_config_symbian.h",
+    "bytes": 3253,
+    "sha256": "eff7dea296bd24c54afbbcf8912194b3fed240f07e05862e4ad2e63305c5d235"
+  },
+  {
+    "path": "deps/include/SDL/SDL_config_win32.h",
+    "bytes": 5230,
+    "sha256": "c4b84e34eaeff87608da4a028064238a50d4da7fb66f4719c3d64c272a0275d9"
+  },
+  {
+    "path": "deps/include/SDL/SDL_copying.h",
+    "bytes": 891,
+    "sha256": "6bd6c2f768753b391d88a0ac9af25a33a90b0100f1d889f29903f3a24026fde4"
+  },
+  {
+    "path": "deps/include/SDL/SDL_cpuinfo.h",
+    "bytes": 2290,
+    "sha256": "af926b482422e4faaf67e9b017af4eeb64e4ac15b14b86b22e1dd218092d3e0e"
+  },
+  {
+    "path": "deps/include/SDL/SDL_endian.h",
+    "bytes": 7858,
+    "sha256": "e00fd723bee20c00a3f07dd9ab6ff67c7682ac3cda5bdea9bd93399551a24157"
+  },
+  {
+    "path": "deps/include/SDL/SDL_error.h",
+    "bytes": 1946,
+    "sha256": "450bc7c9efe56c2e90de4bd7ad918b0da2c59438565d2348babac050306c5082"
+  },
+  {
+    "path": "deps/include/SDL/SDL_events.h",
+    "bytes": 13397,
+    "sha256": "343b73767a33a9c1a5b0f358e3e94c15485e9dd102a7281de37e35256b8a0fd5"
+  },
+  {
+    "path": "deps/include/SDL/SDL_framerate.h",
+    "bytes": 2707,
+    "sha256": "b50e76fc381267d3ac8c608c7ffd341c076e5b0dbb71e177a4b18beac6b73c55"
+  },
+  {
+    "path": "deps/include/SDL/SDL_getenv.h",
+    "bytes": 1007,
+    "sha256": "1a9ea76d83543942998bb772c1c8c462dd9bce7a79a21007c20f706be7228065"
+  },
+  {
+    "path": "deps/include/SDL/SDL_gfxBlitFunc.h",
+    "bytes": 4678,
+    "sha256": "2ff0ba2201731d27de849c9030bab895c5b3cc6356106776e000482abc84cd10"
+  },
+  {
+    "path": "deps/include/SDL/SDL_gfxPrimitives.h",
+    "bytes": 11207,
+    "sha256": "407f2d6298fb51439676b412289fe47d8b6d884951a4f2f9f73bc091f09c35d5"
+  },
+  {
+    "path": "deps/include/SDL/SDL_gfxPrimitives_font.h",
+    "bytes": 58991,
+    "sha256": "290f725cc35fb382a751ffa95acd93a299e01d7adbb5d6974adaed1c1f1660b0"
+  },
+  {
+    "path": "deps/include/SDL/SDL_image.h",
+    "bytes": 5651,
+    "sha256": "15a730a39bdce99769275415e69daebec68cf7d5746101c2dc1cffefff44fdf4"
+  },
+  {
+    "path": "deps/include/SDL/SDL_imageFilter.h",
+    "bytes": 10533,
+    "sha256": "a1fa04a1e626fcd9494af0517be75e29f5a5526ae94a316e640e8397629998e0"
+  },
+  {
+    "path": "deps/include/SDL/SDL_joystick.h",
+    "bytes": 5719,
+    "sha256": "0e6b3978facc5000c2e4b827000c975df9240c3a79fd991d6bf5e64366976a3a"
+  },
+  {
+    "path": "deps/include/SDL/SDL_keyboard.h",
+    "bytes": 4233,
+    "sha256": "e2479550d4f963aeeea4a92dbb61529a85c8eb828697aeb8990bdb7b1a6aadf3"
+  },
+  {
+    "path": "deps/include/SDL/SDL_keysym.h",
+    "bytes": 7818,
+    "sha256": "c1a9624cc92473e62f3c0e435253d3f1369691a776708ff6b3536db7395debda"
+  },
+  {
+    "path": "deps/include/SDL/SDL_loadso.h",
+    "bytes": 2817,
+    "sha256": "1fe59720a1ec1ab049b055651cf922717abc18428bd1e8b44197455f7c1785e3"
+  },
+  {
+    "path": "deps/include/SDL/SDL_main.h",
+    "bytes": 2972,
+    "sha256": "f0ca2a411768be951ce4e46c7dc77f71d739aef15d5ad0b62cf1622b8c115895"
+  },
+  {
+    "path": "deps/include/SDL/SDL_mixer.h",
+    "bytes": 28429,
+    "sha256": "0a0aa3acac6d628b331d1ec4211955503d49428f03000497ae6d5c153d7d486e"
+  },
+  {
+    "path": "deps/include/SDL/SDL_mouse.h",
+    "bytes": 4897,
+    "sha256": "4e776829e11fd0ea193cf81f46a21b4091a76ce561b19edb341dcdf3a1af98b0"
+  },
+  {
+    "path": "deps/include/SDL/SDL_mutex.h",
+    "bytes": 6037,
+    "sha256": "080194dbc934fcadd6db1cdff94b305f07bc32aface7caff7fb9198e909ca95f"
+  },
+  {
+    "path": "deps/include/SDL/SDL_name.h",
+    "bytes": 194,
+    "sha256": "477291e425ffef02810e92d46e55e450420dc024b03db8a91d51118d14443f6b"
+  },
+  {
+    "path": "deps/include/SDL/SDL_opengl.h",
+    "bytes": 382685,
+    "sha256": "daeeb83bc714b7e65ee87c9c7761bf1aa8ddebafa2fb0b32c860c45061dccc42"
+  },
+  {
+    "path": "deps/include/SDL/SDL_platform.h",
+    "bytes": 2838,
+    "sha256": "a39e8d54dbfba2c761f14fe9f31f97fed2fa92494278d600d0656daa8081bfc9"
+  },
+  {
+    "path": "deps/include/SDL/SDL_quit.h",
+    "bytes": 2064,
+    "sha256": "cb2105e3e7fb9ad23e86040f0f87fdf1ce9f1576fa201e358c082697009118f6"
+  },
+  {
+    "path": "deps/include/SDL/SDL_rotozoom.h",
+    "bytes": 3083,
+    "sha256": "e0850d8dee482f52d3344d3770458dce328553fb8f3c230f74b081a66281c9a3"
+  },
+  {
+    "path": "deps/include/SDL/SDL_rwops.h",
+    "bytes": 5113,
+    "sha256": "5803c8ca61bb521eecde9f4586fb140eef550062d6859d57d370813cc9428c57"
+  },
+  {
+    "path": "deps/include/SDL/SDL_stdinc.h",
+    "bytes": 17359,
+    "sha256": "cb8a594881d3a11073907c2cd905bea532d9ee01637316b850520450391298b3"
+  },
+  {
+    "path": "deps/include/SDL/SDL_syswm.h",
+    "bytes": 6713,
+    "sha256": "fc1a30df67ddc7d68c731af926f09a55fb1b192ab929d16a5c85975a0212267c"
+  },
+  {
+    "path": "deps/include/SDL/SDL_thread.h",
+    "bytes": 4402,
+    "sha256": "34d752123caa147ba2dab7361990deeb396b47596d5bc023d92dcb96608b8fa7"
+  },
+  {
+    "path": "deps/include/SDL/SDL_timer.h",
+    "bytes": 4652,
+    "sha256": "ddace49e5c926fe7a26334a9347dcea5b32fab48a30cf118e878710907f0d688"
+  },
+  {
+    "path": "deps/include/SDL/SDL_types.h",
+    "bytes": 1007,
+    "sha256": "afe9984d31ea566b52614d4cc0c3b4e0712d62611066d7fffd91410402e9a20b"
+  },
+  {
+    "path": "deps/include/SDL/SDL_version.h",
+    "bytes": 2728,
+    "sha256": "ce4ddd22241890aaf71ae72914ec5431893329118efa088fca1ff69c75df0dce"
+  },
+  {
+    "path": "deps/include/SDL/SDL_video.h",
+    "bytes": 39045,
+    "sha256": "3f63969e6294976412a52bc5402a83e6f104755c7a1c6d07b1452ad85a1828c9"
+  },
+  {
+    "path": "deps/include/SDL/begin_code.h",
+    "bytes": 4929,
+    "sha256": "f6fb15fcfb02439fc0fd2450c383c521c25907f1390ffce73981dfd7742504a1"
+  },
+  {
+    "path": "deps/include/SDL/close_code.h",
+    "bytes": 1560,
+    "sha256": "53edd7df62345be117354c4888cccbc352014a1f18b7f3f9bbaa625a8e6069ce"
+  },
+  {
+    "path": "deps/include/yaml-cpp/anchor.h",
+    "bytes": 518,
+    "sha256": "595983999be1c6726188c180a11220be9fb6ec3032eab80935eb40c28c5625f2"
+  },
+  {
+    "path": "deps/include/yaml-cpp/binary.h",
+    "bytes": 2184,
+    "sha256": "85066ccce1c7b6f86caf231e3cb2489a1633d185d14cc19c566dfb484aa4599b"
+  },
+  {
+    "path": "deps/include/yaml-cpp/contrib/anchordict.h",
+    "bytes": 1097,
+    "sha256": "aa7751ca3f42d00f2ad88b33f0b6dfd630bf6f936a6bea3b9b3897de9ab8ad68"
+  },
+  {
+    "path": "deps/include/yaml-cpp/contrib/graphbuilder.h",
+    "bytes": 5460,
+    "sha256": "c679a0ad59c425f1786a2fa88534fcf3e3cd65af60dff1276ec55e5cf1e18073"
+  },
+  {
+    "path": "deps/include/yaml-cpp/depthguard.h",
+    "bytes": 2331,
+    "sha256": "48b100b68ca96a97411f16ff590c7a00adbd92255391640a08ea9f665e6273a0"
+  },
+  {
+    "path": "deps/include/yaml-cpp/dll.h",
+    "bytes": 2078,
+    "sha256": "92935a311a8344177891f1f9e33716fa99b2dfe1f7ed00a780f026573b053150"
+  },
+  {
+    "path": "deps/include/yaml-cpp/emitfromevents.h",
+    "bytes": 1736,
+    "sha256": "3121bda6af5f1db95aee12447dcc70a07b6adc37351ebb7c855a19d160281947"
+  },
+  {
+    "path": "deps/include/yaml-cpp/emitter.h",
+    "bytes": 8142,
+    "sha256": "b2a89e3a997dc760635f2590d36a03f8639749b85c67be48f9b04452e4347a7f"
+  },
+  {
+    "path": "deps/include/yaml-cpp/emitterdef.h",
+    "bytes": 557,
+    "sha256": "c6645ad3eeb21a98c7a5e0e1290c40420f567d9aa59775b51922a3a4f83c6245"
+  },
+  {
+    "path": "deps/include/yaml-cpp/emittermanip.h",
+    "bytes": 3389,
+    "sha256": "fd7e585b852d0761354e3a90dd0ff386d1f44664885e3dd1c655df46b6cdc53c"
+  },
+  {
+    "path": "deps/include/yaml-cpp/emitterstyle.h",
+    "bytes": 518,
+    "sha256": "0d966b3cae0984c5d72db4a6027323f0f74a2fa2f980a4243a53f4168850b057"
+  },
+  {
+    "path": "deps/include/yaml-cpp/eventhandler.h",
+    "bytes": 1557,
+    "sha256": "48accbd7cf820c8522f18028220a28230a0cd42186401fff86f3b667cf47f550"
+  },
+  {
+    "path": "deps/include/yaml-cpp/exceptions.h",
+    "bytes": 11260,
+    "sha256": "70276a95bd03716dd500fbae72b2987988c604d1a2511678d410613a0b87a79c"
+  },
+  {
+    "path": "deps/include/yaml-cpp/mark.h",
+    "bytes": 814,
+    "sha256": "5a953c4daf1bd800b6c88f5760c6edb71800aff6f784700747afebb0a057f2e8"
+  },
+  {
+    "path": "deps/include/yaml-cpp/node/convert.h",
+    "bytes": 14436,
+    "sha256": "c167b205e0bfab1c866cc39132412cb945a5b7dc7194a7c12b6ea970646ab95c"
+  },
+  {
+    "path": "deps/include/yaml-cpp/node/detail/impl.h",
+    "bytes": 6971,
+    "sha256": "1818946058354cbba298a44cc706dca214c7dda060e3af6f4208902abea89a04"
+  },
+  {
+    "path": "deps/include/yaml-cpp/node/detail/iterator.h",
+    "bytes": 2672,
+    "sha256": "9e6004e4ef03d6767729919236ec211968d496ccda6a12a76480e251673fff57"
+  },
+  {
+    "path": "deps/include/yaml-cpp/node/detail/iterator_fwd.h",
+    "bytes": 813,
+    "sha256": "dd1d89979d868a4642709ebfe0fa1e05be47e0e52706f1422f3a4df9ff70973c"
+  },
+  {
+    "path": "deps/include/yaml-cpp/node/detail/memory.h",
+    "bytes": 1148,
+    "sha256": "660fb743aef601a92e032d8ea63399dbb8a1e3a611569e8b4ab21b8e81588e96"
+  },
+  {
+    "path": "deps/include/yaml-cpp/node/detail/node.h",
+    "bytes": 5322,
+    "sha256": "0bd4b3c9eb96df9cb5e8b7f5270d2f90bc45db14c1f370d557ee1aadcaaa8550"
+  },
+  {
+    "path": "deps/include/yaml-cpp/node/detail/node_data.h",
+    "bytes": 3611,
+    "sha256": "2eaec20ffb3bbb5cfad02641a2f35ec645aa9047e2d41c1cd46c2db50c3bcdbf"
+  },
+  {
+    "path": "deps/include/yaml-cpp/node/detail/node_iterator.h",
+    "bytes": 5065,
+    "sha256": "56ced0dfe1d7eaa59730c41f5e11eb42d67f34f647e9e954e31acabcb9bf388d"
+  },
+  {
+    "path": "deps/include/yaml-cpp/node/detail/node_ref.h",
+    "bytes": 3396,
+    "sha256": "07ee60ac30df95777aba6499566228f3d5eac34ff5aa32c1cb23b431e7ab86e4"
+  },
+  {
+    "path": "deps/include/yaml-cpp/node/emit.h",
+    "bytes": 990,
+    "sha256": "d07f0d701ffc3c4932decac9b1f4625524a5c60f843794c4831c739e40176a6e"
+  },
+  {
+    "path": "deps/include/yaml-cpp/node/impl.h",
+    "bytes": 9836,
+    "sha256": "5b15be1e5b4a7995aafd5e60efe32d51007020142bcc7110e39bc17daa97c95e"
+  },
+  {
+    "path": "deps/include/yaml-cpp/node/iterator.h",
+    "bytes": 1244,
+    "sha256": "e12d8aa1d1563a6ca454d2309c6e2e2f09dabebfee199684ae2d615a815aa31e"
+  },
+  {
+    "path": "deps/include/yaml-cpp/node/node.h",
+    "bytes": 4016,
+    "sha256": "3ceaff497eaf561cd0307019e6fb9d74c0982741ad70e8df8957f4fd1ceba9d5"
+  },
+  {
+    "path": "deps/include/yaml-cpp/node/parse.h",
+    "bytes": 2162,
+    "sha256": "8f2ad0fba222a0d809b095a47436ed9598a1c8f40b6476011b60d056e119a545"
+  },
+  {
+    "path": "deps/include/yaml-cpp/node/ptr.h",
+    "bytes": 833,
+    "sha256": "c73b278143cb2479a5df1898d306fd321c22061c94a026a6275043bcdfde55b8"
+  },
+  {
+    "path": "deps/include/yaml-cpp/node/type.h",
+    "bytes": 526,
+    "sha256": "be186cf5ef739ff96bd16bb5d34b167d5501c74d7803ff60d6d7f0f56b11b549"
+  },
+  {
+    "path": "deps/include/yaml-cpp/noexcept.h",
+    "bytes": 610,
+    "sha256": "5392dd44e94d7cf2dbe686cdb66b1f2e3112517fbb3ec272157751a057cd13a0"
+  },
+  {
+    "path": "deps/include/yaml-cpp/null.h",
+    "bytes": 816,
+    "sha256": "244b519dab9a1b960cd03298e8f599a52a861505e4fa6837f3f9cf6e0a291242"
+  },
+  {
+    "path": "deps/include/yaml-cpp/ostream_wrapper.h",
+    "bytes": 2088,
+    "sha256": "032a5d98a8357033f94a22516ba9e168307dbc59bb8c8462077fcb50be24ab5c"
+  },
+  {
+    "path": "deps/include/yaml-cpp/parser.h",
+    "bytes": 2391,
+    "sha256": "abcf07ab1d4c74d9e286d7a7c8626c9e499748fc7eb81eb2c8b2eb3176419c0b"
+  },
+  {
+    "path": "deps/include/yaml-cpp/stlemitter.h",
+    "bytes": 1366,
+    "sha256": "d564df8d86cdeba5addc2aa6f6fc52d29b445d6408b452b7ad89861c07133510"
+  },
+  {
+    "path": "deps/include/yaml-cpp/traits.h",
+    "bytes": 2970,
+    "sha256": "a4edb5236dfc566b2559209c4508aedc315d26d5422237533ad74076f57dc197"
+  },
+  {
+    "path": "deps/include/yaml-cpp/yaml.h",
+    "bytes": 819,
+    "sha256": "afe46471a59d739dbf7d07f5c54dac3049e7dc0df4fd18880537355ac6309aff"
+  },
+  {
+    "path": "docs/CMakeLists.txt",
+    "bytes": 1417,
+    "sha256": "d29668976ac2b40858ae4fb2326c71c1e5a9d5f093838470f899d12b66273ecb"
+  },
+  {
+    "path": "docs/Doxyfile.in",
+    "bytes": 105063,
+    "sha256": "69ce31c59b529901fa77016a5c57a5af60d8ad3db50c617cef1e4b151e1f9d87"
+  },
+  {
+    "path": "docs/Makefile.am",
+    "bytes": 801,
+    "sha256": "9d3d88c25badbc0377159daba4533215c50eaf18277c76d7b98e5f8e4163c9cd"
+  },
+  {
+    "path": "docs/openxcom.6",
+    "bytes": 1929,
+    "sha256": "643a4a462af6536ba4a58696a36741eb3b4baa0f1a28779389be3083114873f9"
+  },
+  {
+    "path": "licenses/Companion-LICENSE.txt",
+    "bytes": 35476,
+    "sha256": "5bc3048b4a48e1ea9dae8a8d02e023e3b431a154d4e7b5015e4369f595abeadd"
+  },
+  {
+    "path": "licenses/MODIFICATIONS.md",
+    "bytes": 13982,
+    "sha256": "e463d2629aca269a2fe7cd41612fd2df6d70f5ba0974a7b23745aff6c7f264a3"
+  },
+  {
+    "path": "licenses/OpenXcom-LICENSE.txt",
+    "bytes": 35819,
+    "sha256": "b3d1eae7f524fc9ddd48562a4652efd2bcd848e38b03f05e388bcce943e73df2"
+  },
+  {
+    "path": "licenses/THIRD-PARTY-NOTICES.md",
+    "bytes": 2949,
+    "sha256": "364f4ac466db880da430f20a33ad6be7d5ebdc367f2c125442fc4a92ff8002c8"
+  },
+  {
+    "path": "licenses/native-licenses/FLAC-COPYING.Xiph",
+    "bytes": 1507,
+    "sha256": "1bb1fa83daac427727b9472702ef390e08ef35ad57835c3e8bcb82b3dbbb2a7f"
+  },
+  {
+    "path": "licenses/native-licenses/IJG-LEGAL-ISSUES.txt",
+    "bytes": 2220,
+    "sha256": "d0e2524b763a2a6bf890678cf8fe94b1ca0e8a4de0b7a85171d75b02ee0e62d3"
+  },
+  {
+    "path": "licenses/native-licenses/LGPL-2.0.txt",
+    "bytes": 25193,
+    "sha256": "8956f2b1369f178fd7c02f4f1322cdd2896b9da03a515cc241803a435cf5f61f"
+  },
+  {
+    "path": "licenses/native-licenses/LGPL-2.1.txt",
+    "bytes": 26440,
+    "sha256": "32434afcc8666ba060e111d715bfdb6c2d5dd8a35fa4d3ab8ad67d8f850d2f2b"
+  },
+  {
+    "path": "licenses/native-licenses/LibTIFF-4.2.0-COPYRIGHT.txt",
+    "bytes": 1136,
+    "sha256": "38993df50cd891dbc27fc5e17098b10399b5540da7227919515ae813dc7ec646"
+  },
+  {
+    "path": "licenses/native-licenses/Ogg-COPYING",
+    "bytes": 1464,
+    "sha256": "3a3e162cee356c524870c035b4224511ddd83e3f950bf0e2a80e54d876dfe555"
+  },
+  {
+    "path": "licenses/native-licenses/SDL-1.2-NOTICE.txt",
+    "bytes": 868,
+    "sha256": "a145d1c6fc6701d6589d0949008983240b2fac0b7e14772a214b8dc78acda398"
+  },
+  {
+    "path": "licenses/native-licenses/SDL_gfx-2.0.26-LICENSE.txt",
+    "bytes": 964,
+    "sha256": "37d6d3411000fefa48a7bb7df5ba285ff1c0cddd82b1645cb267911df798c93a"
+  },
+  {
+    "path": "licenses/native-licenses/SDL_image-1.2.13-LICENSE.txt",
+    "bytes": 976,
+    "sha256": "653649692218d56e5807bdc5b72f51aa6067bc44d30b757e18c03b32bcaf98da"
+  },
+  {
+    "path": "licenses/native-licenses/SDL_mixer-1.2.13-LICENSE.txt",
+    "bytes": 974,
+    "sha256": "bc4c3bc32b311044d81c32b5e5402a6bc971a3b235850bb63445ec14bb6fe59e"
+  },
+  {
+    "path": "licenses/native-licenses/Vorbis-COPYING",
+    "bytes": 1468,
+    "sha256": "c274bc4b3b5b490168facccce1c93ba65dbc0d1c5f255b609c83d0b7f2b8b7fc"
+  },
+  {
+    "path": "licenses/native-licenses/WebP-COPYING",
+    "bytes": 1493,
+    "sha256": "9b2a2730bcc229accfceaca7c07d76fcb02795309c06c558f6ba60369813c4d5"
+  },
+  {
+    "path": "licenses/native-licenses/dirent-MIT.txt",
+    "bytes": 1058,
+    "sha256": "c83d8241724fb82588b8bbd8a3beb6d916d9532e764c5271f74eba3440d872a7"
+  },
+  {
+    "path": "licenses/native-licenses/libjpeg-turbo-LICENSE.md",
+    "bytes": 5202,
+    "sha256": "fec1c46e6b741e9e0c16a6b2bcc1cf3075167bc7fac3d5dce1da31fd77768c00"
+  },
+  {
+    "path": "licenses/native-licenses/libpng-LICENSE.md",
+    "bytes": 5334,
+    "sha256": "a2c24f47e96ea89700a155be5c62459aa403c002501e635a9b0f405c33c0bd1d"
+  },
+  {
+    "path": "licenses/native-licenses/yaml-cpp-LICENSE",
+    "bytes": 1059,
+    "sha256": "754e49176feaf209e5158d44374f93c1480fb900561e5d0a6a0dbb40399110fa"
+  },
+  {
+    "path": "licenses/native-licenses/zlib-1.2.8-LICENSE.txt",
+    "bytes": 959,
+    "sha256": "f406fe2c2399ffae115c4821a80ad249bc8056faeb91f6ed0b4c8287e87b4e77"
+  },
+  {
+    "path": "licenses/yaml-LICENSE",
+    "bytes": 738,
+    "sha256": "5bba27375d93e9119f76c1015f7672cf9ad5f70952296e0842fb2243d6376869"
+  },
+  {
+    "path": "res/linux/icons/openxcom.svg",
+    "bytes": 1498,
+    "sha256": "0cd993f7bdf48ec59efffac9acd7d2f778677e0902ef7e7433554d43930f2ca0"
+  },
+  {
+    "path": "res/linux/icons/openxcom_128x128.png",
+    "bytes": 4783,
+    "sha256": "5a31402bf60e5c4274fb842810bb6eddc63788a52a8ef978034daa0dbeb0cdc3"
+  },
+  {
+    "path": "res/linux/icons/openxcom_48x48.png",
+    "bytes": 1761,
+    "sha256": "9e644644d2abff70c573bc8937be5376bc06e85fd4d9a51fe228a53b086a8f73"
+  },
+  {
+    "path": "res/linux/openxcom.desktop",
+    "bytes": 189,
+    "sha256": "34a5ac0c58d92c0b03a84cb87039b96e5bc9b2b5e08f7e3256db356c3af7fcec"
+  },
+  {
+    "path": "res/mac/AppIcon.icns",
+    "bytes": 123123,
+    "sha256": "314831e62b2959deb60ccc10f1b3651c2f4ff78a0bdd460929e53a3e559ff81c"
+  },
+  {
+    "path": "res/openxcom_block.png",
+    "bytes": 20779,
+    "sha256": "e3fd92e6e814950e539f1a250373fac98e8523db80246542e491c58ebd151110"
+  },
+  {
+    "path": "res/openxcom_block.svg",
+    "bytes": 9123,
+    "sha256": "67fe9a8a4e635ee51e667ca25d4cf8a7ca583b0e4f844367541999c5f7ce9f2a"
+  },
+  {
+    "path": "res/openxcom_wide.png",
+    "bytes": 14022,
+    "sha256": "084bb4c06e827a0fc0c6f0b96fcde0277f802591ed8dcd9430c27853d23c6846"
+  },
+  {
+    "path": "res/openxcom_wide.svg",
+    "bytes": 9440,
+    "sha256": "9a08ef32b5be23dddad9b072024464347c0cd474d43e2cafa2800b297c6daf04"
+  },
+  {
+    "path": "res/windows/openxcom.ico",
+    "bytes": 35762,
+    "sha256": "5dfe25653641d66c191d19f9c0bf002eeda6c30b1d365bd79ffed1b9a40fe9cb"
+  },
+  {
+    "path": "res/windows/openxcom.manifest",
+    "bytes": 728,
+    "sha256": "d14e3bc1180e962ff176b01843819cbd8a9cee0b7e5862f5fe12bf3cfc572daf"
+  },
+  {
+    "path": "src/Basescape/BaseInfoState.cpp",
+    "bytes": 14351,
+    "sha256": "8161ce07b86aefe04f82e62603022abbf72734dd26444db286807cfbb8ec91b4"
+  },
+  {
+    "path": "src/Basescape/BaseInfoState.h",
+    "bytes": 2732,
+    "sha256": "a54bd227994c7d8272675922a4ce07a5ba75d0fb5c5a8525be86ae75ca531a54"
+  },
+  {
+    "path": "src/Basescape/BaseView.cpp",
+    "bytes": 15888,
+    "sha256": "f030445236480067c4561277a788f8083bc51841a49d2bc2920caa2554d22c15"
+  },
+  {
+    "path": "src/Basescape/BaseView.h",
+    "bytes": 3385,
+    "sha256": "e7979ea227d4ae99f72558dde9f272baa783d495305298f6fdbbbe8ed84a82c1"
+  },
+  {
+    "path": "src/Basescape/BasescapeState.cpp",
+    "bytes": 16778,
+    "sha256": "8659ad705108361a4a6066b286f58fade869b33a1fd8b56d1107c0666b0d337f"
+  },
+  {
+    "path": "src/Basescape/BasescapeState.h",
+    "bytes": 3648,
+    "sha256": "b4ae75aa63c6a185c46dfa3b4fd5a5f663ad34156b82739a963d1f8ec813f391"
+  },
+  {
+    "path": "src/Basescape/BuildFacilitiesState.cpp",
+    "bytes": 4111,
+    "sha256": "a7115192c54b240b176a346376a27dd852077b50c85fd5083a3a63e9c1607c67"
+  },
+  {
+    "path": "src/Basescape/BuildFacilitiesState.h",
+    "bytes": 1715,
+    "sha256": "ba05721bb4be40bcd39b86e05113f3479e182c2d6a697cc164cd4a359a1989e1"
+  },
+  {
+    "path": "src/Basescape/CraftArmorState.cpp",
+    "bytes": 5963,
+    "sha256": "1f4c72bb4982bd6f64e7499ef050d2c2f2efc3f76463f79bb7e24bbb97eaf755"
+  },
+  {
+    "path": "src/Basescape/CraftArmorState.h",
+    "bytes": 1574,
+    "sha256": "c0628b61dd0e2c5d8b018d1e86986315aa8dd2417cd4f1caf133b96686db5a2c"
+  },
+  {
+    "path": "src/Basescape/CraftEquipmentState.cpp",
+    "bytes": 19015,
+    "sha256": "3e069e7a41f5a7f18d95a513c4ea579ecc83ebecfd0877620a4e2df3529c4e63"
+  },
+  {
+    "path": "src/Basescape/CraftEquipmentState.h",
+    "bytes": 3074,
+    "sha256": "ca91b10d893633aced2564de25b0ec656831412a10539d232aa04ff222d606a6"
+  },
+  {
+    "path": "src/Basescape/CraftInfoState.cpp",
+    "bytes": 11392,
+    "sha256": "f1aa8fa174721ae6de76238bff2bb4d4cab189f86e7df02bb52e20ff7f90da97"
+  },
+  {
+    "path": "src/Basescape/CraftInfoState.h",
+    "bytes": 2219,
+    "sha256": "630281a5c54a30eb730bd98171ccec7efe6fb36ab5fdd56628eb198a2a753f1f"
+  },
+  {
+    "path": "src/Basescape/CraftSoldiersState.cpp",
+    "bytes": 15199,
+    "sha256": "8e76ee9532e41cd4ff992566afcec451f50818959c140145eef84335d00bfbcd"
+  },
+  {
+    "path": "src/Basescape/CraftSoldiersState.h",
+    "bytes": 2525,
+    "sha256": "c1cd5a9c9eb9b74c8053c360ed60bd82bfecbe883f4510051b24ee39ec27d5cf"
+  },
+  {
+    "path": "src/Basescape/CraftWeaponsState.cpp",
+    "bytes": 5440,
+    "sha256": "2599d7f1485afb17c99038b632a583aa3b9776902bed3b2bdc91dd0d8e7d8d72"
+  },
+  {
+    "path": "src/Basescape/CraftWeaponsState.h",
+    "bytes": 1650,
+    "sha256": "9a92860545da9e33f078242690526bd09591f9cd276560767b218dcf319a94d0"
+  },
+  {
+    "path": "src/Basescape/CraftsState.cpp",
+    "bytes": 4968,
+    "sha256": "0cff20ddeb318c8148253961a026ebcc6174e4444f6831e6ebd74ad040e38bbc"
+  },
+  {
+    "path": "src/Basescape/CraftsState.h",
+    "bytes": 1533,
+    "sha256": "bb931527347151d8f76736f5b947506fb9c06a9b3bd45e64ca1fe155e5a9f91e"
+  },
+  {
+    "path": "src/Basescape/DismantleFacilityState.cpp",
+    "bytes": 4314,
+    "sha256": "b79e1417884cb8c9b72dd43558b949d499a1d5327033d20a1723e1058fd9b0fa"
+  },
+  {
+    "path": "src/Basescape/DismantleFacilityState.h",
+    "bytes": 1568,
+    "sha256": "5b49f3ece359c43d745d80fa00b108ce24913e9c719f43dffe0cb59fc871000b"
+  },
+  {
+    "path": "src/Basescape/ManageAlienContainmentState.cpp",
+    "bytes": 14406,
+    "sha256": "9b3fe79d9ecff23fbdce44657c0753edc7241e5f2e89e9a3d21b8b08822315b4"
+  },
+  {
+    "path": "src/Basescape/ManageAlienContainmentState.h",
+    "bytes": 3139,
+    "sha256": "38ed598c9cb6a91ce697881e932ff9179db6afdea4ec11ba326abd5aada50559"
+  },
+  {
+    "path": "src/Basescape/ManufactureInfoState.cpp",
+    "bytes": 20229,
+    "sha256": "96631e25f262b26113dc555d26089dcf57e949175c162353bf1c2b9c430ec757"
+  },
+  {
+    "path": "src/Basescape/ManufactureInfoState.h",
+    "bytes": 4838,
+    "sha256": "1612175f83f5d91a6bb75784600029f378e97ed49b7963425b9a576c8c3a7d33"
+  },
+  {
+    "path": "src/Basescape/ManufactureStartState.cpp",
+    "bytes": 7169,
+    "sha256": "b19a72347ab06f9df8a80a5f936eb2cb114e3d1df7a1bab6408c8d9472b13e7f"
+  },
+  {
+    "path": "src/Basescape/ManufactureStartState.h",
+    "bytes": 1645,
+    "sha256": "1d8fbed65b081d8a0ded373279405032c178f2e19d1f6dd0750799782a9d646b"
+  },
+  {
+    "path": "src/Basescape/ManufactureState.cpp",
+    "bytes": 7078,
+    "sha256": "89642c0a766d5805f213c58b4019396491b66763d998b374ab9e2c25da75db83"
+  },
+  {
+    "path": "src/Basescape/ManufactureState.h",
+    "bytes": 1776,
+    "sha256": "81f437796c61d9a5d8032b240d87405fcc4d03ef704da64245d24568a386f40b"
+  },
+  {
+    "path": "src/Basescape/MiniBaseView.cpp",
+    "bytes": 4076,
+    "sha256": "2c05ee4ecd230745837e76accceaeeef1c329b92388d7995d291ba26380b2f64"
+  },
+  {
+    "path": "src/Basescape/MiniBaseView.h",
+    "bytes": 1989,
+    "sha256": "721df6f5e5b0f2fe5004a4ec8867a0d5279be2e438542081bc2ae0b224481b35"
+  },
+  {
+    "path": "src/Basescape/MonthlyCostsState.cpp",
+    "bytes": 6635,
+    "sha256": "4162814a4fa67d82b27f0505a58af3c449c306c0ddb69e5af23a941e714261f0"
+  },
+  {
+    "path": "src/Basescape/MonthlyCostsState.h",
+    "bytes": 1522,
+    "sha256": "002e4a5f730a59be622501682d855e6bfacbeb6e1ae85d7e56c7c0fec8f3ffca"
+  },
+  {
+    "path": "src/Basescape/NewManufactureListState.cpp",
+    "bytes": 5464,
+    "sha256": "8015025bf2280528c8e798d413988d17a5e8659b0e9a428a15414ee94071391c"
+  },
+  {
+    "path": "src/Basescape/NewManufactureListState.h",
+    "bytes": 1810,
+    "sha256": "a2f501e9fd659defdfeb3244cc773af7934f696be47b6d732433d493fb868151"
+  },
+  {
+    "path": "src/Basescape/NewResearchListState.cpp",
+    "bytes": 4716,
+    "sha256": "77fc797e5d19c1e63105bb0d858c196cba3ddc393ae691245adececa0908e864"
+  },
+  {
+    "path": "src/Basescape/NewResearchListState.h",
+    "bytes": 1546,
+    "sha256": "e62c8c0840b44866f4e1258dd2080772c25c8fe948333296c5691cd2fe773619"
+  },
+  {
+    "path": "src/Basescape/PlaceFacilityState.cpp",
+    "bytes": 5219,
+    "sha256": "ff1ef8aa9fe10365a929ed138eb7124a3d96000ad6b8c33ca40c209a1760d748"
+  },
+  {
+    "path": "src/Basescape/PlaceFacilityState.h",
+    "bytes": 1602,
+    "sha256": "c788fc502e5dfa4698f23f857ee93129e38ee507dc4af955e25e3f9a824d6144"
+  },
+  {
+    "path": "src/Basescape/PlaceLiftState.cpp",
+    "bytes": 3042,
+    "sha256": "35e4fc265a0778b861c6fa3192580c48ca31da01b692891382679a52dca4ef9f"
+  },
+  {
+    "path": "src/Basescape/PlaceLiftState.h",
+    "bytes": 1392,
+    "sha256": "6bc922920fecbac67b3ae9806eeb9a009f643c0486ec6ef873ba9ba7b68984a2"
+  },
+  {
+    "path": "src/Basescape/PlaceStartFacilityState.cpp",
+    "bytes": 2557,
+    "sha256": "7fc89f4e21d44e1c5f7d4a1ea308ae54903b592c838af3ac4bb616316b41e836"
+  },
+  {
+    "path": "src/Basescape/PlaceStartFacilityState.h",
+    "bytes": 1340,
+    "sha256": "3848e5e50069878c359d834a5997270183ae2d3a741ef5625f55925be47b5528"
+  },
+  {
+    "path": "src/Basescape/PurchaseState.cpp",
+    "bytes": 20500,
+    "sha256": "b774a6b45c47fafc9ce747777549a0ae2c9b443d107d11c335625025d9681f81"
+  },
+  {
+    "path": "src/Basescape/PurchaseState.h",
+    "bytes": 3432,
+    "sha256": "84c47560d89789fb3eb8f2875115e3c9cadbd5f4782a1b59fa64d0b7e728ddeb"
+  },
+  {
+    "path": "src/Basescape/ResearchInfoState.cpp",
+    "bytes": 10224,
+    "sha256": "247d4624fc84284ea256130bc5dc608c5d1ecf8ab5610901ec24d27cbd029a19"
+  },
+  {
+    "path": "src/Basescape/ResearchInfoState.h",
+    "bytes": 2935,
+    "sha256": "23ee3df2d262f5483871eead694ec23f169ae89ee8b2ae15883a20f6c294741c"
+  },
+  {
+    "path": "src/Basescape/ResearchState.cpp",
+    "bytes": 5401,
+    "sha256": "682aba4c0e71b9ba27c339f10f60eb651a373733bc88528daa18dc13edcb584f"
+  },
+  {
+    "path": "src/Basescape/ResearchState.h",
+    "bytes": 1781,
+    "sha256": "073a49b5239b10ac4bb174cfee6695f53df7ac1143ca6e74726fbad5afedc59e"
+  },
+  {
+    "path": "src/Basescape/SackSoldierState.cpp",
+    "bytes": 3521,
+    "sha256": "90bb97edf226001760729f87ecea35ac9935c4bc9b5a154091bb9a4809e67cd7"
+  },
+  {
+    "path": "src/Basescape/SackSoldierState.h",
+    "bytes": 1456,
+    "sha256": "396207b45a217ec7fc37e7e1ca100cac4d9c513bb1b387f51292f9bee332954c"
+  },
+  {
+    "path": "src/Basescape/SelectStartFacilityState.cpp",
+    "bytes": 3455,
+    "sha256": "876a98cdbf12ac265be3f3b7521d666569fa5fe80e4a6358c6a2f34e4ecca6af"
+  },
+  {
+    "path": "src/Basescape/SelectStartFacilityState.h",
+    "bytes": 1530,
+    "sha256": "0a722becf7c6dd5d8496f646361ce0af921a49593afccda715c4ca5cd6544594"
+  },
+  {
+    "path": "src/Basescape/SellState.cpp",
+    "bytes": 20754,
+    "sha256": "5bbede89c02b80ede84616c2c06d615926088184e13955b0c062a0ac4f34085a"
+  },
+  {
+    "path": "src/Basescape/SellState.h",
+    "bytes": 3428,
+    "sha256": "7b33918f0836ef4beded861697538a334433263c12b710495f3827bf98af4a07"
+  },
+  {
+    "path": "src/Basescape/SoldierArmorState.cpp",
+    "bytes": 5023,
+    "sha256": "7ecd08308ff5b3cc5353009be1c4e995c8d6942336b437e4f10ae27d7dd31c52"
+  },
+  {
+    "path": "src/Basescape/SoldierArmorState.h",
+    "bytes": 1593,
+    "sha256": "36edbbd4a4b4243de51bec8140a5f04f513c71ec0f62996a94db30207f037365"
+  },
+  {
+    "path": "src/Basescape/SoldierDiaryMissionState.cpp",
+    "bytes": 7015,
+    "sha256": "7009cee429dc100eba080db468349a6bc76840a89540b558d924619059810916"
+  },
+  {
+    "path": "src/Basescape/SoldierDiaryMissionState.h",
+    "bytes": 1790,
+    "sha256": "2841101b8418543049c093c7c69b72b6151090b2b65142dba1a0fd34012c7a0d"
+  },
+  {
+    "path": "src/Basescape/SoldierDiaryOverviewState.cpp",
+    "bytes": 8805,
+    "sha256": "088f1a23128eddcb6878218fb63faf7273d1d0f58a5e2bf7fa13cbc07820b3c2"
+  },
+  {
+    "path": "src/Basescape/SoldierDiaryOverviewState.h",
+    "bytes": 2349,
+    "sha256": "d2ae9fe74cdbbe503c7f2f9b62a0a5702d3ae1b95efb50910746ccdfe6efbf2f"
+  },
+  {
+    "path": "src/Basescape/SoldierDiaryPerformanceState.cpp",
+    "bytes": 16335,
+    "sha256": "8102aaf7d2e7fa8c0af6520663e491a9fd8e0b02dee981ea62ea53a5f15ecda9"
+  },
+  {
+    "path": "src/Basescape/SoldierDiaryPerformanceState.h",
+    "bytes": 3031,
+    "sha256": "6bb580dbc6e35c9db63e63a36dfc637f2048c40ffc84a8a6d4bb83ab509259a3"
+  },
+  {
+    "path": "src/Basescape/SoldierInfoState.cpp",
+    "bytes": 21114,
+    "sha256": "4da42e69d170f7b263b0f27e9d7d1ad3d16b2691bf33ec722a1664f8f1a5f073"
+  },
+  {
+    "path": "src/Basescape/SoldierInfoState.h",
+    "bytes": 3133,
+    "sha256": "58f7eed4975bcf37ff3369e9975e3fbacb07024d3abbf7e372f864a746c3ded1"
+  },
+  {
+    "path": "src/Basescape/SoldierMemorialState.cpp",
+    "bytes": 5117,
+    "sha256": "00c2a21112726cac2fb6680acd6981ddaa0f4de3d3321f3a1cac19e69ae7b527"
+  },
+  {
+    "path": "src/Basescape/SoldierMemorialState.h",
+    "bytes": 1586,
+    "sha256": "5c01ee9e9e6785d6fc136cf6ace95b82cb83ec90d5dda5118362cf1c33e7c4e5"
+  },
+  {
+    "path": "src/Basescape/SoldiersState.cpp",
+    "bytes": 5193,
+    "sha256": "f52d6d30c89128f7d5e90876b051e432aea8dbc18b626141468db3eb60b09d1a"
+  },
+  {
+    "path": "src/Basescape/SoldiersState.h",
+    "bytes": 1734,
+    "sha256": "b61231f2e6a132d744e33a336532e0d21dc3f64eb0dc1c23248a13b091647f00"
+  },
+  {
+    "path": "src/Basescape/StoresState.cpp",
+    "bytes": 3520,
+    "sha256": "c2825d3c37fcaf184d738361deae8bb55aec04d9a1b27bff963a823d0871eb49"
+  },
+  {
+    "path": "src/Basescape/StoresState.h",
+    "bytes": 1377,
+    "sha256": "d8cdd9cdfed3b0593646c3a4718f8b6af88cc8aca18133cf58a0332d3b794bf6"
+  },
+  {
+    "path": "src/Basescape/TransferBaseState.cpp",
+    "bytes": 4360,
+    "sha256": "b936e7952735fd31d42bc14e9bdc6fe6dd1f6f14131dae78f0c6f383cb1ec5f6"
+  },
+  {
+    "path": "src/Basescape/TransferBaseState.h",
+    "bytes": 1533,
+    "sha256": "f7f9547769f810dc062dd02eec8f85ab01b2004c40c7771bf38325dde0acf5d8"
+  },
+  {
+    "path": "src/Basescape/TransferConfirmState.cpp",
+    "bytes": 3492,
+    "sha256": "4a1c92ef3cf6c96a07cd8c5dd27d8e62d12a7425e936a7f868a67924b379e721"
+  },
+  {
+    "path": "src/Basescape/TransferConfirmState.h",
+    "bytes": 1514,
+    "sha256": "0a2ffb67205d040dd1ade87f6ed6c9ef043732afa453edf37725e96f3ba5fe68"
+  },
+  {
+    "path": "src/Basescape/TransferItemsState.cpp",
+    "bytes": 23447,
+    "sha256": "673ec94809c3e89652b559e7cf92c3a838bd34a2cdc48e7e6a23734f870b7345"
+  },
+  {
+    "path": "src/Basescape/TransferItemsState.h",
+    "bytes": 3716,
+    "sha256": "7657f701f262442284afef6a9ef44500b7b9c3a9eb75ce55c843ebb821c7e30f"
+  },
+  {
+    "path": "src/Basescape/TransfersState.cpp",
+    "bytes": 3455,
+    "sha256": "e807c61df5a7a5148cc047447440d2a10bbb00efa4719b4b63392dbe6a6236b1"
+  },
+  {
+    "path": "src/Basescape/TransfersState.h",
+    "bytes": 1404,
+    "sha256": "5163893268f8596feed2b059e4d81182e8ec52a27345fc8b8ed89df2eea0533d"
+  },
+  {
+    "path": "src/Battlescape/AIModule.cpp",
+    "bytes": 63274,
+    "sha256": "67372ff712f845f3ad12ccdf13fddaf6e8c6cc16460fc6e86c48ec2aa71a0084"
+  },
+  {
+    "path": "src/Battlescape/AIModule.h",
+    "bytes": 4633,
+    "sha256": "317a93ae4b1e57f71e809b1ba510a3cf2123631e0ce130b6b6b316a8d97c9b80"
+  },
+  {
+    "path": "src/Battlescape/AbortMissionState.cpp",
+    "bytes": 6328,
+    "sha256": "6c74c6382cb13b8dd636581f103f510259b96fa55680002ad388e116783d99c0"
+  },
+  {
+    "path": "src/Battlescape/AbortMissionState.h",
+    "bytes": 1608,
+    "sha256": "5280593d79019eebb09b77c1d21131b17e7cc77dca922116eea5e134bde55e12"
+  },
+  {
+    "path": "src/Battlescape/ActionMenuItem.cpp",
+    "bytes": 5094,
+    "sha256": "f4be5275a2b85e2b39a74b8576bbb571aafce504656ef1ccb2bddf4aa946b0c4"
+  },
+  {
+    "path": "src/Battlescape/ActionMenuItem.h",
+    "bytes": 2159,
+    "sha256": "e0ee3478a5e7db94e287047f7e188103e4ba53233a5f1ac70244b3b61fb4e504"
+  },
+  {
+    "path": "src/Battlescape/ActionMenuState.cpp",
+    "bytes": 9996,
+    "sha256": "61d1536131a8de7bda4c7750df891721ce9ab55a0d8416f2f600bbcb2863d714"
+  },
+  {
+    "path": "src/Battlescape/ActionMenuState.h",
+    "bytes": 1611,
+    "sha256": "53387c8ca4512a92141b1bd9c3665df7ea4bbfb364c09ef908f3ee6a8f667280"
+  },
+  {
+    "path": "src/Battlescape/AliensCrashState.cpp",
+    "bytes": 2555,
+    "sha256": "ffb62530c2748242a6f7da16b2f4f9c477effdeb95e6fd11b4db65c9875463c8"
+  },
+  {
+    "path": "src/Battlescape/AliensCrashState.h",
+    "bytes": 1266,
+    "sha256": "1bdddbaf5fba6e16bb30d93207de14274855644996f8a24e53c32e867cc4c5af"
+  },
+  {
+    "path": "src/Battlescape/BattleState.cpp",
+    "bytes": 1893,
+    "sha256": "4286c114e11dcc4b30f78824daee304fe6f29a74f8ad821cee681b8746623649"
+  },
+  {
+    "path": "src/Battlescape/BattleState.h",
+    "bytes": 1555,
+    "sha256": "3ae265023721f220daf7f58b48d21c0c92730f6c3578ede6a32d901b7abefe63"
+  },
+  {
+    "path": "src/Battlescape/BattlescapeGame.cpp",
+    "bytes": 156901,
+    "sha256": "184a3b72908d8f91d40e8a5cbef0ec54b057edcc972cbfa2d8d5cd765cfccdac"
+  },
+  {
+    "path": "src/Battlescape/BattlescapeGame.h",
+    "bytes": 16775,
+    "sha256": "5fb2a06d9844607d107074bceeb2cc92251b5e9f4e535f5445d4e0e3b93a976f"
+  },
+  {
+    "path": "src/Battlescape/BattlescapeGenerator.cpp",
+    "bytes": 100004,
+    "sha256": "1c2987ea6c89cb6c2894331d7055b2b660beac1c466a1cd2e1fcb62636434719"
+  },
+  {
+    "path": "src/Battlescape/BattlescapeGenerator.h",
+    "bytes": 6473,
+    "sha256": "ac33f36ff7a6765e9b1067d7a55f173e82d8d8e2df22e791d6d93551e1f84025"
+  },
+  {
+    "path": "src/Battlescape/BattlescapeMessage.cpp",
+    "bytes": 4075,
+    "sha256": "be5b20c8502b89202a23fd4bd5206986df63ca756aa093de0af7cdb87ffb1d7e"
+  },
+  {
+    "path": "src/Battlescape/BattlescapeMessage.h",
+    "bytes": 2075,
+    "sha256": "a16f1ecfbb083ead64e51853e5b9a9da48217e0255314c71836e5952d4f0feed"
+  },
+  {
+    "path": "src/Battlescape/BattlescapeState.cpp",
+    "bytes": 83709,
+    "sha256": "ce43bec0fa2f001fb756c8f9331e6b0890e02f0b60ceb8dcdc60fb3df12e4164"
+  },
+  {
+    "path": "src/Battlescape/BattlescapeState.h",
+    "bytes": 9647,
+    "sha256": "70bce4d3c96ab03a81f753b72e85a9a819f204160aa047eb22af002fb457c119"
+  },
+  {
+    "path": "src/Battlescape/BriefingState.cpp",
+    "bytes": 5887,
+    "sha256": "cae0a0c13aef84965f339942979570923e04006d3fd5cdcac1390f0c90917bb3"
+  },
+  {
+    "path": "src/Battlescape/BriefingState.h",
+    "bytes": 1430,
+    "sha256": "5b602bedb2343bd29da87a33c245b60c0b96e0c296e922cca08e0887b99e6654"
+  },
+  {
+    "path": "src/Battlescape/Camera.cpp",
+    "bytes": 16880,
+    "sha256": "b48e45773822391364d9d1a04660816a819cd04fbd2dd9c280e259c0fe6f46ce"
+  },
+  {
+    "path": "src/Battlescape/Camera.h",
+    "bytes": 3890,
+    "sha256": "f7d22f70c13318c5a693f454d3c097aa87d3543f7d022621a84a1142ba94c332"
+  },
+  {
+    "path": "src/Battlescape/CannotReequipState.cpp",
+    "bytes": 3346,
+    "sha256": "e1368a3a90ecda235649f91ba3fd7f9ab3de5f6f82c229c129447cb20d178766"
+  },
+  {
+    "path": "src/Battlescape/CannotReequipState.h",
+    "bytes": 1469,
+    "sha256": "1e2dde1e531cca4a1a999f2fa974a7fea804a6bbb4f43f4e90db66f69fbf7089"
+  },
+  {
+    "path": "src/Battlescape/CommendationLateState.cpp",
+    "bytes": 5785,
+    "sha256": "86d9a4bc05fa75563f72750d7bb34003ab7fde26671f0f3417d505bd8bcd72e5"
+  },
+  {
+    "path": "src/Battlescape/CommendationLateState.h",
+    "bytes": 1348,
+    "sha256": "c04d90a7d69b30acc78e6ec732e596950da2c74c8a953f964fd53e5282ba22d5"
+  },
+  {
+    "path": "src/Battlescape/CommendationState.cpp",
+    "bytes": 5320,
+    "sha256": "c7e25cfaddbf8005bbe41ade492b45c229f423dcec3e938b9b5b76ca2c53436d"
+  },
+  {
+    "path": "src/Battlescape/CommendationState.h",
+    "bytes": 1335,
+    "sha256": "bb8ab2fece9ac75726cee720ebd7932158ab4b52f266ca40c13388ccef7a525f"
+  },
+  {
+    "path": "src/Battlescape/CompanionSquadOwnershipState.cpp",
+    "bytes": 9449,
+    "sha256": "f9713d7ad2e11423e63e6270ee7113dcab0a917880ca0fc2764ca6168ea90df1"
+  },
+  {
+    "path": "src/Battlescape/CompanionSquadOwnershipState.h",
+    "bytes": 1617,
+    "sha256": "caf5a2773300c2166a186566a91d194ca253febf6035252e83725df02140102a"
+  },
+  {
+    "path": "src/Battlescape/DebriefingState.cpp",
+    "bytes": 62464,
+    "sha256": "530d7c77c9d2bc861f676e3add63ca31857995eb680274dbf983aed7f53a322a"
+  },
+  {
+    "path": "src/Battlescape/DebriefingState.h",
+    "bytes": 4000,
+    "sha256": "8504f021682566044b8598ef38e922e5dd988e2feaadb5af99c75ad640436493"
+  },
+  {
+    "path": "src/Battlescape/Explosion.cpp",
+    "bytes": 2804,
+    "sha256": "bc440835e03a1a5cc544e70ddbab56d123b0337c6efa18cab0b93b598134c493"
+  },
+  {
+    "path": "src/Battlescape/Explosion.h",
+    "bytes": 1754,
+    "sha256": "a6e740d0c5be0021d74677b8f84619e999b56ec21bf60ae66b2c732eb8d2ade4"
+  },
+  {
+    "path": "src/Battlescape/ExplosionBState.cpp",
+    "bytes": 10551,
+    "sha256": "92b583dab09c340eb09fba3260bdbbffd6dbbabd42a9737fb7a5a1345d296ee0"
+  },
+  {
+    "path": "src/Battlescape/ExplosionBState.h",
+    "bytes": 1727,
+    "sha256": "df0a8dabfbe4e0f86c308ea014b073cf369097a85a4316dd7488cec80bb1a780"
+  },
+  {
+    "path": "src/Battlescape/InfoboxOKState.cpp",
+    "bytes": 2573,
+    "sha256": "88e0941d094394bdaf79ef2915aaf1d75027f76898b899b83cd4ff3e52642bb9"
+  },
+  {
+    "path": "src/Battlescape/InfoboxOKState.h",
+    "bytes": 1318,
+    "sha256": "748df992961a9cd83f730b485275ac5f266df86ad56f173ae6dfe198811bc6ff"
+  },
+  {
+    "path": "src/Battlescape/InfoboxState.cpp",
+    "bytes": 2422,
+    "sha256": "8b89c2502ce4f0a5bc197048cc65350e2387a61e2502a5ff256b945f7e770b82"
+  },
+  {
+    "path": "src/Battlescape/InfoboxState.h",
+    "bytes": 1411,
+    "sha256": "7b6b347ebb1042ad922bdb6998dd62d9cb93fa20bfcf438e08683ce1b69800d2"
+  },
+  {
+    "path": "src/Battlescape/Inventory.cpp",
+    "bytes": 34009,
+    "sha256": "70df2d7752ad8ac4c0a107e2d8d1eb25e94465026ada295e979fac273dfc98cb"
+  },
+  {
+    "path": "src/Battlescape/Inventory.h",
+    "bytes": 3659,
+    "sha256": "6ff56223838bc2afef0e9f59babc1ab1ad7dd9c0d8a19d05496d3e5c9cbb8d72"
+  },
+  {
+    "path": "src/Battlescape/InventoryState.cpp",
+    "bytes": 37220,
+    "sha256": "486ca904323fde4f7cb0d266ece2827089c375abb4064006c79d60d7c7dc0cac"
+  },
+  {
+    "path": "src/Battlescape/InventoryState.h",
+    "bytes": 4046,
+    "sha256": "15b8d59f0ae9c9b51b07d88b904c467e7e008c3a373b23b7212d28cf9f82fe44"
+  },
+  {
+    "path": "src/Battlescape/Map.cpp",
+    "bytes": 60006,
+    "sha256": "60a9d85e8a2a63817940d78727dcb6353d8a361115a9e5f7cced6c666e99e641"
+  },
+  {
+    "path": "src/Battlescape/Map.h",
+    "bytes": 5586,
+    "sha256": "3a9088dd8ddf9e3d43d86ae6396b26fd985ac8533024ccc03f1979b4747ae683"
+  },
+  {
+    "path": "src/Battlescape/MedikitState.cpp",
+    "bytes": 10221,
+    "sha256": "5ba1824b336c5b413623f4b8ec3947fec1f392bb8433d7f3dcfd917553f8adb6"
+  },
+  {
+    "path": "src/Battlescape/MedikitState.h",
+    "bytes": 2014,
+    "sha256": "852cbaab07f511d30766f541864e14907f25f13498b28929afff0a7a0c061652"
+  },
+  {
+    "path": "src/Battlescape/MedikitView.cpp",
+    "bytes": 4131,
+    "sha256": "f92ee9ab6b5e74d2fbd251815c6b0ab16267f86db3d4d6dc03c062c046329a4a"
+  },
+  {
+    "path": "src/Battlescape/MedikitView.h",
+    "bytes": 1462,
+    "sha256": "cfe504bdb3e6fa82e8403a5275dc7b4b2241d7f9125128653cd3c05ffb904154"
+  },
+  {
+    "path": "src/Battlescape/MeleeAttackBState.cpp",
+    "bytes": 13582,
+    "sha256": "58b09b1f83dee04b55484a11f2dfd839ea33ae1d098797f77b5dbd5beb6ed89e"
+  },
+  {
+    "path": "src/Battlescape/MeleeAttackBState.h",
+    "bytes": 1871,
+    "sha256": "6b8978a10f822dfdb609d7ef448b4abe9bbb3a647b219a3075a90c4a5cce7a3b"
+  },
+  {
+    "path": "src/Battlescape/MiniMapState.cpp",
+    "bytes": 4753,
+    "sha256": "a9786da5cf197b28573766f69ffa09a45ad5bc6f3523fbe650469b259e506a8f"
+  },
+  {
+    "path": "src/Battlescape/MiniMapState.h",
+    "bytes": 1788,
+    "sha256": "5eaf798862bfe6a288eda70d7ef5c57a651ae66977ebddfadb892ca3472e0390"
+  },
+  {
+    "path": "src/Battlescape/MiniMapView.cpp",
+    "bytes": 14078,
+    "sha256": "14168be32fb4fa09acd14cf7ac41ebc2253d7e857efbdab7df4802e2850fa11a"
+  },
+  {
+    "path": "src/Battlescape/MiniMapView.h",
+    "bytes": 2305,
+    "sha256": "28654cd0411a5cbb762379ce891d25edd7f5250c338b41a926cd8fb284dba937"
+  },
+  {
+    "path": "src/Battlescape/NextTurnState.cpp",
+    "bytes": 5856,
+    "sha256": "b7b4dc411713bd82fd62f8d880709fd5da356f6af6c67c7d92eaef9af6012374"
+  },
+  {
+    "path": "src/Battlescape/NextTurnState.h",
+    "bytes": 1597,
+    "sha256": "98cc424e1ae153f20af38198b7421185ec77c3436a467e95a4cc6c28aa5da9de"
+  },
+  {
+    "path": "src/Battlescape/Particle.cpp",
+    "bytes": 2121,
+    "sha256": "0e9729816af155f5e351e8da88978502c89ab37cb9f8aa16f504cea935897db2"
+  },
+  {
+    "path": "src/Battlescape/Particle.h",
+    "bytes": 1515,
+    "sha256": "d2592d86dcb999362f0a6d9910434d1614a382891155b7fcbdbef7cabe6fef8b"
+  },
+  {
+    "path": "src/Battlescape/Pathfinding.cpp",
+    "bytes": 44570,
+    "sha256": "acc3e400fd6f5884047b29744319b26d4deddc05d4560d6425e112cc903922a1"
+  },
+  {
+    "path": "src/Battlescape/Pathfinding.h",
+    "bytes": 4719,
+    "sha256": "bfaa2120e6027f7cd511deacf4409519beb197c6644623fe7301dd2c08a2cc90"
+  },
+  {
+    "path": "src/Battlescape/PathfindingNode.cpp",
+    "bytes": 3234,
+    "sha256": "56841a99bfc8e34d4e45ce8d4cb1f7e81ad90afbc478e14bb5be5376a788cf1e"
+  },
+  {
+    "path": "src/Battlescape/PathfindingNode.h",
+    "bytes": 2752,
+    "sha256": "719ca419e5349f263d1655d94085187f0c3085a63452d129949d5db0db826023"
+  },
+  {
+    "path": "src/Battlescape/PathfindingOpenSet.cpp",
+    "bytes": 2379,
+    "sha256": "1c978b21244c437c7bc16d111f7d01402e331384f63b9f0c5474bbd577c38354"
+  },
+  {
+    "path": "src/Battlescape/PathfindingOpenSet.h",
+    "bytes": 1862,
+    "sha256": "cfab539b3c146150990ea1c0e6f501d7b18613d601596306cd1982e1d308fdda"
+  },
+  {
+    "path": "src/Battlescape/Position.h",
+    "bytes": 3238,
+    "sha256": "9edee11ae96caa34036ad0985b477aa72fd5f1dc728f65eb49b6b4b469737b1d"
+  },
+  {
+    "path": "src/Battlescape/PrimeGrenadeState.cpp",
+    "bytes": 5201,
+    "sha256": "964b3b814a9a36b4701e79ea26f6ae7e82e3623694b1f8d99579a862ca352e77"
+  },
+  {
+    "path": "src/Battlescape/PrimeGrenadeState.h",
+    "bytes": 1629,
+    "sha256": "3e03852b986d9ea90cebd245341389f9177cbc483f1d5f77c59f2c0e1ac258de"
+  },
+  {
+    "path": "src/Battlescape/Projectile.cpp",
+    "bytes": 18002,
+    "sha256": "c4d200ee3283dd363de027de606a56b8f03dcb466a97b11981f9b99e7178f70d"
+  },
+  {
+    "path": "src/Battlescape/Projectile.h",
+    "bytes": 3254,
+    "sha256": "c46e5d483843feccda6d332a4e98314c956cdcf4abe545ff038163c5d26da1a0"
+  },
+  {
+    "path": "src/Battlescape/ProjectileFlyBState.cpp",
+    "bytes": 33141,
+    "sha256": "0e8952078626df18e034ffe0fa013cadc2a115c9aac01b31bb4644a89ab1c090"
+  },
+  {
+    "path": "src/Battlescape/ProjectileFlyBState.h",
+    "bytes": 2459,
+    "sha256": "f40990fc000ec660740a34542c6b50bc6a6129c5dd1923b0f388554e39886f32"
+  },
+  {
+    "path": "src/Battlescape/PromotionsState.cpp",
+    "bytes": 3393,
+    "sha256": "4636b7a1b21b09819d4522341deff62aaab05df96a102f063a0ae7f038586d01"
+  },
+  {
+    "path": "src/Battlescape/PromotionsState.h",
+    "bytes": 1327,
+    "sha256": "3c6266c6b5ef629fd303eab674b45a885df6864346d96024650fd09b61b79b41"
+  },
+  {
+    "path": "src/Battlescape/PsiAttackBState.cpp",
+    "bytes": 13742,
+    "sha256": "f0a8a610302689ca2b25a3e260c15db9d1ca2c185078d2429ae97b4260a53baf"
+  },
+  {
+    "path": "src/Battlescape/PsiAttackBState.h",
+    "bytes": 2255,
+    "sha256": "e6c06c03f85b03ac90384d450954ddb89ea3a7aea436eee6113bb08f447bb722"
+  },
+  {
+    "path": "src/Battlescape/ScannerState.cpp",
+    "bytes": 3414,
+    "sha256": "752a0fafedb9065926e3c0b226f1f5e72b06ad603b7bf736713e55f3831e67fe"
+  },
+  {
+    "path": "src/Battlescape/ScannerState.h",
+    "bytes": 1480,
+    "sha256": "5f903c10db6c869c510121894db03d9a94b1746f1684345e8ee9aa1ce9e0cc1d"
+  },
+  {
+    "path": "src/Battlescape/ScannerView.cpp",
+    "bytes": 2962,
+    "sha256": "455a2934e708103bed0a1b158a6a28a690d8fd0d2815c82d5e9514424fa82248"
+  },
+  {
+    "path": "src/Battlescape/ScannerView.h",
+    "bytes": 1264,
+    "sha256": "5317393b8e155ac0306fdd0ae49feab3cd4f99f4ee255fb05836efcf63e6c137"
+  },
+  {
+    "path": "src/Battlescape/TileEngine.cpp",
+    "bytes": 105936,
+    "sha256": "47d747c940769100b14a6e4fb84f6eb3cdfacd3d8c300a95b6fb421f58880b9a"
+  },
+  {
+    "path": "src/Battlescape/TileEngine.h",
+    "bytes": 7601,
+    "sha256": "e2c70446effc58db2cc3e2bd948ea866eae9c78e0661169c31ea08927d52a416"
+  },
+  {
+    "path": "src/Battlescape/UnitDieBState.cpp",
+    "bytes": 10524,
+    "sha256": "bf6e313168c490ca3c4ffb22c8917826f6a257649d352394833195d35ec60032"
+  },
+  {
+    "path": "src/Battlescape/UnitDieBState.h",
+    "bytes": 1760,
+    "sha256": "1f72bf0f297710a337af5e7769f18f9fab3d801db022017b8251fc7173ffe752"
+  },
+  {
+    "path": "src/Battlescape/UnitFallBState.cpp",
+    "bytes": 10560,
+    "sha256": "5f6c9a46ad325d248ed765af39f42ebfa815ff89905306a22f89f9959abdd7ad"
+  },
+  {
+    "path": "src/Battlescape/UnitFallBState.h",
+    "bytes": 1370,
+    "sha256": "1c43728ff70a3966579d0ab222a297cd73e41c73a3ce6cfcdca23b2d4aa35c83"
+  },
+  {
+    "path": "src/Battlescape/UnitInfoState.cpp",
+    "bytes": 19452,
+    "sha256": "66130600abe1d2329a9950cb702e017c6d56371f38a2a9c4d5cccb8755c5a446"
+  },
+  {
+    "path": "src/Battlescape/UnitInfoState.h",
+    "bytes": 2738,
+    "sha256": "f66491080fa4d931e1cdeb338b443e0dd534a849331788f0034391228f3f3249"
+  },
+  {
+    "path": "src/Battlescape/UnitPanicBState.cpp",
+    "bytes": 4066,
+    "sha256": "2f865e1ea39293c972867ca0f1d5b4b4bdf0fae0de64d432f6aabc73025066de"
+  },
+  {
+    "path": "src/Battlescape/UnitPanicBState.h",
+    "bytes": 1324,
+    "sha256": "74825477a9b9fe0f5d210d9fb13c2c5396013a168e567cb486868b7720172024"
+  },
+  {
+    "path": "src/Battlescape/UnitSprite.cpp",
+    "bytes": 46283,
+    "sha256": "a850c7827217783f10da0c21750f2883783aa49d50ea602e7b5fb4943378251b"
+  },
+  {
+    "path": "src/Battlescape/UnitSprite.h",
+    "bytes": 3210,
+    "sha256": "4a32ad2f1e227ff0717daa162de3a9ccdac1e91022c0ec051bc9afbf21376df2"
+  },
+  {
+    "path": "src/Battlescape/UnitTurnBState.cpp",
+    "bytes": 4372,
+    "sha256": "fc898348d1e6b9210ccd8337c09f7ebd8dad50f9e8a618b6e900a72b86d7c93c"
+  },
+  {
+    "path": "src/Battlescape/UnitTurnBState.h",
+    "bytes": 1332,
+    "sha256": "b2a7d287f7a4a611cd57ae5290a59c7f6a9a6c86f9059528b3ed6011c4234a92"
+  },
+  {
+    "path": "src/Battlescape/UnitWalkBState.cpp",
+    "bytes": 19438,
+    "sha256": "b51bb2f91f8fb7a0811e298f96c29f87f32a6fd5c9eda67a837b14297fc96adc"
+  },
+  {
+    "path": "src/Battlescape/UnitWalkBState.h",
+    "bytes": 1779,
+    "sha256": "6c5f1cf0934304f3c31d5b8d66caea458b5fb4f343b07707faf414800582ac9b"
+  },
+  {
+    "path": "src/Battlescape/WarningMessage.cpp",
+    "bytes": 3593,
+    "sha256": "7991284e2f7239f190319e53df90909f03bc5e663a3065bde77d55c274d6ad20"
+  },
+  {
+    "path": "src/Battlescape/WarningMessage.h",
+    "bytes": 1910,
+    "sha256": "b7e1286d2554c7b54cbabb94c5a326ae8cc5a7dd30d05105f152dd8fcb85443f"
+  },
+  {
+    "path": "src/CMakeLists.txt",
+    "bytes": 22910,
+    "sha256": "034cbc9e708c83029a5cf8158cafbb66ba11362a9f3b35de36d4b4feba94e54d"
+  },
+  {
+    "path": "src/Engine/Action.cpp",
+    "bytes": 4967,
+    "sha256": "0b1ecb40fd66dd15bdedfcb6344dd93200603cd1cd1a9a7b7bf4efcad36f260a"
+  },
+  {
+    "path": "src/Engine/Action.h",
+    "bytes": 2509,
+    "sha256": "cb0a6e0762be9e561f2d9cce35b3ef5cbf5cc818a76cf26bf915eaf356a6ae0f"
+  },
+  {
+    "path": "src/Engine/Adlib/adlplayer.cpp",
+    "bytes": 27169,
+    "sha256": "49e67c6edf2dbb691cc55822490d2b638a8f6170f6865603f473553538067278"
+  },
+  {
+    "path": "src/Engine/Adlib/adlplayer.h",
+    "bytes": 610,
+    "sha256": "9c3dec97af4a73ee3fa50eff3f6794489d4ee83a10a45a952424bfc1ea311629"
+  },
+  {
+    "path": "src/Engine/Adlib/fmopl.cpp",
+    "bytes": 37936,
+    "sha256": "0447af7ae16f97fdee2742d21243e3c0615cfce17ad415196593bee49839bccf"
+  },
+  {
+    "path": "src/Engine/Adlib/fmopl.h",
+    "bytes": 6820,
+    "sha256": "f5eb1167da94dc9c137e3450d727a5645ae3bf69436688053842f33edced283e"
+  },
+  {
+    "path": "src/Engine/AdlibMusic.cpp",
+    "bytes": 4268,
+    "sha256": "a0173c6e679a48dc362018ff94df33552a726d79356853ccb40b02873f0f29f8"
+  },
+  {
+    "path": "src/Engine/AdlibMusic.h",
+    "bytes": 1598,
+    "sha256": "facefadc8cf6b6a29353023fe37bbaddfbef900cd36c083d5147e810baff797b"
+  },
+  {
+    "path": "src/Engine/CatFile.cpp",
+    "bytes": 2448,
+    "sha256": "9750d4f3e797385d5cc7543fa177036b8d6e5b3da20770dfe468c4d361b827c5"
+  },
+  {
+    "path": "src/Engine/CatFile.h",
+    "bytes": 1463,
+    "sha256": "806cc2e37cd33fa6053f02284de13c2b76b4299755a17c99c113ca21260c112e"
+  },
+  {
+    "path": "src/Engine/CompanionAutoRetrieveCore.cpp",
+    "bytes": 2780,
+    "sha256": "44ead36ac2eddf9f3d8f8c4078ce892e62e7dc400d4826ddcdc842bad572328e"
+  },
+  {
+    "path": "src/Engine/CompanionAutoRetrieveCore.h",
+    "bytes": 1117,
+    "sha256": "5a4bb0ee13fd0a92ef8bdaa1adeff3b42311f36fff79a10e9453d4cecd2fc283"
+  },
+  {
+    "path": "src/Engine/CompanionBaseIntelligenceExport.cpp",
+    "bytes": 3042,
+    "sha256": "99fe618a38d5ff2b784a3084e3d34a575803fe0fd4ffc19a0376aaa1ee7bab82"
+  },
+  {
+    "path": "src/Engine/CompanionBaseIntelligenceExport.h",
+    "bytes": 442,
+    "sha256": "3c5570d59f22cc515751063ad7965729229d05d711ba964730f9948dca0bd2f9"
+  },
+  {
+    "path": "src/Engine/CompanionBaseIntelligenceExportCore.cpp",
+    "bytes": 40395,
+    "sha256": "b60e76116df71df6c76b7e57528e7803e32f3bed96603baf31b5f7cb1f68b23a"
+  },
+  {
+    "path": "src/Engine/CompanionBaseIntelligenceExportCore.h",
+    "bytes": 892,
+    "sha256": "e2f8f1bec4ccabed76ff5fd5ebc62c945c176838612e4bd372a6b88cb1c7b5aa"
+  },
+  {
+    "path": "src/Engine/CompanionBaseIntelligencePurchaseCatalogCore.cpp",
+    "bytes": 7937,
+    "sha256": "2d7831f0f05fd45fb588c44bc0fe9c839b6b1b525c6ef0189df1db658b7e56bb"
+  },
+  {
+    "path": "src/Engine/CompanionBaseIntelligencePurchaseCatalogCore.h",
+    "bytes": 500,
+    "sha256": "7b5ef74c25a3d4579d01ec92fee7c5ebc5453940168a843c99ffaf15a6c552cb"
+  },
+  {
+    "path": "src/Engine/CompanionBattleAarCapture.cpp",
+    "bytes": 5576,
+    "sha256": "62181875ed6ab79682c12b1617918f276eddc9c932c7cc842a7f47b226230263"
+  },
+  {
+    "path": "src/Engine/CompanionBattleAarCapture.h",
+    "bytes": 1169,
+    "sha256": "c05e929e6aca51522226f05ba1469e7be3c3493ad72e19491761caae82eede91"
+  },
+  {
+    "path": "src/Engine/CompanionBattleAarCaptureCore.cpp",
+    "bytes": 21108,
+    "sha256": "e03e9a1ec597c15861c601076478f661b5d17ec5c58ee1278e3cf50fc04026d4"
+  },
+  {
+    "path": "src/Engine/CompanionBattleAarCaptureCore.h",
+    "bytes": 2399,
+    "sha256": "5343e57d672168095fc15401d37b56f08812488038d57920da17ca1ca715dc5b"
+  },
+  {
+    "path": "src/Engine/CompanionBattlescapeOwnershipCore.cpp",
+    "bytes": 17863,
+    "sha256": "f980145ebff18279c3c566b380a43895cb19f081b9e5d1e0b2d6ac67d9b7f111"
+  },
+  {
+    "path": "src/Engine/CompanionBattlescapeOwnershipCore.h",
+    "bytes": 4449,
+    "sha256": "ec6b30c3c2161039809388125c724413dbf434e29af4217c1a278f4b41e60fc3"
+  },
+  {
+    "path": "src/Engine/CompanionBriefingRequest.cpp",
+    "bytes": 2888,
+    "sha256": "899ef13a89bb61ceff197cd6c141f8dc1dd6393c31e215b6157195166e7018b7"
+  },
+  {
+    "path": "src/Engine/CompanionBriefingRequest.h",
+    "bytes": 768,
+    "sha256": "a37ee707a33624d4b783086a6a4897e8c0a9fde9579cbb441de6de003e51f8ac"
+  },
+  {
+    "path": "src/Engine/CompanionBriefingRequestCore.cpp",
+    "bytes": 7477,
+    "sha256": "6821f8d3a23ce77482d5c7c1d5f66d8f5dbb7a78d9c23f1d0f0dae37080d7d54"
+  },
+  {
+    "path": "src/Engine/CompanionBriefingTestSupport.h",
+    "bytes": 1859,
+    "sha256": "abc2ad9109d84ef2c6afefb506095f7e08e1ef1c09ed9cab1b4e43d751a8f0ab"
+  },
+  {
+    "path": "src/Engine/CompanionCampaignIdentityCore.cpp",
+    "bytes": 2796,
+    "sha256": "2aa4b20c97ee557bc64ab024258d9f3982188cf11e7511221b0892e6e40fe026"
+  },
+  {
+    "path": "src/Engine/CompanionCampaignIdentityCore.h",
+    "bytes": 677,
+    "sha256": "aabc721e4dd1fc372fa41e93f8a4706419d0a407495253a2fe3c1dd72a2f38ba"
+  },
+  {
+    "path": "src/Engine/CompanionCampaignOwnershipCore.cpp",
+    "bytes": 3714,
+    "sha256": "fbd0fe37b241d86ef083c854707edf361759002d969144872eafa93cb5b5c512"
+  },
+  {
+    "path": "src/Engine/CompanionCampaignOwnershipCore.h",
+    "bytes": 1764,
+    "sha256": "bc592f71aea658072adb4192f2179bef70bccc6f02a5c6bf878b8e807503c7c7"
+  },
+  {
+    "path": "src/Engine/CompanionCommandCasualtySettlement.cpp",
+    "bytes": 1964,
+    "sha256": "af54e754b5c8ee493f9ee16a7e8a02c8422f2d5667575f0c8adffd2b897d6cee"
+  },
+  {
+    "path": "src/Engine/CompanionCommandCasualtySettlement.h",
+    "bytes": 515,
+    "sha256": "b46f482765141502154072ff63d00f77441ca874a2fd1f92d696b70cdd866487"
+  },
+  {
+    "path": "src/Engine/CompanionCommandCasualtySettlementCore.cpp",
+    "bytes": 557,
+    "sha256": "ec0dc1e9f778d9529955ddde6137e7a9e9368dc8d0945f2260a16da8df8c51a2"
+  },
+  {
+    "path": "src/Engine/CompanionCommandCasualtySettlementCore.h",
+    "bytes": 557,
+    "sha256": "780e9a638e6de9b3abcef24fc3e7ba057755716853b692dcf8248b383e371487"
+  },
+  {
+    "path": "src/Engine/CompanionCommandClaimLog.cpp",
+    "bytes": 55585,
+    "sha256": "ac2855869dcda6c9feb588e000fb966627969b755fc627d0c5adfd71d1cbce6d"
+  },
+  {
+    "path": "src/Engine/CompanionCommandClaimLog.h",
+    "bytes": 13269,
+    "sha256": "4a68c64e2bb261bb67e2e2b04038fe8b7341c2caf8d266cca9ff2cd2d71d3830"
+  },
+  {
+    "path": "src/Engine/CompanionCommandCore.cpp",
+    "bytes": 145382,
+    "sha256": "f10494bcabe46a1c456a3fae4408f7af0f6acaabf6937d63bbf04e7607b4483b"
+  },
+  {
+    "path": "src/Engine/CompanionCommandCore.h",
+    "bytes": 24836,
+    "sha256": "53bc2218a28871642b1767e6e0d1651ab11be4415fa17fdca1a998f9d182eefe"
+  },
+  {
+    "path": "src/Engine/CompanionCommandDurabilityCore.cpp",
+    "bytes": 36637,
+    "sha256": "049a996f8030f426a6ca035bafe84ec7cbaa78a75493ef84cea369e2a5fdf035"
+  },
+  {
+    "path": "src/Engine/CompanionCommandDurabilityCore.h",
+    "bytes": 13397,
+    "sha256": "115995379886814e626e8499a5360f88aa70cce130ffe3855e96bea3287aa112"
+  },
+  {
+    "path": "src/Engine/CompanionCommandJournalCore.cpp",
+    "bytes": 10412,
+    "sha256": "a031a296ea444b8d416fef92ba5dc9d6b43b077fe95b49cbe2732f488654303a"
+  },
+  {
+    "path": "src/Engine/CompanionCommandJournalCore.h",
+    "bytes": 1993,
+    "sha256": "5bb22b96aa5b22b987621863db61326d986b1a69857bcb4ea0a2a190e41cbcfd"
+  },
+  {
+    "path": "src/Engine/CompanionCommandRuntime.cpp",
+    "bytes": 457260,
+    "sha256": "bf3aeb394fa73d30af274875463eb09a7472ae12b6e701e48dc6215cdc0155d3"
+  },
+  {
+    "path": "src/Engine/CompanionCommandRuntime.h",
+    "bytes": 6447,
+    "sha256": "7aa7dd9a260d2dfe89518f708bb9bb214f37ce37575788699f23d44144a84f61"
+  },
+  {
+    "path": "src/Engine/CompanionCommandRuntimeSupport.cpp",
+    "bytes": 23016,
+    "sha256": "d8a29c3a84b680dabb3d5a069156287c1145067ec3b1ac12a4fcf575003b3dde"
+  },
+  {
+    "path": "src/Engine/CompanionCommandRuntimeSupport.h",
+    "bytes": 6197,
+    "sha256": "764f583ce94a2881d46b41df3492f199e83d0e30cdcec5ae73956d6a1d90c59d"
+  },
+  {
+    "path": "src/Engine/CompanionDropGroundPlacementCore.cpp",
+    "bytes": 2881,
+    "sha256": "fb1a32ef5e635a22907e7f9636ca0030f8826fa53ebbc2ef1c715a6fcc0e6379"
+  },
+  {
+    "path": "src/Engine/CompanionDropGroundPlacementCore.h",
+    "bytes": 1110,
+    "sha256": "45842fe10c322679c11581528a6c71796928d61d145dc2d829632d2469e365ef"
+  },
+  {
+    "path": "src/Engine/CompanionEventLog.cpp",
+    "bytes": 1708,
+    "sha256": "7130b2bc6485affdb90bc52a05c83db5a89f1487eefdc04c4923f2f56d481fb9"
+  },
+  {
+    "path": "src/Engine/CompanionEventLog.h",
+    "bytes": 1224,
+    "sha256": "319db4cecc2625038ea7a10d0c91a65f7255514af36eb65ede62e979753359b6"
+  },
+  {
+    "path": "src/Engine/CompanionEventLogCore.cpp",
+    "bytes": 2981,
+    "sha256": "b0418305766c25733cd1a0a49b81e8a99f2f913d589cd4469b495348993019a7"
+  },
+  {
+    "path": "src/Engine/CompanionEventLogTestSupport.h",
+    "bytes": 744,
+    "sha256": "c87cfd1092b56da52b1f38c2a411a1f9e0bd3d89375df8839a0a3e7c89ce5ab4"
+  },
+  {
+    "path": "src/Engine/CompanionGithubQuotaHudCore.cpp",
+    "bytes": 8333,
+    "sha256": "0e8a19aef1a124b7ac82fe27711afbfbeb8d0630afbf4e65a9c4fe05ddf5666f"
+  },
+  {
+    "path": "src/Engine/CompanionGithubQuotaHudCore.h",
+    "bytes": 1507,
+    "sha256": "82e568eeb6b1949bb2b39f3074c2462626ca818d2ef3a1a5723a65b56152429c"
+  },
+  {
+    "path": "src/Engine/CompanionGithubQuotaHudOverlay.cpp",
+    "bytes": 2211,
+    "sha256": "69202199a63e55f26e83a2469be33ad9191bb5579abbcb70fe84e8360b74529b"
+  },
+  {
+    "path": "src/Engine/CompanionGithubQuotaHudOverlay.h",
+    "bytes": 494,
+    "sha256": "f30f1a7f626081a274c291e4403f80092b0336410ee15cd47d1bd9e4c8691a3b"
+  },
+  {
+    "path": "src/Engine/CompanionGroundInventoryCore.cpp",
+    "bytes": 4825,
+    "sha256": "e8716349412a000b459370e1b5aec0df07e14b028ffee1c9eccdec9b7e0d2189"
+  },
+  {
+    "path": "src/Engine/CompanionGroundInventoryCore.h",
+    "bytes": 732,
+    "sha256": "8f1256d538632eabe9e79c646bf6ffed27c152be6f8bfb8204cc6c3d53a7a236"
+  },
+  {
+    "path": "src/Engine/CompanionGroundItemMemory.cpp",
+    "bytes": 5638,
+    "sha256": "66c064cb169f3f5f6a33727f3ef607edf54234011713ee2b3bab75dc61311533"
+  },
+  {
+    "path": "src/Engine/CompanionGroundItemMemory.h",
+    "bytes": 1226,
+    "sha256": "45ee3e755967eb727a7ca94b154df990d74e3a007261f885fed21d36e7012355"
+  },
+  {
+    "path": "src/Engine/CompanionGroundItemObservationCore.cpp",
+    "bytes": 4190,
+    "sha256": "e8f635f79b28213550f452c01fe997e8599a2657f32bf0e11f50e7838cfb75f5"
+  },
+  {
+    "path": "src/Engine/CompanionGroundItemObservationCore.h",
+    "bytes": 1705,
+    "sha256": "785b23d3d34f0979bec1646ffb4346d1ddc55cd75504ee31c76b8c46734bec2e"
+  },
+  {
+    "path": "src/Engine/CompanionHwpFireExecutionCore.cpp",
+    "bytes": 8653,
+    "sha256": "1eed575b68e2f54a0e1ed69124c6bbfdce851fbb700b1467daa43599d9072447"
+  },
+  {
+    "path": "src/Engine/CompanionHwpFireExecutionCore.h",
+    "bytes": 1517,
+    "sha256": "2068c2760f42a903d8a0f2add11fd01a980d866a1e98f119ef5d7f55e999ef61"
+  },
+  {
+    "path": "src/Engine/CompanionHwpGuidedLaunchExecutionCore.cpp",
+    "bytes": 7451,
+    "sha256": "b80095a8eca8c93ce6f8bd175b91d0007623308c191a628fa184328bef0c54a2"
+  },
+  {
+    "path": "src/Engine/CompanionHwpGuidedLaunchExecutionCore.h",
+    "bytes": 1194,
+    "sha256": "02a76cf26e18c01d5413913986e1bb7e4e2843ad2d7ca4329fb5676060a8757e"
+  },
+  {
+    "path": "src/Engine/CompanionHwpTurnExecutionCore.cpp",
+    "bytes": 5457,
+    "sha256": "44a8fd86e7cf33a060cdc2cc914f3a65c19f887b006bd8c748dabdfa93f49040"
+  },
+  {
+    "path": "src/Engine/CompanionHwpTurnExecutionCore.h",
+    "bytes": 1065,
+    "sha256": "344666ddb91285d77890610bc9ee30f1f58d6ad890a5bf68cb5fc1c1e707a00f"
+  },
+  {
+    "path": "src/Engine/CompanionItemResearchEligibilityCore.cpp",
+    "bytes": 473,
+    "sha256": "d8ca7e97508141786e4eecaf7b7ec015202734e2eedd2b2c1fddbe8ee2088779"
+  },
+  {
+    "path": "src/Engine/CompanionItemResearchEligibilityCore.h",
+    "bytes": 287,
+    "sha256": "e7143f2fac359aa6e112d5706189f2ec9479f9281b23d59274f4a444adddcfeb"
+  },
+  {
+    "path": "src/Engine/CompanionJsonLite.cpp",
+    "bytes": 4292,
+    "sha256": "2437465307c146b0a352ab058ca255852e0c9504d038fbf41447fcc6be03035e"
+  },
+  {
+    "path": "src/Engine/CompanionJsonLite.h",
+    "bytes": 1232,
+    "sha256": "d0c306a501bd6515a3d07253a46c88d03315023eb46fb371ae27630a428e9c54"
+  },
+  {
+    "path": "src/Engine/CompanionManualExportRetention.cpp",
+    "bytes": 6581,
+    "sha256": "0b8ade13080ce2d89bf616c930d1db617e7d90a2d893873a37ed95ef8650272e"
+  },
+  {
+    "path": "src/Engine/CompanionManualExportRetention.h",
+    "bytes": 1181,
+    "sha256": "180fbb34c81e66e5f5440d9b0e9b1f0fd4e125f768cbaffd447e32e437f69cec"
+  },
+  {
+    "path": "src/Engine/CompanionManualUploadHudCore.cpp",
+    "bytes": 6519,
+    "sha256": "05f13e39855c80de2e45d085ac87017df41480eb3798e7d6bb110427545c36a1"
+  },
+  {
+    "path": "src/Engine/CompanionManualUploadHudCore.h",
+    "bytes": 1291,
+    "sha256": "d5a39d0484bc57edfce46ee6c87620cd8e615c6c167e63fd98aa19ec87d61bdb"
+  },
+  {
+    "path": "src/Engine/CompanionManualV5Export.cpp",
+    "bytes": 17652,
+    "sha256": "8c1bee7c7abfa06253c3533ecaff67bf9af53e15614390b95552000c8cac8978"
+  },
+  {
+    "path": "src/Engine/CompanionManualV5Export.h",
+    "bytes": 2405,
+    "sha256": "5772f4921a84add648cbe0c467d430671189528184349a986a17144a5cef8196"
+  },
+  {
+    "path": "src/Engine/CompanionMcEquipmentInboxHandlers.inc",
+    "bytes": 9899,
+    "sha256": "4237ce5c20a81fb34306496841c15ed9b6289c3584e9e7b5b2a2f917dd207c10"
+  },
+  {
+    "path": "src/Engine/CompanionMcEquipmentInboxHandlers2.inc",
+    "bytes": 25207,
+    "sha256": "f5c5b30e45d7aa5cb3e6a1a986231f17775d8edd84ef6af066e6186b1984c99b"
+  },
+  {
+    "path": "src/Engine/CompanionMedikitExecutionCore.cpp",
+    "bytes": 4512,
+    "sha256": "64a307ba029528c2f4c0a6f42c563087c137bb5312d86fe067719eedda88e329"
+  },
+  {
+    "path": "src/Engine/CompanionMedikitExecutionCore.h",
+    "bytes": 1145,
+    "sha256": "dbb155ad7d7ead63f428e8dca670e4be551441972c9e0a54d803170f874749a0"
+  },
+  {
+    "path": "src/Engine/CompanionMeleeExecutionCore.cpp",
+    "bytes": 4565,
+    "sha256": "fc2c6b5f537f5f0377ef618d1f6781085d52e19c1ffca7d9441d5a57d9f91ecd"
+  },
+  {
+    "path": "src/Engine/CompanionMeleeExecutionCore.h",
+    "bytes": 673,
+    "sha256": "eaa1ec8da95b558247a381efa9af443a8bfd97c93d51b7a377a8f4892c2f18a7"
+  },
+  {
+    "path": "src/Engine/CompanionMindProbeExecutionCore.cpp",
+    "bytes": 2685,
+    "sha256": "4a278c8679cf7431fe04fe36523f8fc736a069a61353e9868d0f88444ecbd2a5"
+  },
+  {
+    "path": "src/Engine/CompanionMindProbeExecutionCore.h",
+    "bytes": 685,
+    "sha256": "adcad7d86c0b63346056315f54be1af119eabd50c9ee4876e5931fa029c173a1"
+  },
+  {
+    "path": "src/Engine/CompanionMindProbeMemory.cpp",
+    "bytes": 2670,
+    "sha256": "7fa8c40ea2b3591f6d368f22d27b061d17fca360adbda4defa77893079aced76"
+  },
+  {
+    "path": "src/Engine/CompanionMindProbeMemory.h",
+    "bytes": 871,
+    "sha256": "52071f244a4d394465fee652780a94f8ea69d80a2e6d08c713a8ecc401c94cd0"
+  },
+  {
+    "path": "src/Engine/CompanionMindProbeObservationCore.cpp",
+    "bytes": 1817,
+    "sha256": "f3c4d9f20b90a5f4615ba2024e64ad2e8bd9b1bbe03882436da3465da3ad70b6"
+  },
+  {
+    "path": "src/Engine/CompanionMindProbeObservationCore.h",
+    "bytes": 487,
+    "sha256": "72f5fe9f7bbaa316386581cdfab5ff327fe34f6f9c7d4fd3f5361fb2ea089da3"
+  },
+  {
+    "path": "src/Engine/CompanionOnDemandRelayCore.cpp",
+    "bytes": 46086,
+    "sha256": "333769a22d88bc688ac0e8273c7eda235dee05e73e7d2325018c95fc029728f5"
+  },
+  {
+    "path": "src/Engine/CompanionOnDemandRelayCore.h",
+    "bytes": 7258,
+    "sha256": "a5ea905161df5a3653b88c35e3649b8277b7d037d684318668d0161fc9001637"
+  },
+  {
+    "path": "src/Engine/CompanionOnDemandRelayLayout.cpp",
+    "bytes": 4490,
+    "sha256": "c67f54b5611ef17a2692d2af03f10fd7a792da929d4348e18bd2ff9cac2681dc"
+  },
+  {
+    "path": "src/Engine/CompanionOnDemandRelayLayout.h",
+    "bytes": 2436,
+    "sha256": "b97a2a2bbbc717ab1e0a76dc43da59732d2ce0491a6bfd8335a403bd4e622178"
+  },
+  {
+    "path": "src/Engine/CompanionOnDemandRelayOverlay.cpp",
+    "bytes": 27493,
+    "sha256": "d766ca95e4ac1919a9d2af8a9896dcab745a43533bee281daa6006aef34a425e"
+  },
+  {
+    "path": "src/Engine/CompanionOnDemandRelayOverlay.h",
+    "bytes": 1625,
+    "sha256": "730e32ffba557d1097e43f2d73d6904730c0054adf220b0e7a05e3e4b21b95a9"
+  },
+  {
+    "path": "src/Engine/CompanionOwnershipHandoffCore.cpp",
+    "bytes": 892,
+    "sha256": "4207e72eee509de02b9c2b990b7e8486dc7f8a20c6c39ea82737155c0d575d50"
+  },
+  {
+    "path": "src/Engine/CompanionOwnershipHandoffCore.h",
+    "bytes": 463,
+    "sha256": "d7836d63b2a11adf5bfaf401f50b75e45b1baccdb98b1d0b95a193b57bdeb70c"
+  },
+  {
+    "path": "src/Engine/CompanionPerceptionLog.cpp",
+    "bytes": 34821,
+    "sha256": "aae0435249acd7fa629e02bff8899073ea3aac5103b7b535f76d9d785509cdaa"
+  },
+  {
+    "path": "src/Engine/CompanionPerceptionLog.h",
+    "bytes": 6526,
+    "sha256": "75d72f8537e36b71f2c51d626fb5a443e7b4a5d4a948f0e874836d3789d803b6"
+  },
+  {
+    "path": "src/Engine/CompanionPerceptionLogCore.cpp",
+    "bytes": 15235,
+    "sha256": "01e13bd8679c2b8546499f96f22d8440e671294f2d8cc2e6c4311ccf94da62cc"
+  },
+  {
+    "path": "src/Engine/CompanionPerceptionLogCore.h",
+    "bytes": 8971,
+    "sha256": "64c0f28a66db54320d83fa8a196c293939a1c56c67af66e1b976a434f99263ac"
+  },
+  {
+    "path": "src/Engine/CompanionPersistenceWorker.cpp",
+    "bytes": 4790,
+    "sha256": "a6025ea4079107a30acbb64265a291cf5d1154b215eb6686db4d1bbc20876726"
+  },
+  {
+    "path": "src/Engine/CompanionPersistenceWorker.h",
+    "bytes": 2606,
+    "sha256": "e764ea6ba041d4cee58de3ae708245f22b8dfe55a7acfe2cbefbbe96a9faade9"
+  },
+  {
+    "path": "src/Engine/CompanionPsiExecutionCore.cpp",
+    "bytes": 1859,
+    "sha256": "60a0cd50dbda89bf975fc2fd23647765a399601453838b1d708d545bd4cd712e"
+  },
+  {
+    "path": "src/Engine/CompanionPsiExecutionCore.h",
+    "bytes": 855,
+    "sha256": "809b3ee48cfbe988eaf24e95593efa3d126132fe65767fbb7e08533b1401c9b5"
+  },
+  {
+    "path": "src/Engine/CompanionRelayPublicationFreshnessCore.cpp",
+    "bytes": 9675,
+    "sha256": "7206c17aadbfbf8aecb1c5a314853e9a62acad5a50a3a07a19137d37135d16bc"
+  },
+  {
+    "path": "src/Engine/CompanionRelayPublicationFreshnessCore.h",
+    "bytes": 1977,
+    "sha256": "fe1e248bc22932f2fa9aabf0b072d6d1d8a6ca8dc38286d83c99af85077a91f8"
+  },
+  {
+    "path": "src/Engine/CompanionRulesReferenceExport.cpp",
+    "bytes": 12337,
+    "sha256": "590e7c5790abcf9d11b01f0bba8eee7a753a878e30cf9096a04ce8b88c003d75"
+  },
+  {
+    "path": "src/Engine/CompanionRulesReferenceExport.h",
+    "bytes": 670,
+    "sha256": "99f0463800cf8fc5e616051af1d6ad27dcdf1d04df02409757a42452f6a5f023"
+  },
+  {
+    "path": "src/Engine/CompanionRulesReferenceExportCore.cpp",
+    "bytes": 14493,
+    "sha256": "2710e77fdd88e86c20f1ff84bc36a150a6987707cd14ac547fd6e060e24214d5"
+  },
+  {
+    "path": "src/Engine/CompanionRulesReferenceExportCore.h",
+    "bytes": 3062,
+    "sha256": "bef44cd02c1487b4aad90b88d5fc117c6b8cf2829d1adfbf16edba2f3e0c6676"
+  },
+  {
+    "path": "src/Engine/CompanionSha256.cpp",
+    "bytes": 7950,
+    "sha256": "4c39ea74b3cf3be0b034018fa53c45a528f33fcbc380bd15beebe720db30762c"
+  },
+  {
+    "path": "src/Engine/CompanionSha256.h",
+    "bytes": 443,
+    "sha256": "61f433ba13a5702d64e6b3a6a7d3b7bf4f7e8beac8c6e3f912ef90b00014f9ad"
+  },
+  {
+    "path": "src/Engine/CompanionSnapshot.cpp",
+    "bytes": 57490,
+    "sha256": "7b869552559925b0ba5ca97f46cac153515876bf45ed65aba969cdaf382d556a"
+  },
+  {
+    "path": "src/Engine/CompanionSnapshot.h",
+    "bytes": 3504,
+    "sha256": "1755992264ac480fb61622a3ecf6a99e4e88bb8141e1b120b57aa86f7d976229"
+  },
+  {
+    "path": "src/Engine/CompanionSnapshotBuild.h",
+    "bytes": 950,
+    "sha256": "80d47100887398f74b7cedb7246676754fbda1db2b6ac2840ede4c737191e006"
+  },
+  {
+    "path": "src/Engine/CompanionSnapshotExportCore.cpp",
+    "bytes": 3661,
+    "sha256": "b5f02e722b5af36596a54d9b5456b22f3fe68cf879ab002080bc368425e4b168"
+  },
+  {
+    "path": "src/Engine/CompanionSnapshotExportCore.h",
+    "bytes": 1209,
+    "sha256": "e17620e5e59469b2c6e3a47820ada44faeb55e68d0642f8453326b30a49f81a8"
+  },
+  {
+    "path": "src/Engine/CompanionSnapshotGroundItems.cpp",
+    "bytes": 2699,
+    "sha256": "bf915db1a34771b5a6bdff74943146a798dea1ff31201842f9714e9431f0103d"
+  },
+  {
+    "path": "src/Engine/CompanionSnapshotGroundItems.h",
+    "bytes": 405,
+    "sha256": "cc190d12ae5943f2ac9ea037f0f78769d4fa2023c698f920c865fe0bcc85c7c7"
+  },
+  {
+    "path": "src/Engine/CompanionSnapshotMissionContext.cpp",
+    "bytes": 2343,
+    "sha256": "237b6e4aed01b761a60c91b92ea70b84d4b9b30f32283608754f1f5bb7b8ba72"
+  },
+  {
+    "path": "src/Engine/CompanionSnapshotMissionContext.h",
+    "bytes": 395,
+    "sha256": "fd1126a6c714000166ac71dfde9d820dd9ca7e45adcf9133237e1f77f781f8c8"
+  },
+  {
+    "path": "src/Engine/CompanionSnapshotTerrain.cpp",
+    "bytes": 6573,
+    "sha256": "fcf2a2db9d71e6d6d7d85fe561195de20eed573946c38ddb3c9de34ac2637c94"
+  },
+  {
+    "path": "src/Engine/CompanionSnapshotTerrain.h",
+    "bytes": 1590,
+    "sha256": "8a89cfab72cc3463aec204ef7e1dbba0822b6e7e511782b1648668cd8a83cc7b"
+  },
+  {
+    "path": "src/Engine/CompanionSnapshotTerrainCapture.cpp",
+    "bytes": 6628,
+    "sha256": "9aabab204d1ab637673b0a475457dddc6278e00fe867effae7729246b0043561"
+  },
+  {
+    "path": "src/Engine/CompanionSnapshotTerrainCapture.h",
+    "bytes": 1722,
+    "sha256": "e66cb6d07962e2a27450d65bad9a697b94e7539f68a7cda1365276188f4d4c6d"
+  },
+  {
+    "path": "src/Engine/CompanionSnapshotTerrainPacked.cpp",
+    "bytes": 7285,
+    "sha256": "62d124f3d2c1e053f1bd9271c0e36ff627302e93db1221ae55a5207fc672c144"
+  },
+  {
+    "path": "src/Engine/CompanionSnapshotTerrainPacked.h",
+    "bytes": 647,
+    "sha256": "c663932706e4357034ac0c116dfcfd1c3ed8d6343b0b0e2f9c39ce38391128e4"
+  },
+  {
+    "path": "src/Engine/CompanionSnapshotTerrainSemantics.cpp",
+    "bytes": 5023,
+    "sha256": "3679ea0f869753fda889653b7377229a5bc93a44545abbbaaff07e635540e773"
+  },
+  {
+    "path": "src/Engine/CompanionSnapshotTerrainSemantics.h",
+    "bytes": 1340,
+    "sha256": "31cf3acebed3d81bfaf259ffc5e50c955c9d00d703c32eee704f10d75f0ffa83"
+  },
+  {
+    "path": "src/Engine/CompanionSnapshotTerrainSemanticsSparse.cpp",
+    "bytes": 5679,
+    "sha256": "4a98f288b1010c7c9d969711a30410a2f0387b73172eab31d35db56464edf804"
+  },
+  {
+    "path": "src/Engine/CompanionSnapshotTerrainSemanticsSparse.h",
+    "bytes": 672,
+    "sha256": "347e8f08fd076c826e90a9c388c836fff454229250b5829bfe6a80f3b1c02c94"
+  },
+  {
+    "path": "src/Engine/CompanionSnapshotUnitState.cpp",
+    "bytes": 8925,
+    "sha256": "e38bddce190a889aa98f11a8e90edee1a2fa505f1c16fd557be22b771eb4403a"
+  },
+  {
+    "path": "src/Engine/CompanionSnapshotUnitState.h",
+    "bytes": 2063,
+    "sha256": "738b2c3599246017e66e04bb41e3d0a4df7827d6251587bf3c4a8c825ec1d482"
+  },
+  {
+    "path": "src/Engine/CompanionSnapshotUnitStateCore.cpp",
+    "bytes": 2850,
+    "sha256": "56dfcc85aaf1e7ba90e4f76287e2c38275ca9e9dd553e03d0b3fdcc9569fbc4f"
+  },
+  {
+    "path": "src/Engine/CompanionSnapshotUnitStateCore.h",
+    "bytes": 1217,
+    "sha256": "2da8210466d9bc31d2add180e5f9a936f30fb52a91490e073766a832e4634fe3"
+  },
+  {
+    "path": "src/Engine/CompanionSoldierControlPublishCore.cpp",
+    "bytes": 4097,
+    "sha256": "1ba3e9bd449537f4e7e37236557ee5d6ee20c943350a540a16aab99b3f91aa8f"
+  },
+  {
+    "path": "src/Engine/CompanionSoldierControlPublishCore.h",
+    "bytes": 1333,
+    "sha256": "c10479d5c84e300e09eacc7ea1217a566f76d4db7bb9a06496cb4802ee4e5ba0"
+  },
+  {
+    "path": "src/Engine/CompanionSoldierOwnershipCore.cpp",
+    "bytes": 10841,
+    "sha256": "c975b3e63a0598c3902598a02d2a2acab9511bf6bae86158bd3fbb651d3ab023"
+  },
+  {
+    "path": "src/Engine/CompanionSoldierOwnershipCore.h",
+    "bytes": 3247,
+    "sha256": "e2a2bf8efb55062623a71df15aaa3e60b2ef5768db8eb8baaf78bdc7cd29ded3"
+  },
+  {
+    "path": "src/Engine/CompanionStrategicSendEnqueueSupport.cpp",
+    "bytes": 3578,
+    "sha256": "f3fbf0bf6d3a5880fbc7b97f8433b7ff4242cafb344e43c6d251dc7800258704"
+  },
+  {
+    "path": "src/Engine/CompanionStrategicSendEnqueueSupport.h",
+    "bytes": 794,
+    "sha256": "f5cd1f8f2b655342d72fd35aa06249090c96fc01bc0f78b560dbeea3c1a5db7e"
+  },
+  {
+    "path": "src/Engine/CompanionTacticalAuthorityCore.cpp",
+    "bytes": 3040,
+    "sha256": "3b9cc8e8f6ca0e37bbf91c2cf848c0597ac265fdef9dc00f9c6ab2c47b42e10d"
+  },
+  {
+    "path": "src/Engine/CompanionTacticalAuthorityCore.h",
+    "bytes": 3670,
+    "sha256": "ffc0a02b74a7b6c8d66b283ec3ce3d51bb4c1773535492f29b0593ec59929bb3"
+  },
+  {
+    "path": "src/Engine/CompanionTacticalHoverCoordsCore.cpp",
+    "bytes": 934,
+    "sha256": "5be5beccfe412f5d9115c02149d935a93c1c839dd3955499358197c366180fe1"
+  },
+  {
+    "path": "src/Engine/CompanionTacticalHoverCoordsCore.h",
+    "bytes": 845,
+    "sha256": "b63c479fb7874bd6a5232bd6104205d062e6e1af8247b77cfdf9766c490f3935"
+  },
+  {
+    "path": "src/Engine/CompanionTacticalHumanOrderAdmission.cpp",
+    "bytes": 3298,
+    "sha256": "f705b8b2403253f89fca31e2cfee7eaa6a20cf1d1387ec7bf3c5bacdc0690a80"
+  },
+  {
+    "path": "src/Engine/CompanionTacticalHwpAuthorityCore.cpp",
+    "bytes": 8854,
+    "sha256": "b76061257f6dcdd40c4ce20ba64fab17aedc809a1545e4541251276409d1489c"
+  },
+  {
+    "path": "src/Engine/CompanionTacticalHwpAuthorityCore.h",
+    "bytes": 3502,
+    "sha256": "10090f217e065141f551a9528d5f42884f245802b5f29461e89e139ce71ed1cc"
+  },
+  {
+    "path": "src/Engine/CompanionTacticalHwpMoveExecutionCore.cpp",
+    "bytes": 3886,
+    "sha256": "2844d5e43dc6275264df62b022e3c955b34e1d9171a73df0e5ab6c1d5aef457d"
+  },
+  {
+    "path": "src/Engine/CompanionTacticalHwpMoveExecutionCore.h",
+    "bytes": 1466,
+    "sha256": "d4376748fb692edc502d335b050e94a6a9de46d9f67c75f4b05d924f6d1e4a78"
+  },
+  {
+    "path": "src/Engine/CompanionTacticalMcHostileAuthorityCore.cpp",
+    "bytes": 7768,
+    "sha256": "eabf17be2af2f6e33ef8c5948f152d33558fb5834dede2feced655c81fb57829"
+  },
+  {
+    "path": "src/Engine/CompanionTacticalMcHostileAuthorityCore.h",
+    "bytes": 2044,
+    "sha256": "cc41ab797766452bc01d76e62d4e806df098c67a32e2aba72ffe862554bc4c55"
+  },
+  {
+    "path": "src/Engine/CompanionTacticalMcHostileEquipmentExecutionCore.cpp",
+    "bytes": 7149,
+    "sha256": "49ed4a7b7532d4cf52f9507e06821289f65a1772ad37e6f882bbea0a7b8e16e5"
+  },
+  {
+    "path": "src/Engine/CompanionTacticalMcHostileEquipmentExecutionCore.h",
+    "bytes": 4076,
+    "sha256": "2a0882edb82ab4359d2605cb25fc87dd6fcf90b368f35d8eebfdb9c42fdd5311"
+  },
+  {
+    "path": "src/Engine/CompanionTacticalMcHostileEquipmentExecutionCore_build.generated.cpp",
+    "bytes": 16925,
+    "sha256": "97cffabc9a1655518becaf66605dbc5206e4eff3d241ff6f25d8363fe2f0445e"
+  },
+  {
+    "path": "src/Engine/CompanionTacticalMcHostileFireExecutionCore.cpp",
+    "bytes": 6958,
+    "sha256": "93fbef68041097e683bce57bd0d502993a24ff7ed50d4f446be362aeaf5a30dd"
+  },
+  {
+    "path": "src/Engine/CompanionTacticalMcHostileFireExecutionCore.h",
+    "bytes": 2021,
+    "sha256": "1f499cd50a2a256f8d5d4ebf7bfc9c99bfb77b4030ec1e111c35ef4028ec6029"
+  },
+  {
+    "path": "src/Engine/CompanionTacticalMcHostileMoveExecutionCore.cpp",
+    "bytes": 3938,
+    "sha256": "465e9602572074ca5dc27d3cae80b06ef06a10cb9a0a37579ff560a5876ced2c"
+  },
+  {
+    "path": "src/Engine/CompanionTacticalMcHostileMoveExecutionCore.h",
+    "bytes": 1141,
+    "sha256": "c01f4625148fa652f35952538eb8b04bc611ad722fdd0ea376476882e9479f90"
+  },
+  {
+    "path": "src/Engine/CompanionTacticalMcHostilePostureExecutionCore.cpp",
+    "bytes": 3362,
+    "sha256": "7fb78b018109d24baa78384b342d9d315841a2ee998089efb9fa4a7faadf556f"
+  },
+  {
+    "path": "src/Engine/CompanionTacticalMcHostilePostureExecutionCore.h",
+    "bytes": 1365,
+    "sha256": "aba0b493b5e4814dc5bd96abad3dd5a6ef30c8ee9d5b9d720cfa3ab59f70d60b"
+  },
+  {
+    "path": "src/Engine/CompanionTacticalOwnershipCore.cpp",
+    "bytes": 2977,
+    "sha256": "e7fb7b505b9c0995d5f42cee77e0de8871f77f32b1fb4652d5507b2ebaeaf7a8"
+  },
+  {
+    "path": "src/Engine/CompanionTacticalOwnershipCore.h",
+    "bytes": 1019,
+    "sha256": "586737467962a3dc471e366fbf3b84f5b03a3e83b4978d6fd8db875d225a07ef"
+  },
+  {
+    "path": "src/Engine/CompanionTuVisibilityCore.cpp",
+    "bytes": 9136,
+    "sha256": "c077718c3d75d894364f21088a8ef3c70f15aa489aa97922c85f971110b06ed7"
+  },
+  {
+    "path": "src/Engine/CompanionTuVisibilityCore.h",
+    "bytes": 2633,
+    "sha256": "f8e98610a4d92974d85d2d1e8c7835ea7cf9f701ad3b242209e3a527236b861e"
+  },
+  {
+    "path": "src/Engine/CompanionTurnFaceExecutionCore.cpp",
+    "bytes": 3216,
+    "sha256": "4942bc7f54e2f2b5ff2575441c9d4e062e3c989f74b8849b935e0260917743d2"
+  },
+  {
+    "path": "src/Engine/CompanionTurnFaceExecutionCore.h",
+    "bytes": 638,
+    "sha256": "1f4394ac7c7f67dceda39a4bd079af1b955fbd8339423e2f5aa2f4f4fd669a70"
+  },
+  {
+    "path": "src/Engine/CompanionUniformShootingSpreadCore.cpp",
+    "bytes": 2099,
+    "sha256": "227e02c986613768aa2486b0b10cfc7cdc7f47f287d9b95600d3d326e0b84d64"
+  },
+  {
+    "path": "src/Engine/CompanionUniformShootingSpreadCore.h",
+    "bytes": 1392,
+    "sha256": "d1fe458838d6cb213aa0a5092deb44335f1ff6c548ee49afb350911788835148"
+  },
+  {
+    "path": "src/Engine/CompanionWalkStopTokens.h",
+    "bytes": 888,
+    "sha256": "1fd71f4e317f298bb906cc008f071c6fc15ebeb524308a6cc97f28524185c1b4"
+  },
+  {
+    "path": "src/Engine/CrossPlatform.cpp",
+    "bytes": 32628,
+    "sha256": "e99264a6c8cd3052546d9cb58dc1a7119e5dfc0d0c53a7ed202918d64c446a46"
+  },
+  {
+    "path": "src/Engine/CrossPlatform.h",
+    "bytes": 4229,
+    "sha256": "f8baa44f12699c332ccfbb2b63dcca10f2162afbf6cad9a31bd25f72edb1de0b"
+  },
+  {
+    "path": "src/Engine/DosFont.h",
+    "bytes": 10000,
+    "sha256": "bfd9d169cdc814c0b519f108444538acd6a68a534501880b882cabcc583cf202"
+  },
+  {
+    "path": "src/Engine/Exception.h",
+    "bytes": 1041,
+    "sha256": "8c25c8398e599ff2ae549efe7d416c45421256b30621065a425d2b4847de609c"
+  },
+  {
+    "path": "src/Engine/FastLineClip.cpp",
+    "bytes": 8703,
+    "sha256": "c3a1b73ba6289c69127a4af4115c17c1bd7196503143c3c415ed8709cb2b0d0b"
+  },
+  {
+    "path": "src/Engine/FastLineClip.h",
+    "bytes": 1489,
+    "sha256": "16432f8ac483f7379662ef193891d3af197f936d3af87511abe36fa28628f60f"
+  },
+  {
+    "path": "src/Engine/FileMap.cpp",
+    "bytes": 6135,
+    "sha256": "f0f2a708f72e2ffb81a11576ae4192c7fe78e37c41f776d270ee17f7c15d94f3"
+  },
+  {
+    "path": "src/Engine/FileMap.h",
+    "bytes": 2746,
+    "sha256": "c39bb25b8a49e51784500894f252f477d908d537878e5d0039df1eca25c043a9"
+  },
+  {
+    "path": "src/Engine/FlcPlayer.cpp",
+    "bytes": 21960,
+    "sha256": "79753bacdc1fff9cb69184efdd6580fb14f7c53a0e47ad7c999f9cc961660325"
+  },
+  {
+    "path": "src/Engine/FlcPlayer.h",
+    "bytes": 3781,
+    "sha256": "0db7575ada938730df3e01925acf7fad17d90549cc8ae055a62f3fe199ded1ff"
+  },
+  {
+    "path": "src/Engine/Font.cpp",
+    "bytes": 7093,
+    "sha256": "76ee4504802f25d784257a2794c9228916bff15bbd1c79c32c5beb7cc60871ec"
+  },
+  {
+    "path": "src/Engine/Font.h",
+    "bytes": 2341,
+    "sha256": "ca108205e156893cc5c84297876c4cf113d415d83ef28fac5103457d7cad35a4"
+  },
+  {
+    "path": "src/Engine/GMCat.cpp",
+    "bytes": 8997,
+    "sha256": "7d5b1d4b5a8a41e7c2118ab06f8a5f252e5234c5037f30f89993ea71140598a7"
+  },
+  {
+    "path": "src/Engine/GMCat.h",
+    "bytes": 1120,
+    "sha256": "1b4fdd94f69bbf029691e324e0745c41181f8728c331a1fe04cbbba060fa3127"
+  },
+  {
+    "path": "src/Engine/Game.cpp",
+    "bytes": 17934,
+    "sha256": "1f80d870d876af8232add8a325c1c019a906899946c4105586d0c40b06802be8"
+  },
+  {
+    "path": "src/Engine/Game.h",
+    "bytes": 3216,
+    "sha256": "661c8981616bb51e4416d8723eeb3c40aaa1feb59af8cb6133b9496854cea7b0"
+  },
+  {
+    "path": "src/Engine/GraphSubset.h",
+    "bytes": 2850,
+    "sha256": "9be39fedf79b7229a151db07c557f804bcac14b617587f595a6143eead1f6fb9"
+  },
+  {
+    "path": "src/Engine/InteractiveSurface.cpp",
+    "bytes": 14638,
+    "sha256": "8eb20d74c526eb1df6287a0c70f070ced5b2d8f7a7183ed6cbada6e4bb61f084"
+  },
+  {
+    "path": "src/Engine/InteractiveSurface.h",
+    "bytes": 4318,
+    "sha256": "c85b9cdb69e4bcfc6a2646f32d0542c8229161b65f547fa3126cfe4b3dbaf46f"
+  },
+  {
+    "path": "src/Engine/Language.cpp",
+    "bytes": 12602,
+    "sha256": "95bb3a6a23b2c257048ab3e97e6ecb68d7324c906ba627065d4c5aef5b3262bd"
+  },
+  {
+    "path": "src/Engine/Language.h",
+    "bytes": 2919,
+    "sha256": "9ff031acb1c08bb44a0454d11221552ccdafe7116fd3cc31611c307f78a19687"
+  },
+  {
+    "path": "src/Engine/LanguagePlurality.cpp",
+    "bytes": 7392,
+    "sha256": "2abd28cc9552597eeaa656f6e11e25eb6eb21e75be558fba837c35e3150ede4a"
+  },
+  {
+    "path": "src/Engine/LanguagePlurality.h",
+    "bytes": 1789,
+    "sha256": "e093a4d495ae83cd7aebfd935c4fcfe911ba5be976da171f02f7642dfdc52b3f"
+  },
+  {
+    "path": "src/Engine/LocalizedText.cpp",
+    "bytes": 2138,
+    "sha256": "e247dd57bb13e064d975c92a285ee270ea6591c39cc102d683ed23a299e1a7b4"
+  },
+  {
+    "path": "src/Engine/LocalizedText.h",
+    "bytes": 4719,
+    "sha256": "c0c3919d1f73d01c86a708d9a8c4abb29f115ef200e9971beab1f7e6e3bb4edf"
+  },
+  {
+    "path": "src/Engine/Logger.h",
+    "bytes": 13273,
+    "sha256": "735a8bb685ce7d64c9a4874422b75846ca5362b3322f7f9cc3d0b0372e4ebed8"
+  },
+  {
+    "path": "src/Engine/ModInfo.cpp",
+    "bytes": 5201,
+    "sha256": "5ea0421b3c7cc41ecdec9556dbe0e4d51ff012e2a87e8d295d57df2adb515c80"
+  },
+  {
+    "path": "src/Engine/ModInfo.h",
+    "bytes": 2991,
+    "sha256": "49a47c4dc82cb7925dfcc5a85725207d1b033520b5e1690ae19bcbbb34206f79"
+  },
+  {
+    "path": "src/Engine/Music.cpp",
+    "bytes": 3139,
+    "sha256": "4e75b49ddd0cd970b10d5ea387d9e066d76160b22db7e721d9135c861e0a3ba3"
+  },
+  {
+    "path": "src/Engine/Music.h",
+    "bytes": 1551,
+    "sha256": "63d64698e4ce4f666bcde5df6bf565a3be70d241525801f65f31164a14bc21ee"
+  },
+  {
+    "path": "src/Engine/OpenGL.cpp",
+    "bytes": 14890,
+    "sha256": "e3e8786059ac7b905df5aebda81cf5a5c57965c9ecade047ae9fe9950722623b"
+  },
+  {
+    "path": "src/Engine/OpenGL.h",
+    "bytes": 2178,
+    "sha256": "0d9200792386146582dea6547990d177971296de8dd0287bbb446945026150bc"
+  },
+  {
+    "path": "src/Engine/OptionInfo.cpp",
+    "bytes": 6798,
+    "sha256": "bbbb066b4d85f6162b8ddaf3fa717d2334030409a5432f591d6fb4199d8045de"
+  },
+  {
+    "path": "src/Engine/OptionInfo.h",
+    "bytes": 2799,
+    "sha256": "ed156eefc8369195f68e8a2dac6986e2edac91247ca359f01dcf90b583fc6762"
+  },
+  {
+    "path": "src/Engine/Options.cpp",
+    "bytes": 49166,
+    "sha256": "ee05e4078e6dbec73c67d389f8ecbd03059e458f0a07f34fb99f57a522e0fd93"
+  },
+  {
+    "path": "src/Engine/Options.h",
+    "bytes": 3900,
+    "sha256": "4e945fc5480d8518b89f059542aa3b1f735e69e3ac177514fa589a1fb937202f"
+  },
+  {
+    "path": "src/Engine/Options.inc.h",
+    "bytes": 4579,
+    "sha256": "10da54dceba623d858b2474a0ffa97970ce1113b661237b98950fc5e030f4686"
+  },
+  {
+    "path": "src/Engine/Palette.cpp",
+    "bytes": 4973,
+    "sha256": "6d7dae97553d1766561614b9ddc8d0af6cb2db5da04c6954d6caa78cd4aa942a"
+  },
+  {
+    "path": "src/Engine/Palette.h",
+    "bytes": 2509,
+    "sha256": "a6696817ce67df7585f6c53d57b375713ef346f446da0dc5cc7e64d1d91e5969"
+  },
+  {
+    "path": "src/Engine/RNG.cpp",
+    "bytes": 3120,
+    "sha256": "fbe9e472acde802aaa4cf20b452cac3464ad6545857ecdde3b32a8214a98159b"
+  },
+  {
+    "path": "src/Engine/RNG.h",
+    "bytes": 1854,
+    "sha256": "008e7101d83367713b5bc894c6cf8ed0d006962f9086af61e838447ff9b99159"
+  },
+  {
+    "path": "src/Engine/Scalers/common.h",
+    "bytes": 4336,
+    "sha256": "55bd9b87b5ed32697fb4602ded178b9c1d946940a27a5fa3a50ccd9a11998be5"
+  },
+  {
+    "path": "src/Engine/Scalers/config.h",
+    "bytes": 1731,
+    "sha256": "aaef29ca2afd5054edd66ab9447535af5b25a914be6f081fb672da8af5948b20"
+  },
+  {
+    "path": "src/Engine/Scalers/hq2x.cpp",
+    "bytes": 80485,
+    "sha256": "72f9854e066458d78d6269f37cca2d01f92d91ad032b04b76e4c70a3eff7309b"
+  },
+  {
+    "path": "src/Engine/Scalers/hq3x.cpp",
+    "bytes": 111015,
+    "sha256": "d7718592c835332f8c8d8b66c4be2bd86bb8c17d548f11c132c0b334357394a8"
+  },
+  {
+    "path": "src/Engine/Scalers/hq4x.cpp",
+    "bytes": 163396,
+    "sha256": "c9e1874350b20b4a4ccbdde36c7bbeaf257febdc0cf73de1be9936f2e64f6e42"
+  },
+  {
+    "path": "src/Engine/Scalers/hqx.h",
+    "bytes": 2063,
+    "sha256": "6365b25c54d8571b6667ff6c6ed600fd23f5f763e639e6846e06c1313c648042"
+  },
+  {
+    "path": "src/Engine/Scalers/init.cpp",
+    "bytes": 1410,
+    "sha256": "a248057003414f14dc262d1576d67b599ba58139508a824ef51fb8dca423c82e"
+  },
+  {
+    "path": "src/Engine/Scalers/scale2x.cpp",
+    "bytes": 38292,
+    "sha256": "0f307c4ff66957d3cffb14e8ebb12293b37b9afacd5730f5dbcdb7c8fc7362f9"
+  },
+  {
+    "path": "src/Engine/Scalers/scale2x.h",
+    "bytes": 4467,
+    "sha256": "9e0117af7791b03bd15c8142b57bc2e64780a8cd8f6f46c18b47d9c5f9af5275"
+  },
+  {
+    "path": "src/Engine/Scalers/scale3x.cpp",
+    "bytes": 14147,
+    "sha256": "4fd54a732b623a6b94623a2a460644e64747006af75f9322eb706d27ff0eae52"
+  },
+  {
+    "path": "src/Engine/Scalers/scale3x.h",
+    "bytes": 1360,
+    "sha256": "aa810fb7e68e69f004c1b44ff839e72cdf94c02044019f63fb53edf197696a87"
+  },
+  {
+    "path": "src/Engine/Scalers/scalebit.cpp",
+    "bytes": 19447,
+    "sha256": "03b55149b340791b016496147cd1bdbcf65a8299cf35029cea50aba29ffece5e"
+  },
+  {
+    "path": "src/Engine/Scalers/scalebit.h",
+    "bytes": 1138,
+    "sha256": "65035256e65a7d95588add37fd36bd6d9f6ba2ff9d38c160679e8449ccfc76d6"
+  },
+  {
+    "path": "src/Engine/Scalers/xbrz.cpp",
+    "bytes": 46930,
+    "sha256": "e73eb23e25efa199294b2c4c70ca34adc3f9d719f96f9c0457020d4da45b7c8e"
+  },
+  {
+    "path": "src/Engine/Scalers/xbrz.h",
+    "bytes": 4591,
+    "sha256": "3eba664c5c6a84f1ff0c9184e840c17573d464a36e188675b58285cd4b58c49f"
+  },
+  {
+    "path": "src/Engine/Screen.cpp",
+    "bytes": 17715,
+    "sha256": "d9c299577c2ed1d42a9af63b4b7ebcaaa8dbc08f761843529ab7bc5194d3faba"
+  },
+  {
+    "path": "src/Engine/Screen.h",
+    "bytes": 3405,
+    "sha256": "828814ffb375eca8c6db248fc7607b09a4822a4369fcfddfd59f24793da61314"
+  },
+  {
+    "path": "src/Engine/ShaderDraw.h",
+    "bytes": 5152,
+    "sha256": "2249c71f899641c53d702a5953d97ea85c3039d1c1cddb42cd44ed74e6c2d5eb"
+  },
+  {
+    "path": "src/Engine/ShaderDrawHelper.h",
+    "bytes": 15349,
+    "sha256": "cd046613e645bb77702224e3ebaaa1cce63f1b2fc9f478edf78bcc5a6a8f79f0"
+  },
+  {
+    "path": "src/Engine/ShaderMove.h",
+    "bytes": 3698,
+    "sha256": "7fcd27b944d2202e342b9cf628b712ab6d845df952d15dd41127beec7dbd5e2f"
+  },
+  {
+    "path": "src/Engine/ShaderRepeat.h",
+    "bytes": 3509,
+    "sha256": "93c88198d86c074c75807b11229ce42c9c4f6f65a044d1e0f058dba553ee7517"
+  },
+  {
+    "path": "src/Engine/Sound.cpp",
+    "bytes": 2859,
+    "sha256": "361205f22ff374b481544bc0f87edc9d101ed2690214f3f850d0424cdfd9d2d1"
+  },
+  {
+    "path": "src/Engine/Sound.h",
+    "bytes": 1517,
+    "sha256": "e5111071dc7456381df86a6154fe46693b75652ba8c061dc1d6c2eb090db6d74"
+  },
+  {
+    "path": "src/Engine/SoundSet.cpp",
+    "bytes": 8320,
+    "sha256": "34c86dfd47e54be3131ebfba0cdd2c3d38f29a28f00a1ad0574e5b23b5a6a2e0"
+  },
+  {
+    "path": "src/Engine/SoundSet.h",
+    "bytes": 1947,
+    "sha256": "9128e7b60aa2e7eab1fc6902a5d1839169c7fc98d76ce96444a85e2bf3a8a9e7"
+  },
+  {
+    "path": "src/Engine/State.cpp",
+    "bytes": 15345,
+    "sha256": "77d30ee058f16def2f623f9e880707ab26e93a155b116887592781dc841bab73"
+  },
+  {
+    "path": "src/Engine/State.h",
+    "bytes": 3942,
+    "sha256": "96bf9e63fd81fec3afbd620b0d4aaa90a1061f251ab405abed7f0cea73e55515"
+  },
+  {
+    "path": "src/Engine/Surface.cpp",
+    "bytes": 26600,
+    "sha256": "ad9b7aac3e0c6b836aec0f07ac1e3ab1b9b00de0c6f9d6f433fa8bc93b614a35"
+  },
+  {
+    "path": "src/Engine/Surface.h",
+    "bytes": 8688,
+    "sha256": "f2ce0ca5fe08e504eaa7c2a962c022185eada72f66b6dcd7a8ce339c32e9ec26"
+  },
+  {
+    "path": "src/Engine/SurfaceSet.cpp",
+    "bytes": 7226,
+    "sha256": "083df82ea390813aab5aca10f8717fddca5fda7089856ec7d904a1f5709735dd"
+  },
+  {
+    "path": "src/Engine/SurfaceSet.h",
+    "bytes": 2355,
+    "sha256": "49baf25ab98ea6ee662a5567db82489d396b07ade7299906c0c439e20c74eee7"
+  },
+  {
+    "path": "src/Engine/Timer.cpp",
+    "bytes": 4218,
+    "sha256": "3ca0035b272490e140ba8df165e83261c5f8d613408d6b09b8ffb3711305001a"
+  },
+  {
+    "path": "src/Engine/Timer.h",
+    "bytes": 2047,
+    "sha256": "20a1658781e9f4c6673d1acbf2b3daa12bc0751d357e0a6051096656f4123ca9"
+  },
+  {
+    "path": "src/Engine/Unicode.cpp",
+    "bytes": 11151,
+    "sha256": "cfe6ac84c8784fcdd273f7ddf41de497a6d0e6a789bcfbd86071d1ce600e7cc7"
+  },
+  {
+    "path": "src/Engine/Unicode.h",
+    "bytes": 3614,
+    "sha256": "cab6a350b85c5c9adee118e793deb728ff423c3b906a3b1fe5722c81b38b360e"
+  },
+  {
+    "path": "src/Engine/Zoom.cpp",
+    "bytes": 24595,
+    "sha256": "f336877c1a8ee5781b81440926a389243b061e52ab64d5a40f8693cd6e4c0933"
+  },
+  {
+    "path": "src/Engine/Zoom.h",
+    "bytes": 1387,
+    "sha256": "faeb7165072a70d8cf73b6f0d2a194c343963aac416d1bf8158a246f034c77b5"
+  },
+  {
+    "path": "src/Geoscape/AlienBaseState.cpp",
+    "bytes": 3718,
+    "sha256": "0706ad41a19c00a89c13a0c4b26cd7d830d8f591d2908e41b97a6c2249026902"
+  },
+  {
+    "path": "src/Geoscape/AlienBaseState.h",
+    "bytes": 1384,
+    "sha256": "9336a3c1098f6188ae9bd079200c85bb8ff19a5ce2aa1d6f681edb52c270ec74"
+  },
+  {
+    "path": "src/Geoscape/AllocatePsiTrainingState.cpp",
+    "bytes": 6227,
+    "sha256": "4e0133a3599eeec347913e110911f5ed3f4bc53e4790764deaa13912ca10d999"
+  },
+  {
+    "path": "src/Geoscape/AllocatePsiTrainingState.h",
+    "bytes": 1643,
+    "sha256": "644f7a18e703be6e26599842c3aea05b6109d7402cd4732834b721dae069fa03"
+  },
+  {
+    "path": "src/Geoscape/BaseDefenseState.cpp",
+    "bytes": 5934,
+    "sha256": "22a2fef089b771d81a24b84d3bbe2917ac81062a178645444d68bc20128115d3"
+  },
+  {
+    "path": "src/Geoscape/BaseDefenseState.h",
+    "bytes": 1775,
+    "sha256": "0a17552a9aa29b330892c451be27a6eb322cc3c83b20b4f04eaafc26de5ef36b"
+  },
+  {
+    "path": "src/Geoscape/BaseDestroyedState.cpp",
+    "bytes": 3717,
+    "sha256": "5cf9acd0dac95f6ba7cb9bda5dfd362146e55ee302cb9e60bb18522cd4cafda5"
+  },
+  {
+    "path": "src/Geoscape/BaseDestroyedState.h",
+    "bytes": 1358,
+    "sha256": "091530407593be2e826a1d9dac565556ce884d63a892449f3fcc6dafcbd51b5e"
+  },
+  {
+    "path": "src/Geoscape/BaseNameState.cpp",
+    "bytes": 3681,
+    "sha256": "ae338aa6141112593f518204241381b9d6d68829bfc7d21f4e6e9ddfac904cb0"
+  },
+  {
+    "path": "src/Geoscape/BaseNameState.h",
+    "bytes": 1579,
+    "sha256": "5f9da4e6fd969581d82b14b75f085ce23450d5ac2d7d707b4f31e42fae2adca3"
+  },
+  {
+    "path": "src/Geoscape/BuildNewBaseState.cpp",
+    "bytes": 11611,
+    "sha256": "b02884ce2531049cd73d9b1585c84fe56a5545cadf6e03e5d3fa83adbc9dc9af"
+  },
+  {
+    "path": "src/Geoscape/BuildNewBaseState.h",
+    "bytes": 3223,
+    "sha256": "6b22e56e883e5321f0df79dcb8cb5e6f698ff7e9818139c6c39b8d371af2235a"
+  },
+  {
+    "path": "src/Geoscape/ConfirmCydoniaState.cpp",
+    "bytes": 3492,
+    "sha256": "7030fd309ba53851af77ea2401b1a1529ff0691a30b38c8a6749502b4cfa0f43"
+  },
+  {
+    "path": "src/Geoscape/ConfirmCydoniaState.h",
+    "bytes": 1458,
+    "sha256": "1bee92dad13cbf6bd64d640193351a41b9fb2f3c4cb12c75424a0168f55868aa"
+  },
+  {
+    "path": "src/Geoscape/ConfirmDestinationState.cpp",
+    "bytes": 3883,
+    "sha256": "0b1defc38cd4f96142648cc4c55310eb001fc9baae73176eeaa1fe347a4a6a55"
+  },
+  {
+    "path": "src/Geoscape/ConfirmDestinationState.h",
+    "bytes": 1507,
+    "sha256": "a1d0a0862df559ed07479741203cfc9fe9416a6e75e396066e6e01e6252d70f1"
+  },
+  {
+    "path": "src/Geoscape/ConfirmLandingState.cpp",
+    "bytes": 5207,
+    "sha256": "45dc5a48e898f4c702a5004fc763aca0c70abb40003993c01426bbf80af952f7"
+  },
+  {
+    "path": "src/Geoscape/ConfirmLandingState.h",
+    "bytes": 1594,
+    "sha256": "599b85f5ef03d899d68dd4afbce985b09991089319323a99cfe418b960961b2b"
+  },
+  {
+    "path": "src/Geoscape/ConfirmNewBaseState.cpp",
+    "bytes": 4127,
+    "sha256": "7e769a8ef0b935c460e3a9b95f529fd8959e1aa93c96d84853eeea5cc10a7d90"
+  },
+  {
+    "path": "src/Geoscape/ConfirmNewBaseState.h",
+    "bytes": 1572,
+    "sha256": "b071d9455909ed302f807e64c407e35845f7aab06a25879a32b7df66fafa7015"
+  },
+  {
+    "path": "src/Geoscape/Cord.h",
+    "bytes": 2331,
+    "sha256": "339ba5b8ac763f5d22bf6e0e4f7206508ec735e01eca2c4d01fdf94474bc9a27"
+  },
+  {
+    "path": "src/Geoscape/CraftErrorState.cpp",
+    "bytes": 2905,
+    "sha256": "054954f03abef155b9c603d2c518aa4b571af005f411ba914afd42ba2a79c5f0"
+  },
+  {
+    "path": "src/Geoscape/CraftErrorState.h",
+    "bytes": 1499,
+    "sha256": "2fac1473970d6f8a5634539a0115e51bac58f005eb1488d11c3797df0b58b03d"
+  },
+  {
+    "path": "src/Geoscape/CraftPatrolState.cpp",
+    "bytes": 3423,
+    "sha256": "a25598c111b8153005f4addb8e0177c185e599ce8c3fbd6cc935362cafcad39d"
+  },
+  {
+    "path": "src/Geoscape/CraftPatrolState.h",
+    "bytes": 1498,
+    "sha256": "eaf43ced82a657a45b7e7d6480cac7508f34b7f9aca4a35297b4b8645ccf6928"
+  },
+  {
+    "path": "src/Geoscape/DogfightErrorState.cpp",
+    "bytes": 3150,
+    "sha256": "3cde92af6930d435e4da9c660c1b32d7a71c6a219bb34c5fcb4e2584642d8f1e"
+  },
+  {
+    "path": "src/Geoscape/DogfightErrorState.h",
+    "bytes": 1531,
+    "sha256": "38f3bc1fdfe89cdfb7884f5f4f50d5725efb9b54dcc463d20017e421bbc455e7"
+  },
+  {
+    "path": "src/Geoscape/DogfightState.cpp",
+    "bytes": 52840,
+    "sha256": "c325491e3d664ad81ff960c85502eba489e1dc04fc24a6a02c8254032d191cf3"
+  },
+  {
+    "path": "src/Geoscape/DogfightState.h",
+    "bytes": 5593,
+    "sha256": "e232e00b6bcb57a7ab5c95266de1e662350eedffe22f91addcbf3a5c05dc6136"
+  },
+  {
+    "path": "src/Geoscape/FundingState.cpp",
+    "bytes": 4136,
+    "sha256": "e7b88614be3721bcbacb0ee705c8ee3a9db33bca99a5be57d9263986bcfb25a5"
+  },
+  {
+    "path": "src/Geoscape/FundingState.h",
+    "bytes": 1357,
+    "sha256": "d505ac0ce94a96b2484f6e3378a03488f0defbe48689c32a687e7376c915e0a9"
+  },
+  {
+    "path": "src/Geoscape/GeoscapeCraftState.cpp",
+    "bytes": 9424,
+    "sha256": "762508fdb6beb7584bfe51218a3d8fed96f6d3c50ec1a5fcced71a057f358d5e"
+  },
+  {
+    "path": "src/Geoscape/GeoscapeCraftState.h",
+    "bytes": 1949,
+    "sha256": "98f96a00d0d2522d8ee44fcbd8eb02024cb6fda3d5c8f09003de7bf1bd6004e1"
+  },
+  {
+    "path": "src/Geoscape/GeoscapeState.cpp",
+    "bytes": 90852,
+    "sha256": "c84450ff6f04c46c2590bc2a684eeb0757bab8427fd2bda8bf90a67a8c1d2268"
+  },
+  {
+    "path": "src/Geoscape/GeoscapeState.h",
+    "bytes": 5861,
+    "sha256": "aa87e64d779d410be6a95a7e29007a4a0045fbbe2034480b2b01f2bcbda92293"
+  },
+  {
+    "path": "src/Geoscape/Globe.cpp",
+    "bytes": 52293,
+    "sha256": "2a5b5d6e9a75917ca7f0312413417ca9094bcd864c68534dfa72e92f7bb9ab1f"
+  },
+  {
+    "path": "src/Geoscape/Globe.h",
+    "bytes": 7797,
+    "sha256": "e14d477257bfdcb59aaabcb0173715aadcb11b1c87506c77f8684c88355b5780"
+  },
+  {
+    "path": "src/Geoscape/GraphsState.cpp",
+    "bytes": 38175,
+    "sha256": "7dc0f88ec274a6aad201ad317959d295dcc06491e719d8c9f7e2460f986e50dc"
+  },
+  {
+    "path": "src/Geoscape/GraphsState.h",
+    "bytes": 3762,
+    "sha256": "7c12cd89bd1b1ca04dfad29a3845fbb1986543e95cdf0ee4600d688423275e09"
+  },
+  {
+    "path": "src/Geoscape/InterceptState.cpp",
+    "bytes": 6406,
+    "sha256": "d9626684295b4b58038ddb7348c979e6efee080861b66d783581cf6c833339e2"
+  },
+  {
+    "path": "src/Geoscape/InterceptState.h",
+    "bytes": 1879,
+    "sha256": "28fddded25d9aa65ebcce0000137323273d5c8eb620bf497ded89d5d0927b2d5"
+  },
+  {
+    "path": "src/Geoscape/ItemsArrivingState.cpp",
+    "bytes": 5095,
+    "sha256": "7b0d3f15b5d43d5ed4095ad84d309ec3695d4b7a10adf2bdd1fd84eae025c80d"
+  },
+  {
+    "path": "src/Geoscape/ItemsArrivingState.h",
+    "bytes": 1586,
+    "sha256": "66448ffefc7c75669fc8a1f6a998f7cd4a2ed4132e345d0c62e6e7b24e662daf"
+  },
+  {
+    "path": "src/Geoscape/LowFuelState.cpp",
+    "bytes": 3071,
+    "sha256": "4c219c790f8e8b6eebe6801045cfe998d07f6958be9fade196b3a688e76813e3"
+  },
+  {
+    "path": "src/Geoscape/LowFuelState.h",
+    "bytes": 1532,
+    "sha256": "7a80e97e49a7bf8b9c056f4c6e9c2ac0d28263209a1cb74ac8b833f7b07e56a5"
+  },
+  {
+    "path": "src/Geoscape/MissionDetectedState.cpp",
+    "bytes": 3990,
+    "sha256": "2418c01c04162840c22be587950d06a0bbf1534f6c489d116bf472b8bffce08c"
+  },
+  {
+    "path": "src/Geoscape/MissionDetectedState.h",
+    "bytes": 1641,
+    "sha256": "bc7de9e22151a86b96791a466f802e8a56201c71ed33e05528b4fabeafc62c20"
+  },
+  {
+    "path": "src/Geoscape/MonthlyReportState.cpp",
+    "bytes": 14474,
+    "sha256": "4e083d5a53a0c1111a5e4d695cd084e4d4a87596d919f7f8c12b472e59e4eff2"
+  },
+  {
+    "path": "src/Geoscape/MonthlyReportState.h",
+    "bytes": 1992,
+    "sha256": "2808e89d3fb38661db4e26923a39dc6f59929d64582267159e5c572f84baf36f"
+  },
+  {
+    "path": "src/Geoscape/MultipleTargetsState.cpp",
+    "bytes": 4409,
+    "sha256": "6a2d690b7829b05153819aff2ee58bb3bd7a50ca74bc6a558af57d9a97ea62ef"
+  },
+  {
+    "path": "src/Geoscape/MultipleTargetsState.h",
+    "bytes": 1761,
+    "sha256": "e3c2e8f26cc09430b9dc793bfa47f13ea7ee5ea623255ce8ef774898c60461e0"
+  },
+  {
+    "path": "src/Geoscape/NewPossibleManufactureState.cpp",
+    "bytes": 3639,
+    "sha256": "fff55037a31f1eb63db91c7af698d8824d767a81a21d1cbff0795601cd0a5355"
+  },
+  {
+    "path": "src/Geoscape/NewPossibleManufactureState.h",
+    "bytes": 1625,
+    "sha256": "40a4c7946f5b1215f63a5ba44d949d3eca8b0f256c34fc7b4d67899ce774c001"
+  },
+  {
+    "path": "src/Geoscape/NewPossibleResearchState.cpp",
+    "bytes": 4220,
+    "sha256": "8af418bc3afadb0ff946f678ce713dae75926fb95603fe772024e763fd0675bc"
+  },
+  {
+    "path": "src/Geoscape/NewPossibleResearchState.h",
+    "bytes": 1689,
+    "sha256": "2e372bbd29a895222c22ad9752ad7db93fef24dcd632a97d88a4de5d32660e6d"
+  },
+  {
+    "path": "src/Geoscape/ProductionCompleteState.cpp",
+    "bytes": 4241,
+    "sha256": "9b62d17f439a7edbb481b3813b9eb772cdca74ec5792eef8f6b667205d27575e"
+  },
+  {
+    "path": "src/Geoscape/ProductionCompleteState.h",
+    "bytes": 1692,
+    "sha256": "712081015a5a9fea5a1c30c0307b3f63b7bbf680a6540aa0d9a8472aee01aeb1"
+  },
+  {
+    "path": "src/Geoscape/PsiTrainingState.cpp",
+    "bytes": 3256,
+    "sha256": "47e6cf2f48ec6340a71f80c6a6a840664ace215685d5a74743652deb8d382b1d"
+  },
+  {
+    "path": "src/Geoscape/PsiTrainingState.h",
+    "bytes": 1428,
+    "sha256": "f2e5fa467e708e785a48d0f213f0c8b9891aa384736b21d3eec52a931e5a16de"
+  },
+  {
+    "path": "src/Geoscape/ResearchCompleteState.cpp",
+    "bytes": 3821,
+    "sha256": "b9338866a78572109847ebbdd86d76e3a3ebd3609d6c9acd96b31356b8d98818"
+  },
+  {
+    "path": "src/Geoscape/ResearchCompleteState.h",
+    "bytes": 1568,
+    "sha256": "652657105e0982ad6663252e11c28049de7a39c9367df49527e099775e6b85c1"
+  },
+  {
+    "path": "src/Geoscape/ResearchRequiredState.cpp",
+    "bytes": 2599,
+    "sha256": "80d634f4bbac8c87eae45e39d91902fb0264ec414b16d638cb4a33d6371f81d8"
+  },
+  {
+    "path": "src/Geoscape/ResearchRequiredState.h",
+    "bytes": 1273,
+    "sha256": "e298a47bda02b12853752e4389f7efdbf06b3917ed369f60a667b7c6b4df22cb"
+  },
+  {
+    "path": "src/Geoscape/SelectDestinationState.cpp",
+    "bytes": 10766,
+    "sha256": "aa6e4a67d139ebcc2e5f394db81bc06d3abdef7f5e5d50fe0cd0e4aa4ea67789"
+  },
+  {
+    "path": "src/Geoscape/SelectDestinationState.h",
+    "bytes": 3101,
+    "sha256": "12ee2e83bf70af30f261a535f640f746eb7473d2165f4d9565e8f987a532e1d2"
+  },
+  {
+    "path": "src/Geoscape/TargetInfoState.cpp",
+    "bytes": 4148,
+    "sha256": "301bbd1ab72a3f27eaa98f47f3659557f891b35c3e7f62cbca5bd9e3916d25e8"
+  },
+  {
+    "path": "src/Geoscape/TargetInfoState.h",
+    "bytes": 1645,
+    "sha256": "d11d85bef19cde341593997c67aaa03b02ce5bc5f1ed58206445d55573f671ae"
+  },
+  {
+    "path": "src/Geoscape/UfoDetectedState.cpp",
+    "bytes": 7123,
+    "sha256": "2e7e86c673686df711288329730e6d12196a860f63d1da54f39d9850db1139d8"
+  },
+  {
+    "path": "src/Geoscape/UfoDetectedState.h",
+    "bytes": 1679,
+    "sha256": "198b5d6d9f5e53eef11de8f11bb7674f74fddf38224a9cd450a7c515e716dc05"
+  },
+  {
+    "path": "src/Geoscape/UfoLostState.cpp",
+    "bytes": 2338,
+    "sha256": "e8b305de6578c0e93f4f3d5eaed5411df84f42a76a6572370dc382e21bc13e1d"
+  },
+  {
+    "path": "src/Geoscape/UfoLostState.h",
+    "bytes": 1316,
+    "sha256": "f65b471a87ca09f44a0c6586afd52facba13cfb058e672843196f8fffefa238a"
+  },
+  {
+    "path": "src/Interface/ArrowButton.cpp",
+    "bytes": 7714,
+    "sha256": "efbda945c1dde7ddaaf38c529d1a0c1a9f7e77388d467bcef50c44d20ca10056"
+  },
+  {
+    "path": "src/Interface/ArrowButton.h",
+    "bytes": 2105,
+    "sha256": "3127e5e0fd031993b5bac650288c03214405ceb2d6c1d7d69b488d9ced74870b"
+  },
+  {
+    "path": "src/Interface/Bar.cpp",
+    "bytes": 4432,
+    "sha256": "68ac12f276d7a5fce68f5dae4eaa97bc1b6b893a9108d166a9967fddd0d3c2e3"
+  },
+  {
+    "path": "src/Interface/Bar.h",
+    "bytes": 2311,
+    "sha256": "4a6e67e367805b8332a45785b946b5ba583f18c9aa012ca5ec3184b745020ac8"
+  },
+  {
+    "path": "src/Interface/BattlescapeButton.cpp",
+    "bytes": 5988,
+    "sha256": "2f592a517ffc6443e9821db6ca4693fd2194e8a6f95b7eefbbe67cf827016167"
+  },
+  {
+    "path": "src/Interface/BattlescapeButton.h",
+    "bytes": 2538,
+    "sha256": "30094e0fcb613a9d5f3f3f8f523b4b4735df5c5657de00a96d695b4fea6f24ba"
+  },
+  {
+    "path": "src/Interface/ComboBox.cpp",
+    "bytes": 11217,
+    "sha256": "05b43a5fb831905f3b6efcd8c53808818475c4f60a15b2c28b6329b9ffa51543"
+  },
+  {
+    "path": "src/Interface/ComboBox.h",
+    "bytes": 3783,
+    "sha256": "3efc1caa38d6e197e24510c29c70e2b9f7beeb098618ed0795122098ce2210fc"
+  },
+  {
+    "path": "src/Interface/Cursor.cpp",
+    "bytes": 2508,
+    "sha256": "54b6a93037f4edfdc1001b363222f806ee800413dd60c715c89b302f1cafd8c5"
+  },
+  {
+    "path": "src/Interface/Cursor.h",
+    "bytes": 1442,
+    "sha256": "bacdc272c844e4c07614dee75630c56dfeeb724f40d709be75c1ceedcb14ce74"
+  },
+  {
+    "path": "src/Interface/FpsCounter.cpp",
+    "bytes": 2909,
+    "sha256": "a0b556b467b8ff4e4b07a07ddd2ee7af7970e15d8cc74271247e72cc2a06a2cb"
+  },
+  {
+    "path": "src/Interface/FpsCounter.h",
+    "bytes": 1645,
+    "sha256": "fd73dc78fd48bca19d422e4df492fc9e10b5f8ef25db982635f700e09de8812e"
+  },
+  {
+    "path": "src/Interface/Frame.cpp",
+    "bytes": 3772,
+    "sha256": "99dd2b333a507f0331067bcb96d4d258de94f61025f2b64c4d459e3a528c5566"
+  },
+  {
+    "path": "src/Interface/Frame.h",
+    "bytes": 1644,
+    "sha256": "cddf8933a545b7e5d26d9e42b5bb29d88e0c296b29b0ae93783c160d1cc6344f"
+  },
+  {
+    "path": "src/Interface/ImageButton.cpp",
+    "bytes": 3248,
+    "sha256": "78b6ff90e57eb1ca2751adb6331e6a2c8f15a206a9914889ce140fc79e88e03a"
+  },
+  {
+    "path": "src/Interface/ImageButton.h",
+    "bytes": 1913,
+    "sha256": "97cda50c984e50d62062cfaf3e79a8ed4b8f0e75c4138d96206bcee47ff30065"
+  },
+  {
+    "path": "src/Interface/NumberText.cpp",
+    "bytes": 8137,
+    "sha256": "782565925376db90f41ba2185d2105386e06d8f21f712d4981f3ac93e3cd1ff1"
+  },
+  {
+    "path": "src/Interface/NumberText.h",
+    "bytes": 1809,
+    "sha256": "1890f968e81b4d0519b09817a7ce19719fac291ad7f0708d1b98d4f3da7612f6"
+  },
+  {
+    "path": "src/Interface/ScrollBar.cpp",
+    "bytes": 7792,
+    "sha256": "426e69173937c1e0c5afd70d936e71c10cb5e3bcf09b8dc9f544d2e09be94112"
+  },
+  {
+    "path": "src/Interface/ScrollBar.h",
+    "bytes": 2479,
+    "sha256": "642155795fec28ec9f84325e4e0ce626bc978dbc24ece70609bd7b8e1b95b079"
+  },
+  {
+    "path": "src/Interface/Slider.cpp",
+    "bytes": 7802,
+    "sha256": "f0c545061839c19387739018295c2f5c28a5fc938cad84109faacb436f9cd9eb"
+  },
+  {
+    "path": "src/Interface/Slider.h",
+    "bytes": 2638,
+    "sha256": "a67b41f50024aa6f0955590053baea6a84b044615d9bfb3b3e831d95a2ea1b63"
+  },
+  {
+    "path": "src/Interface/Text.cpp",
+    "bytes": 13749,
+    "sha256": "2fcd9309f04f53d3a7df8e92f9d2e43126e804991ace2a4f25e39a27ba3392ab"
+  },
+  {
+    "path": "src/Interface/Text.h",
+    "bytes": 3615,
+    "sha256": "7e3cf02718de2abe376298d6be6ac7ef5d6707f84c8839cd7d6be401977fff2c"
+  },
+  {
+    "path": "src/Interface/TextButton.cpp",
+    "bytes": 7626,
+    "sha256": "4249841e6e127d389eb706af81a95e3a74cf1c1216587c777d16c2f7697bd73b"
+  },
+  {
+    "path": "src/Interface/TextButton.h",
+    "bytes": 3004,
+    "sha256": "8d6523b4038310c050c45463a7eac2ef998a122e991454ca8491c1a1b3e204aa"
+  },
+  {
+    "path": "src/Interface/TextEdit.cpp",
+    "bytes": 13068,
+    "sha256": "80cfe000b723a4d8d620e64c115223bdc41d3d47ad8f7ce1dcb63e2c09340aaf"
+  },
+  {
+    "path": "src/Interface/TextEdit.h",
+    "bytes": 3773,
+    "sha256": "e3f92d8a6a8b1e4db715a637dafba8ce2bb772508839ab6155e0cd0fb96fea3c"
+  },
+  {
+    "path": "src/Interface/TextList.cpp",
+    "bytes": 31322,
+    "sha256": "81606a8888e47a6c0cfcf6fafccbdd9ef42fd168d470e85bbdc345983a92d418"
+  },
+  {
+    "path": "src/Interface/TextList.h",
+    "bytes": 7540,
+    "sha256": "edce370944efe17ede20af7e91a46ecfba65a102694b67e4362d65691e77b8f5"
+  },
+  {
+    "path": "src/Interface/ToggleTextButton.cpp",
+    "bytes": 2798,
+    "sha256": "e23652459430df1e0f80e913e37538e19cff9ea751fde6c7c56e2c9ad4ea9ebb"
+  },
+  {
+    "path": "src/Interface/ToggleTextButton.h",
+    "bytes": 1363,
+    "sha256": "8b44fcdabbe1661d4eee4874f6fe1921542667ccf84487275f4e82db326a8d24"
+  },
+  {
+    "path": "src/Interface/Window.cpp",
+    "bytes": 5747,
+    "sha256": "1ec615e8126ec1c2961e436a5ae5894697cfd51835d1f98ff1fa4e3756f226bd"
+  },
+  {
+    "path": "src/Interface/Window.h",
+    "bytes": 2305,
+    "sha256": "eb04b9937c23e530a5c2a30c6b58c47e9764e9ee9b115edaad2b4ff30ead45e0"
+  },
+  {
+    "path": "src/Makefile.simple",
+    "bytes": 2037,
+    "sha256": "a0dd1be96c3bfc8662b467bf7a6835d680726e453ebcb5f9e5a97fd38b64b1e3"
+  },
+  {
+    "path": "src/Menu/AbandonGameState.cpp",
+    "bytes": 3737,
+    "sha256": "459564464e0f279fcaff542a87085ca5ef149f5aa808448a3d7b7dd49b9ee815"
+  },
+  {
+    "path": "src/Menu/AbandonGameState.h",
+    "bytes": 1446,
+    "sha256": "0c4588de8766be9f0a6bba22e9f1c5e396e048be73e3ed0ba3da8387f9dd1560"
+  },
+  {
+    "path": "src/Menu/ConfirmLoadState.cpp",
+    "bytes": 3169,
+    "sha256": "7caf24b1ba6542868c4e293690d0121b43005289701221dd3f5f5e865e36678e"
+  },
+  {
+    "path": "src/Menu/ConfirmLoadState.h",
+    "bytes": 1500,
+    "sha256": "70bea33596a82ecb6821d9f338f32b5ce1136b2b5cb63d0d4161a853ee5dc01c"
+  },
+  {
+    "path": "src/Menu/CutsceneState.cpp",
+    "bytes": 3364,
+    "sha256": "e489079e66beabc5172b8e9e447f0e348c9b896aa9f4702c81b9062f5769c4e3"
+  },
+  {
+    "path": "src/Menu/CutsceneState.h",
+    "bytes": 1603,
+    "sha256": "0053b92b66a61685efe799a52c1cf004d32800280915ad1e3db4cb5cdf76b5d1"
+  },
+  {
+    "path": "src/Menu/DeleteGameState.cpp",
+    "bytes": 3706,
+    "sha256": "9d28786e0a2aa3b18fb5a182581caab119dc6a3cde9da3dfd9007123d90329bb"
+  },
+  {
+    "path": "src/Menu/DeleteGameState.h",
+    "bytes": 1481,
+    "sha256": "81cb34319fa87cdc5a58e6b0ff53253eab1940c968124a3ab23a5351a3f7576b"
+  },
+  {
+    "path": "src/Menu/ErrorMessageState.cpp",
+    "bytes": 3440,
+    "sha256": "c0f6eaf78b207811c1ff93080ab81a437b4138f3c1433fe7919972d46259a071"
+  },
+  {
+    "path": "src/Menu/ErrorMessageState.h",
+    "bytes": 1465,
+    "sha256": "8551f7dee2be543eac34669dc8ecaae7a5fca7bc46214de99fd878b6cc8d72c1"
+  },
+  {
+    "path": "src/Menu/ListGamesState.cpp",
+    "bytes": 8919,
+    "sha256": "a57f221b9ed918886c7e3e1ed74a8f2a5f36cae56517596953f7a71c50953e4f"
+  },
+  {
+    "path": "src/Menu/ListGamesState.h",
+    "bytes": 2439,
+    "sha256": "4645701af9188634685b6afa1bfd1cb387bff029f9444cf587e8efb69863f0eb"
+  },
+  {
+    "path": "src/Menu/ListLoadOriginalState.cpp",
+    "bytes": 6284,
+    "sha256": "71590ea1246fbf6ae02fbb51baf9128cae172cfa815869a0bc4274bf9003244a"
+  },
+  {
+    "path": "src/Menu/ListLoadOriginalState.h",
+    "bytes": 1929,
+    "sha256": "bc17805f40882106fd24b119f60e3ba64c50dbfef62bc7de1197d83638f3c230"
+  },
+  {
+    "path": "src/Menu/ListLoadState.cpp",
+    "bytes": 2850,
+    "sha256": "2d5a38b3eb121d7c25a940d5a955859bf6f7c060f86971924313bab34c4ec5b8"
+  },
+  {
+    "path": "src/Menu/ListLoadState.h",
+    "bytes": 1309,
+    "sha256": "39bf874493c03c347042811c70612829c5b46f5096dc22f6f1f00e29a2b19658"
+  },
+  {
+    "path": "src/Menu/ListSaveState.cpp",
+    "bytes": 5386,
+    "sha256": "2568d08f2e89c90f3bea55ccfaf8e5f1227081750fde921c462a2ef328b8d490"
+  },
+  {
+    "path": "src/Menu/ListSaveState.h",
+    "bytes": 1643,
+    "sha256": "4561a612f97c0757cd9c40c93dbe50b251adc89ddef54710b6610a4b9e707cb7"
+  },
+  {
+    "path": "src/Menu/LoadGameState.cpp",
+    "bytes": 6174,
+    "sha256": "91f9662e9aecdef141dcd4e9e7da0d1b2f714f4a2597830636e699f4f826f8d8"
+  },
+  {
+    "path": "src/Menu/LoadGameState.h",
+    "bytes": 1679,
+    "sha256": "da48835d6c22f5ffa4b1efc09c777b96fc7ac51fdda2de7439dce8205e481cdb"
+  },
+  {
+    "path": "src/Menu/MainMenuState.cpp",
+    "bytes": 4992,
+    "sha256": "dc95522ffe48094734e6ae858a21182a55d7ea5b025da782cd9e421af37c80c3"
+  },
+  {
+    "path": "src/Menu/MainMenuState.h",
+    "bytes": 2017,
+    "sha256": "ff60bfd1e9f096cb32f1f299bc0aca6661d82ba417040332ff8c2a7cd6fc2c09"
+  },
+  {
+    "path": "src/Menu/ModConfirmExtendedState.cpp",
+    "bytes": 3096,
+    "sha256": "e9af59f358ba8f5c78bbc3446f1b5ad637ed8337bae0b36ecf2315255772af0a"
+  },
+  {
+    "path": "src/Menu/ModConfirmExtendedState.h",
+    "bytes": 1526,
+    "sha256": "9c37c96036f8eb330514e3d0ec82afef43c81c1354bcaf83efb55f4769538b28"
+  },
+  {
+    "path": "src/Menu/ModListState.cpp",
+    "bytes": 14986,
+    "sha256": "46fdea9005bbbe03833691452e7da4f4abc63475c4e051da5ec538d6d0fb117c"
+  },
+  {
+    "path": "src/Menu/ModListState.h",
+    "bytes": 2692,
+    "sha256": "0f0a3919b50802bb7b71dbcd9a3f99bec52008bbe1405282c86065bffa731b29"
+  },
+  {
+    "path": "src/Menu/NewBattleState.cpp",
+    "bytes": 21183,
+    "sha256": "ff76c70ecda87fe87eef5a24086636730a9921601567f18d4a78b2475eb04a74"
+  },
+  {
+    "path": "src/Menu/NewBattleState.h",
+    "bytes": 2665,
+    "sha256": "4b5212669ac2afe7a1220a9715c0e8d94545866c9dff001fa3d341d1f9640017"
+  },
+  {
+    "path": "src/Menu/NewGameState.cpp",
+    "bytes": 4843,
+    "sha256": "7309c3012b9e7b91f176300d5ea1b40e36300fd12f58ce2a17aa778b9fecf12f"
+  },
+  {
+    "path": "src/Menu/NewGameState.h",
+    "bytes": 1571,
+    "sha256": "e88caf4f789b41c2ef5aabb0b94f9a9f8cb2a74512ab2f533036886944172549"
+  },
+  {
+    "path": "src/Menu/OptionsAdvancedState.cpp",
+    "bytes": 7350,
+    "sha256": "06da5d9fce9983624cd8cfcc167f58f388cfda5eea46efd6aa411de767bc9697"
+  },
+  {
+    "path": "src/Menu/OptionsAdvancedState.h",
+    "bytes": 1742,
+    "sha256": "85b89f8429c5bf82badf592d2d2fb31fe54c4206fd19b8b49cfd2db6f505d7d2"
+  },
+  {
+    "path": "src/Menu/OptionsAudioState.cpp",
+    "bytes": 10701,
+    "sha256": "94f38453b4042fc5f1ceb6ed9fdb1f7bc5ed12d7ffabd574fc9f860450f3bef8"
+  },
+  {
+    "path": "src/Menu/OptionsAudioState.h",
+    "bytes": 2440,
+    "sha256": "0c329cb1a0df09aeebb207a5184f286afe3d4258ca44cd2eee97a1c6868b05e6"
+  },
+  {
+    "path": "src/Menu/OptionsBaseState.cpp",
+    "bytes": 10072,
+    "sha256": "64ee26e96d1e9dc9e955f61081cbd69b70c70c6716f8bade77e60f3e72891e17"
+  },
+  {
+    "path": "src/Menu/OptionsBaseState.h",
+    "bytes": 2317,
+    "sha256": "c5e186bd99942dcc3c8e19938413471dbe293b01bec8fc373e341e3a7b188e4b"
+  },
+  {
+    "path": "src/Menu/OptionsBattlescapeState.cpp",
+    "bytes": 10517,
+    "sha256": "3dfdf89c47c81670f09041fec5866074ecf80fd05b5e49d89708e639dac1606b"
+  },
+  {
+    "path": "src/Menu/OptionsBattlescapeState.h",
+    "bytes": 2509,
+    "sha256": "af253e5cbe6e6048342fca7c4fafd037b4351bd61ba407697b3441836ede5de6"
+  },
+  {
+    "path": "src/Menu/OptionsConfirmState.cpp",
+    "bytes": 4251,
+    "sha256": "b7d19a6a2c86ce6f748ef2a8aa6d60a056aab3bb934fdbde571876fabbf1404f"
+  },
+  {
+    "path": "src/Menu/OptionsConfirmState.h",
+    "bytes": 1618,
+    "sha256": "86280a07e756ecca7432b6b3338da77ce7845743bac2023abbb300ad0c03cfe7"
+  },
+  {
+    "path": "src/Menu/OptionsControlsState.cpp",
+    "bytes": 7009,
+    "sha256": "b380c0cc09c0e3a48a80357bce96561712997b6ad07d969ae2a42f08d4ddf221"
+  },
+  {
+    "path": "src/Menu/OptionsControlsState.h",
+    "bytes": 1795,
+    "sha256": "5bc6a6c3b563534a7808cf791c70556fa5c57afe61f92223532cc5eb7392ba3a"
+  },
+  {
+    "path": "src/Menu/OptionsDefaultsState.cpp",
+    "bytes": 3224,
+    "sha256": "fa3b9244c36ebe981ac2c4a1c48526889d6be6d7742a5b0bab6e9dbf3465d8c6"
+  },
+  {
+    "path": "src/Menu/OptionsDefaultsState.h",
+    "bytes": 1510,
+    "sha256": "fbf4f1a6358bbae9a88232e497acefb7d850dbb22289ae9b2e5ac1cf04b95136"
+  },
+  {
+    "path": "src/Menu/OptionsFoldersState.cpp",
+    "bytes": 5815,
+    "sha256": "5943f9c5901a3c19b65f0f173063d64e105683310fe57a89ea83dfaa4e10f824"
+  },
+  {
+    "path": "src/Menu/OptionsFoldersState.h",
+    "bytes": 1394,
+    "sha256": "b998fc72367480d46336ea9db7d3d470edb30ab0b228d9413fc3c8bf52544d26"
+  },
+  {
+    "path": "src/Menu/OptionsGeoscapeState.cpp",
+    "bytes": 8598,
+    "sha256": "f4a876d70473556c8a09c30ee85c61ad720d1889ec33dfaa709604c51ac7b11b"
+  },
+  {
+    "path": "src/Menu/OptionsGeoscapeState.h",
+    "bytes": 2340,
+    "sha256": "2e9001187f42ed4a727d47efecb5f212c54980b74bc9206dd4fdadfbddfb96fe"
+  },
+  {
+    "path": "src/Menu/OptionsNoAudioState.cpp",
+    "bytes": 1592,
+    "sha256": "646750b924dc31e4ead6e36cb67d58fe71b746741523770ddf81be6a1d4b991a"
+  },
+  {
+    "path": "src/Menu/OptionsNoAudioState.h",
+    "bytes": 1149,
+    "sha256": "2c957688d0864d5fb48b90442c2fdd4fc2a4a3f81c8b478d635b641c98096f8f"
+  },
+  {
+    "path": "src/Menu/OptionsVideoState.cpp",
+    "bytes": 18407,
+    "sha256": "d505175af7c0620f75cbf0e01bd76172e87a3d87a582562e6b18e1b026a434c3"
+  },
+  {
+    "path": "src/Menu/OptionsVideoState.h",
+    "bytes": 3418,
+    "sha256": "bc513d88fda0c6918cbb9c7218e92cc6427a20473bfa72419de8db01210a3c08"
+  },
+  {
+    "path": "src/Menu/PauseState.cpp",
+    "bytes": 5186,
+    "sha256": "47049940a103c4c5e83f45757135fd3fbd369304eff0194d9f8aa175a84876d7"
+  },
+  {
+    "path": "src/Menu/PauseState.h",
+    "bytes": 1827,
+    "sha256": "25aec9da6d9980dd2ecae54fde27e9ba2fdc8a1adcc7835765900f1cd795464b"
+  },
+  {
+    "path": "src/Menu/SaveGameState.cpp",
+    "bytes": 5235,
+    "sha256": "2cbdce07726c6e1128b5f32a4e3d0661fdc0d56651726d2ce5d03e556ec6bd74"
+  },
+  {
+    "path": "src/Menu/SaveGameState.h",
+    "bytes": 1629,
+    "sha256": "36b7390623b9482abe08bde530de7e518aa03fb8331a95c3b2851e5d2c8b2488"
+  },
+  {
+    "path": "src/Menu/SetWindowedRootState.cpp",
+    "bytes": 4964,
+    "sha256": "1ce1892863449bb5712c941adc394d4bd1d2d1ed7d583029d3e63818fd31a39a"
+  },
+  {
+    "path": "src/Menu/SetWindowedRootState.h",
+    "bytes": 1747,
+    "sha256": "001bd03b12bb4dae0d7523fc49907318c3816df1590d8f32cf9d79e7ddd24324"
+  },
+  {
+    "path": "src/Menu/SlideshowState.cpp",
+    "bytes": 4363,
+    "sha256": "97b4a6c188d7f8ce4f83893adb617b5c74d4a0518d91d4f01b3ee1eb824dc45c"
+  },
+  {
+    "path": "src/Menu/SlideshowState.h",
+    "bytes": 1701,
+    "sha256": "8048e4b8dd997b7dd1acc0bd6e55904a288c021bfb32b707b906c72304d36300"
+  },
+  {
+    "path": "src/Menu/StartState.cpp",
+    "bytes": 7291,
+    "sha256": "1ba0d9045d8aff078f5b86a5f6a97a154ee277a0fbc6a881d464960a5b26be56"
+  },
+  {
+    "path": "src/Menu/StartState.h",
+    "bytes": 1781,
+    "sha256": "37f92f0529a2abfe7250ee74694a83e4fb3836c54f0cfe31f5de9fb2fadcdef9"
+  },
+  {
+    "path": "src/Menu/StatisticsState.cpp",
+    "bytes": 11811,
+    "sha256": "6f430e2be8647c1e6fa455279976229a117bc2b4ffecf86cff7070ce47653dd1"
+  },
+  {
+    "path": "src/Menu/StatisticsState.h",
+    "bytes": 1446,
+    "sha256": "f68d1d01b9287161ee7c95fb01dc1b64cc9887f47d62c7486f06c23b2a86f251"
+  },
+  {
+    "path": "src/Menu/TestState.cpp",
+    "bytes": 4762,
+    "sha256": "0dd737f517aff682090566a56fd89d77876aec3dcd5a39f8d2f2614588d4599d"
+  },
+  {
+    "path": "src/Menu/TestState.h",
+    "bytes": 1713,
+    "sha256": "8a7d03a10a80080748e264c12b878e78610512073f2eabb8464a58410cb693d9"
+  },
+  {
+    "path": "src/Menu/VideoState.cpp",
+    "bytes": 13692,
+    "sha256": "e4e3fb8dad7297dc0b0ff939050ff063448a5a292cd98b73f7542e9ee0ad8be7"
+  },
+  {
+    "path": "src/Menu/VideoState.h",
+    "bytes": 1236,
+    "sha256": "9ac9038c33c8f4757400e3c1a757a27f73163ef8f8f18923f8167d12517a46bf"
+  },
+  {
+    "path": "src/Mod/AlienDeployment.cpp",
+    "bytes": 14707,
+    "sha256": "4f8b9fc9449c09e82c8d57a6689350df94e5d972217fcad698628656ed4665b8"
+  },
+  {
+    "path": "src/Mod/AlienDeployment.h",
+    "bytes": 6324,
+    "sha256": "49a2f01785a5847d0a417946a3f66e88917418d0bdd6eed7ffa5efd45c56d856"
+  },
+  {
+    "path": "src/Mod/AlienRace.cpp",
+    "bytes": 1609,
+    "sha256": "739570fa763f14ceafe2dcc9c85537741c44ee5b12841815d6bcfa3518a0be71"
+  },
+  {
+    "path": "src/Mod/AlienRace.h",
+    "bytes": 1623,
+    "sha256": "ed6f1c47d959172aba66214c06433c5fad1580982495dc42f4f90df9a6520df9"
+  },
+  {
+    "path": "src/Mod/Armor.cpp",
+    "bytes": 10343,
+    "sha256": "bd3971515db9ec15580010f79da511262b55af128d4a98c7f5e9a738e5c08770"
+  },
+  {
+    "path": "src/Mod/Armor.h",
+    "bytes": 4440,
+    "sha256": "bb36036f71782bea8107b1033d74bb82834a20ef69c6f0da1ed1cd9517b144e0"
+  },
+  {
+    "path": "src/Mod/ArticleDefinition.cpp",
+    "bytes": 8896,
+    "sha256": "6e9627e132a950b697fded4a4a59b3500823d37895dda5b44ca25dc058733abe"
+  },
+  {
+    "path": "src/Mod/ArticleDefinition.h",
+    "bytes": 7110,
+    "sha256": "1cd17ca20d0cd59fab6d8a1562eebe9926dde456cf8f3e33940184012dbc185a"
+  },
+  {
+    "path": "src/Mod/City.cpp",
+    "bytes": 1504,
+    "sha256": "09211e79cc41a4b86228663c5d4ddc8accdd007b66f1a76f3dc03115834ea858"
+  },
+  {
+    "path": "src/Mod/City.h",
+    "bytes": 1359,
+    "sha256": "5e9ad124daa23ebde77894cef3517492aefd0193f6cf90f182cac23b43d9940d"
+  },
+  {
+    "path": "src/Mod/ExtraSounds.cpp",
+    "bytes": 3997,
+    "sha256": "7464411bc1d8e26b31df2a9cf5a30426b43dda9df30f5fdf0f611f8c8f1c9e18"
+  },
+  {
+    "path": "src/Mod/ExtraSounds.h",
+    "bytes": 1623,
+    "sha256": "c6d5dc3f61db07010ff42c34137729e8f53e7585a12d63656a4a0ff8e2a2db1d"
+  },
+  {
+    "path": "src/Mod/ExtraSprites.cpp",
+    "bytes": 7947,
+    "sha256": "82275fa02d3daf1395b1b263a868598383e404ad48dd755df83f6bdb71c85bab"
+  },
+  {
+    "path": "src/Mod/ExtraSprites.h",
+    "bytes": 2388,
+    "sha256": "26c0b23f76b4743be9e4158617675144694266ab439473b4fa6a13050006efdf"
+  },
+  {
+    "path": "src/Mod/ExtraStrings.cpp",
+    "bytes": 1830,
+    "sha256": "a22f50ad37ca896dc926e3a0b2ba22b43fd48e6bc54446a76c4b4175d4990346"
+  },
+  {
+    "path": "src/Mod/ExtraStrings.h",
+    "bytes": 1310,
+    "sha256": "107fffe82178d8efbcb438aec27b2b9699beda984d2999c4c9eae584f25f910a"
+  },
+  {
+    "path": "src/Mod/MCDPatch.cpp",
+    "bytes": 7159,
+    "sha256": "b9e48b9758116b3c5ae0c7a2da7d8be8a317d632aa5199928a43045b140e1bc9"
+  },
+  {
+    "path": "src/Mod/MCDPatch.h",
+    "bytes": 1500,
+    "sha256": "3ca3c657f2ca13e5867d1c9bef96825d6b0cd6cd03ff5a6230e74c890659a93e"
+  },
+  {
+    "path": "src/Mod/MapBlock.cpp",
+    "bytes": 3534,
+    "sha256": "4d1eb539ade9b148a25e69f954f26512ea4272034e792fadeba6456550712a38"
+  },
+  {
+    "path": "src/Mod/MapBlock.h",
+    "bytes": 2202,
+    "sha256": "7e7075a4a5adf20bda75ae00e7529e7591a9afd0fc2f81bbe869656d0cde52f6"
+  },
+  {
+    "path": "src/Mod/MapData.cpp",
+    "bytes": 12013,
+    "sha256": "2aa0ff1ac8a33bdd2938207c895ae03f6057e40632cf904d8caf8bfb9928cb66"
+  },
+  {
+    "path": "src/Mod/MapData.h",
+    "bytes": 6133,
+    "sha256": "9b24546b387be41e019883555beb7e9d2c5988757aa4eedf4789497e073ea2e2"
+  },
+  {
+    "path": "src/Mod/MapDataSet.cpp",
+    "bytes": 7973,
+    "sha256": "5ad833cca6510cd5b277eb1db55d4db018fe7ee7a24b244c3139b8bb71477cee"
+  },
+  {
+    "path": "src/Mod/MapDataSet.h",
+    "bytes": 2125,
+    "sha256": "e7166bc85211775424940ae456cf7decccd29e0d5aaee7368f42969556206dea"
+  },
+  {
+    "path": "src/Mod/MapScript.cpp",
+    "bytes": 9721,
+    "sha256": "bcfe216fbf18373ac362da9873cdb220c90eb48c8e0036c4b3ccd8c762021e6d"
+  },
+  {
+    "path": "src/Mod/MapScript.h",
+    "bytes": 3867,
+    "sha256": "5dff0b5288c0d63e78c27fd849509fe9714b71bbe0e5368055681f6bd6839ddb"
+  },
+  {
+    "path": "src/Mod/Mod.cpp",
+    "bytes": 116758,
+    "sha256": "8725fa3b80bdffddc4bfb9930c2a040428f957ff7db436a90168f450eaba11ac"
+  },
+  {
+    "path": "src/Mod/Mod.h",
+    "bytes": 20746,
+    "sha256": "c0a024c00187662b42fb6a504b39cf17d42b9414a18b4052d07ec8cd71e83b8f"
+  },
+  {
+    "path": "src/Mod/Polygon.cpp",
+    "bytes": 4473,
+    "sha256": "dc0b97e3cfa117e167b62b3a32dd08d113b3553bae150d4dfcfa2a6305ce9010"
+  },
+  {
+    "path": "src/Mod/Polygon.h",
+    "bytes": 2154,
+    "sha256": "bce9ae18a731e19802bd92579863e31cd9be0c53eca5b5eec2695ab01cb2f89d"
+  },
+  {
+    "path": "src/Mod/Polyline.cpp",
+    "bytes": 2581,
+    "sha256": "c9737bd5bd449ae8fba64c2ae71ec4567ad5f4eb039ae8f72e8913a4f89eb9ae"
+  },
+  {
+    "path": "src/Mod/Polyline.h",
+    "bytes": 1625,
+    "sha256": "c14dd6d2c2fe9fc90cd5a2df4ab7f6c829834ecd84908d6f41cacc431724cf3c"
+  },
+  {
+    "path": "src/Mod/RuleAlienMission.cpp",
+    "bytes": 5655,
+    "sha256": "98cf4fe1df8e7bc46ce547c42b37f8d444bcc508b8af9c29730693d79f14cd1e"
+  },
+  {
+    "path": "src/Mod/RuleAlienMission.h",
+    "bytes": 4095,
+    "sha256": "501396a616da5567597008dcf4646a5aceb9d784e11e718ac5df0afde1ccebd4"
+  },
+  {
+    "path": "src/Mod/RuleBaseFacility.cpp",
+    "bytes": 8789,
+    "sha256": "a34069031b2b49832ee4a43e0f57bc6a38ef66a94754b6b98e5c6b21fa66e539"
+  },
+  {
+    "path": "src/Mod/RuleBaseFacility.h",
+    "bytes": 3648,
+    "sha256": "ba1e83d9f83927f99fdabb4839dd3e0c9af8ec1fbc223b3b8b735e0b4cf88183"
+  },
+  {
+    "path": "src/Mod/RuleCommendations.cpp",
+    "bytes": 2322,
+    "sha256": "287716127898f79ac93ba65e21a2b5061d75521c1e03f3903b08bdc39bfe1a1f"
+  },
+  {
+    "path": "src/Mod/RuleCommendations.h",
+    "bytes": 1839,
+    "sha256": "4b832043fe90dd8e2e5732eea3a34b47d6d174f93fe9f240cd9e84b36e91d66c"
+  },
+  {
+    "path": "src/Mod/RuleConverter.cpp",
+    "bytes": 2347,
+    "sha256": "0e3c2f3bb2166c0d375654a72044f103ea4f1f9562b1c8d671d7353d4f86eda0"
+  },
+  {
+    "path": "src/Mod/RuleConverter.h",
+    "bytes": 3318,
+    "sha256": "31214d54610774455a3a57808263ef060d0e7252c975e18098cf3dfb9f5dcbe7"
+  },
+  {
+    "path": "src/Mod/RuleCountry.cpp",
+    "bytes": 3846,
+    "sha256": "97783819086692cfdf2001970e1fe5b81fa0d50df5c569e906eda644b4ac085a"
+  },
+  {
+    "path": "src/Mod/RuleCountry.h",
+    "bytes": 2105,
+    "sha256": "ee7b531ad1722b6f8b29cca4283ca1a39be8039d6e81a8af17d21f7f109eb883"
+  },
+  {
+    "path": "src/Mod/RuleCraft.cpp",
+    "bytes": 8890,
+    "sha256": "12a37728240000a6f2eeab873b8f4ba41ca7f59b846e682f78258c918a913eb2"
+  },
+  {
+    "path": "src/Mod/RuleCraft.h",
+    "bytes": 3817,
+    "sha256": "b6e8885791ba22dc6b0883fbf0849dad31138785e329767fda048f3a8f1be0c2"
+  },
+  {
+    "path": "src/Mod/RuleCraftWeapon.cpp",
+    "bytes": 5894,
+    "sha256": "4963adef4f7bf0dc3dea8eb755c28382efd6a0aa21b8b93d403e2f2a67c43301"
+  },
+  {
+    "path": "src/Mod/RuleCraftWeapon.h",
+    "bytes": 2834,
+    "sha256": "ec422472483870a18f1abc21fb3d8a886dbdf238c9ff27859dfab09f7eab09be"
+  },
+  {
+    "path": "src/Mod/RuleGlobe.cpp",
+    "bytes": 6409,
+    "sha256": "abd53b2f8b2df513af96b0959c682af1647c4a7ac3e08411ba18892ba8961425"
+  },
+  {
+    "path": "src/Mod/RuleGlobe.h",
+    "bytes": 1799,
+    "sha256": "3fd08527ff7322a7fad7288e5951ffcdf6e634f75a1f8d2294b91ffb534a7fac"
+  },
+  {
+    "path": "src/Mod/RuleInterface.cpp",
+    "bytes": 2759,
+    "sha256": "699e5f006126c44a323cf5df69368153d35f7b1562864902a5caee198050e170"
+  },
+  {
+    "path": "src/Mod/RuleInterface.h",
+    "bytes": 1606,
+    "sha256": "ca323afe16d5c9ab391a655794fefc8ca569886a495255949932e1c6933b4fb1"
+  },
+  {
+    "path": "src/Mod/RuleInventory.cpp",
+    "bytes": 5998,
+    "sha256": "e547905f1d17d1819ac9bf1fede2540339604757b130dddec3315d906d405fad"
+  },
+  {
+    "path": "src/Mod/RuleInventory.h",
+    "bytes": 2498,
+    "sha256": "8d8f705c2d635509cd3965f3bbc7ad07b9680982c409ffaf775626d63a44edae"
+  },
+  {
+    "path": "src/Mod/RuleItem.cpp",
+    "bytes": 22859,
+    "sha256": "8deeada6c42d45a28922d17618ad88c091bcd2b340410811d866ae84df78b13e"
+  },
+  {
+    "path": "src/Mod/RuleItem.h",
+    "bytes": 8925,
+    "sha256": "7df52b63455083a98bcc8dd6607495182eb648d01fc2b947cc37bd65f8dff881"
+  },
+  {
+    "path": "src/Mod/RuleManufacture.cpp",
+    "bytes": 4226,
+    "sha256": "c693a01df9d5382f48584d1f3a04b66c7e316b471fa52131af58468c8ceb6eb7"
+  },
+  {
+    "path": "src/Mod/RuleManufacture.h",
+    "bytes": 2372,
+    "sha256": "e9719e540538c72b3fd439514f1ac940f3422c0a775cf54f5a2509f326c0656a"
+  },
+  {
+    "path": "src/Mod/RuleMissionScript.cpp",
+    "bytes": 9734,
+    "sha256": "56738344a784ae4922bb62f3ce51e4a2ab78f40823543edddf0588a9d281a86b"
+  },
+  {
+    "path": "src/Mod/RuleMissionScript.h",
+    "bytes": 4145,
+    "sha256": "03af7145491d0c5b90ea41ab3cee5c3a14e6a6ac1182c77584462820e2a5e833"
+  },
+  {
+    "path": "src/Mod/RuleMusic.cpp",
+    "bytes": 2255,
+    "sha256": "eb268833fb6f338b2d84a525449c7e8f816d5e77b3db6d4f3abc54115d2e381f"
+  },
+  {
+    "path": "src/Mod/RuleMusic.h",
+    "bytes": 1127,
+    "sha256": "b3ddcbebdfb1e19df0fb858a2f1f28764e6e14f3e81733a66d5f7d8595509081"
+  },
+  {
+    "path": "src/Mod/RuleRegion.cpp",
+    "bytes": 5601,
+    "sha256": "c1a9806bea3fe16497ff0a8161e1cf92d00e1861bef43499d3765835ee1f6e91"
+  },
+  {
+    "path": "src/Mod/RuleRegion.h",
+    "bytes": 5055,
+    "sha256": "57905af6ce45c6730a7b34385b247d217b97ace023c77785117c96182b3c11bd"
+  },
+  {
+    "path": "src/Mod/RuleResearch.cpp",
+    "bytes": 4639,
+    "sha256": "1c9a93454d357727de926f5257566943d9ba05381e1f4aaeac5afb96ffef1e66"
+  },
+  {
+    "path": "src/Mod/RuleResearch.h",
+    "bytes": 3275,
+    "sha256": "3b21871d73ce6275bfcde24974a83885a61084866ae73a4b7e5bd82141251ac1"
+  },
+  {
+    "path": "src/Mod/RuleSoldier.cpp",
+    "bytes": 6481,
+    "sha256": "9aefa86d85895f8ea1e16a0f4b9eb4ab3c136c7bf470335ae8868a34d4215195"
+  },
+  {
+    "path": "src/Mod/RuleSoldier.h",
+    "bytes": 3123,
+    "sha256": "b2de037c12f1bd26847b1aef5614b566e3c4249565c65072cd15786da7a09a27"
+  },
+  {
+    "path": "src/Mod/RuleTerrain.cpp",
+    "bytes": 6515,
+    "sha256": "e8e19ed67ed039b83d08d4f5841cc24a70026f6765fd0f9839fbdbe6e17f0017"
+  },
+  {
+    "path": "src/Mod/RuleTerrain.h",
+    "bytes": 2628,
+    "sha256": "170021e6357d888e2388cecc4cd12273c451750ef6301df4addb6f44e06a5265"
+  },
+  {
+    "path": "src/Mod/RuleUfo.cpp",
+    "bytes": 6202,
+    "sha256": "1199bf07977dea64f433dbfe666333487d28ceeca4f819506e5a9778f20cd41b"
+  },
+  {
+    "path": "src/Mod/RuleUfo.h",
+    "bytes": 2738,
+    "sha256": "0a2e3a46139ae7d0796d7b4af7b41710efc987b60661b8d9e5108594271cdd34"
+  },
+  {
+    "path": "src/Mod/RuleVideo.cpp",
+    "bytes": 3076,
+    "sha256": "cc3a8bd4445cff07136bd6801674e66d5980851f50a853e69f950a000fec45f5"
+  },
+  {
+    "path": "src/Mod/RuleVideo.h",
+    "bytes": 2078,
+    "sha256": "633cab52b588f798029c273db9954edec828c978c25ae41b07b4b211e48ea503"
+  },
+  {
+    "path": "src/Mod/SoldierNamePool.cpp",
+    "bytes": 4394,
+    "sha256": "d07594c07f1ffb3f80b9b79d8fd4ff0f1b7a36a19c8c98667ac2ba00d626544d"
+  },
+  {
+    "path": "src/Mod/SoldierNamePool.h",
+    "bytes": 1723,
+    "sha256": "e7b402b7d91e441330ff5f3f063cf6e216b2f8ff99af2936572479c21b9e5699"
+  },
+  {
+    "path": "src/Mod/SoundDefinition.cpp",
+    "bytes": 1640,
+    "sha256": "5859b125e4bb6426426f521e722ded4921937b2d91784bc51e93a09df758bf38"
+  },
+  {
+    "path": "src/Mod/SoundDefinition.h",
+    "bytes": 1167,
+    "sha256": "d3aff8cc45c148b8603034d422e3174bede74978710f97bc0b81e7fd5d79d379"
+  },
+  {
+    "path": "src/Mod/StatString.cpp",
+    "bytes": 5368,
+    "sha256": "ed0cb68a1e98cd46f401c4947769f86a9eed479a1452408419be5a788602c221"
+  },
+  {
+    "path": "src/Mod/StatString.h",
+    "bytes": 5578,
+    "sha256": "791d85b4a700b77bdf9bbbd0d0244949ec5bfd609a962249a4b61a613ece942f"
+  },
+  {
+    "path": "src/Mod/StatStringCondition.cpp",
+    "bytes": 2292,
+    "sha256": "f18e9b7a383532115b487bbb5b0d5ced20b71e063918519603a09df439ae3039"
+  },
+  {
+    "path": "src/Mod/StatStringCondition.h",
+    "bytes": 1385,
+    "sha256": "2362894088b4b76a901dad0ed7a4c3e807d971a80b27d41dfb2c56e074cf00bb"
+  },
+  {
+    "path": "src/Mod/Texture.cpp",
+    "bytes": 3522,
+    "sha256": "b9a9bfebba60646af7f216759eb5086531b51966fc8dce247d51a1f89a52c4fd"
+  },
+  {
+    "path": "src/Mod/Texture.h",
+    "bytes": 2864,
+    "sha256": "6992a913651293c653f59a6c43786d2bb1d26202d3b2459d5758f1aea69d5907"
+  },
+  {
+    "path": "src/Mod/UfoTrajectory.cpp",
+    "bytes": 2240,
+    "sha256": "9bc7cd4e7918bfc85b6358372bc83df05e4fea9c12ccf9249948b4a83f075bd1"
+  },
+  {
+    "path": "src/Mod/UfoTrajectory.h",
+    "bytes": 2741,
+    "sha256": "7cc0bc7728d39437c6c02b8252367c8619d20dba16095e0a4171091b49de3bbb"
+  },
+  {
+    "path": "src/Mod/Unit.cpp",
+    "bytes": 6982,
+    "sha256": "b7ce43cb031a2422795503e15f79cec31d71b48d7c20f382f50317971030cd09"
+  },
+  {
+    "path": "src/Mod/Unit.h",
+    "bytes": 7965,
+    "sha256": "3316729f1398d840732e5f733049af32c88c87b13bc4c2ae83710358d970ba68"
+  },
+  {
+    "path": "src/OpenXcom.rc",
+    "bytes": 2863,
+    "sha256": "d038e5ca5ee8f6de15eb901e7b7d5a72bb51c89f52b465ac59e0f6a6aeddf767"
+  },
+  {
+    "path": "src/Savegame/AlienBase.cpp",
+    "bytes": 3303,
+    "sha256": "041f704a9d26d7b0824330b5c962603538453ac61616f23e43cbb5eaefc7bb10"
+  },
+  {
+    "path": "src/Savegame/AlienBase.h",
+    "bytes": 2035,
+    "sha256": "af6405cd599ef97e4228d286ade5fd5ef63dea9b26e9235bb058af3aa5459e33"
+  },
+  {
+    "path": "src/Savegame/AlienMission.cpp",
+    "bytes": 28412,
+    "sha256": "da2bcd9881e05d44d634015bd374109092520018dc07d89b2bf3d867498b194f"
+  },
+  {
+    "path": "src/Savegame/AlienMission.h",
+    "bytes": 4645,
+    "sha256": "9a25153a81af76357666c63ce75a32b4ea6dbe6ced29f1caf851f3bf890da26b"
+  },
+  {
+    "path": "src/Savegame/AlienStrategy.cpp",
+    "bytes": 7753,
+    "sha256": "b00fbc7d8909967c4d3693172873dba240ee634048b659f30bd006b69ca3d1fd"
+  },
+  {
+    "path": "src/Savegame/AlienStrategy.h",
+    "bytes": 2893,
+    "sha256": "21c90aebdbf911e905ea5fb600b10f2be751f406285d8bab7c87d917823ccb3e"
+  },
+  {
+    "path": "src/Savegame/Base.cpp",
+    "bytes": 50635,
+    "sha256": "e5b631556b6e688819de49b7d75feb2833251831907d3acd81dabed8fe4608b6"
+  },
+  {
+    "path": "src/Savegame/Base.h",
+    "bytes": 8069,
+    "sha256": "42cefa225389e26d04670251f284a9223c26e1be3221973af155d2d9ca6790d2"
+  },
+  {
+    "path": "src/Savegame/BaseFacility.cpp",
+    "bytes": 4579,
+    "sha256": "a9b874a8d6ce4c49245e3f12eaaa572b6de3508598db00f49e624657252c4fe6"
+  },
+  {
+    "path": "src/Savegame/BaseFacility.h",
+    "bytes": 2247,
+    "sha256": "52906761b79be81667022b167480c35395e737817081e0c7c1b8bed35121bb7f"
+  },
+  {
+    "path": "src/Savegame/BattleItem.cpp",
+    "bytes": 12628,
+    "sha256": "2e0ad2fbf4bccdccfbb5e321974409fdf55d91c11520f897b334884f6dac28e3"
+  },
+  {
+    "path": "src/Savegame/BattleItem.h",
+    "bytes": 4492,
+    "sha256": "efdc69d3bd141b4f3476816d308e9223e9d89d9479046b29edc07659c3f6bfc7"
+  },
+  {
+    "path": "src/Savegame/BattleUnit.cpp",
+    "bytes": 77937,
+    "sha256": "accd03fee8c3eba5b987fe61c41e686e5fd0e5738f3bb83bcaf2c8a6f7366593"
+  },
+  {
+    "path": "src/Savegame/BattleUnit.h",
+    "bytes": 18806,
+    "sha256": "8cbc107e684c39e04d89156982a70394d970d6ca88689602621d2cb63250c0af"
+  },
+  {
+    "path": "src/Savegame/BattleUnitStatistics.h",
+    "bytes": 14593,
+    "sha256": "a001a0b6efdc5ff437118e4882e6d79443c21483144ef234e789de55454bb910"
+  },
+  {
+    "path": "src/Savegame/Country.cpp",
+    "bytes": 5886,
+    "sha256": "9e988562fef2e4c98771c4610b6e5938020882f22cfe0061a69dac05faafe9e6"
+  },
+  {
+    "path": "src/Savegame/Country.h",
+    "bytes": 2412,
+    "sha256": "5d02cd1782e74afcbfe136a751903f9d10e01213fb2e1b39b7882c58576b5e69"
+  },
+  {
+    "path": "src/Savegame/Craft.cpp",
+    "bytes": 24273,
+    "sha256": "1b92fc0d06e70d65a4fad6e6dbeb9e35d9808e2617453a6ce9aa966837c498b4"
+  },
+  {
+    "path": "src/Savegame/Craft.h",
+    "bytes": 6083,
+    "sha256": "090ad7ea3dbe41e2dd121b3449be4284e12ff22bb4bd24fc2ee73c8acad5984b"
+  },
+  {
+    "path": "src/Savegame/CraftWeapon.cpp",
+    "bytes": 4399,
+    "sha256": "9ba93d154cb14d32d178d827282477de90e1c271fea05c553595e613cb52154b"
+  },
+  {
+    "path": "src/Savegame/CraftWeapon.h",
+    "bytes": 2056,
+    "sha256": "0458c8e74207626d55b0efd8b4b5513e23ca8e7627ea6dcd9ae5961c5cae7e09"
+  },
+  {
+    "path": "src/Savegame/CraftWeaponProjectile.cpp",
+    "bytes": 5473,
+    "sha256": "a9772be0db31fb99787330b5aeced4cb71761efdee17b3dd0abf7f2c6900d49c"
+  },
+  {
+    "path": "src/Savegame/CraftWeaponProjectile.h",
+    "bytes": 3461,
+    "sha256": "422afbb6cff3b79b5120fda5bc4b3d819957f5e0c98de00334ceb3f51f9694f6"
+  },
+  {
+    "path": "src/Savegame/EquipmentLayoutItem.cpp",
+    "bytes": 3714,
+    "sha256": "16a3fa43fc119674bdaa28db0c0f7ef191ae56aa3cadadf5af9d682ec7b626c1"
+  },
+  {
+    "path": "src/Savegame/EquipmentLayoutItem.h",
+    "bytes": 2088,
+    "sha256": "102c984595adfc6a594c1e1e0d110f26dbdb071d91c275d1693b0bc669411fed"
+  },
+  {
+    "path": "src/Savegame/GameTime.cpp",
+    "bytes": 5820,
+    "sha256": "ef4bc0f123519d93377e6803dc82382c6348d94b320551fb7da0a88f977b0cab"
+  },
+  {
+    "path": "src/Savegame/GameTime.h",
+    "bytes": 2385,
+    "sha256": "9f0de6b631c44d87f4ba2c5307d380d4e10b5d9bd560824d883837adae5c82bb"
+  },
+  {
+    "path": "src/Savegame/ItemContainer.cpp",
+    "bytes": 3256,
+    "sha256": "629f8722d1f5b44a58f04ac0588c1f18034cc612d6c630f2427985e7a279ced5"
+  },
+  {
+    "path": "src/Savegame/ItemContainer.h",
+    "bytes": 1909,
+    "sha256": "8193160e9e699a4db39d4e0cd47f00608025542a6eba7ffc3dabc0170e9dc86c"
+  },
+  {
+    "path": "src/Savegame/MissionSite.cpp",
+    "bytes": 5438,
+    "sha256": "f60a87bc9e61c8d89e45b8d96c6b46be5b3722b065679d8b2bbde4461d272db0"
+  },
+  {
+    "path": "src/Savegame/MissionSite.h",
+    "bytes": 2868,
+    "sha256": "421f459a41a03c2d1feb7cbf533ef3a50ee9ad07ade7a942eddb0cb8bfdb573f"
+  },
+  {
+    "path": "src/Savegame/MissionStatistics.h",
+    "bytes": 4469,
+    "sha256": "0ecc4eb8536a8bc22d28f984b9bb1611ed3c67ebb655f14053439517bdeb973d"
+  },
+  {
+    "path": "src/Savegame/MovingTarget.cpp",
+    "bytes": 9033,
+    "sha256": "dc4029ccb962afe579a34e306512031f6b7bbef2dd295580b791fe42a6124c27"
+  },
+  {
+    "path": "src/Savegame/MovingTarget.h",
+    "bytes": 2500,
+    "sha256": "47e48f7132fb9698aecc0bc466bebcc10e6c9fe4cffadc21c9212060297857b2"
+  },
+  {
+    "path": "src/Savegame/Node.cpp",
+    "bytes": 4265,
+    "sha256": "d8c750d1b8ec6883c3229aa94f61fe178b926e93d66d319fb4c278ee3db589fd"
+  },
+  {
+    "path": "src/Savegame/Node.h",
+    "bytes": 2981,
+    "sha256": "9885b884820554971a74433c9e3becce21848b28670290572e55e542b9323157"
+  },
+  {
+    "path": "src/Savegame/Production.cpp",
+    "bytes": 6527,
+    "sha256": "5e38f8a24e803d79f94000df7b8de9e03f77c63cb954348e2ca2194f92921ab5"
+  },
+  {
+    "path": "src/Savegame/Production.h",
+    "bytes": 1985,
+    "sha256": "6530fa417fd65d17c8a155940e2da7065ee170e47f6bd0b7f4fc4dc7ecd18304"
+  },
+  {
+    "path": "src/Savegame/Region.cpp",
+    "bytes": 2782,
+    "sha256": "06ad65737d125cf3a71426eed28da5977b384a56a38d28cbd49972be90a58ef4"
+  },
+  {
+    "path": "src/Savegame/Region.h",
+    "bytes": 1781,
+    "sha256": "466f7ead07aac695969063e9beb4f7a56cdcf4e60b41d1283b7e7fa323cc3236"
+  },
+  {
+    "path": "src/Savegame/ResearchProject.cpp",
+    "bytes": 3933,
+    "sha256": "fcefe9ab720c66b7bb85c207e3274db62f3ac2d976789aaf2b1b69f7c97adfdb"
+  },
+  {
+    "path": "src/Savegame/ResearchProject.h",
+    "bytes": 2066,
+    "sha256": "8f494c566e2adf6fbf571e0a06dde76ac720e41341d0e1047d076f6e58c78b93"
+  },
+  {
+    "path": "src/Savegame/SaveConverter.cpp",
+    "bytes": 40763,
+    "sha256": "120cf1521d313f45e0bbf708a70348a87c2908948d25ef4566e735465a2edc15"
+  },
+  {
+    "path": "src/Savegame/SaveConverter.h",
+    "bytes": 3231,
+    "sha256": "972f450b70786f9f49fd315f0a1cee9f92382defb13516de0614f5d4506f4fb3"
+  },
+  {
+    "path": "src/Savegame/SavedBattleGame.cpp",
+    "bytes": 64513,
+    "sha256": "85aa9e107fff3122e707046450e8ab388ce815c3fd72905c4e233f8e7ccb58d3"
+  },
+  {
+    "path": "src/Savegame/SavedBattleGame.h",
+    "bytes": 14661,
+    "sha256": "218f81dd85f029aefc12763a262f141dc002bfa328c4d17a759a5b2f664bd205"
+  },
+  {
+    "path": "src/Savegame/SavedGame.cpp",
+    "bytes": 59592,
+    "sha256": "ba2788e9bd50bc56e2c143621d479ac466124780409705f0811111299402b9c7"
+  },
+  {
+    "path": "src/Savegame/SavedGame.h",
+    "bytes": 14231,
+    "sha256": "ca51a4ec80be57e26ee8740afa4a3fa0c7d03718be4c420581eb1dd913e2c220"
+  },
+  {
+    "path": "src/Savegame/SerializationHelper.cpp",
+    "bytes": 2549,
+    "sha256": "92b068a4d24104d7240e5392d6faf55aa14a5f76b6fe844064e9b9500164a088"
+  },
+  {
+    "path": "src/Savegame/SerializationHelper.h",
+    "bytes": 990,
+    "sha256": "b64104680b78cb32d3dd10f8cb258e8ef0a996da99b27888968617f65f2c0cb1"
+  },
+  {
+    "path": "src/Savegame/Soldier.cpp",
+    "bytes": 16451,
+    "sha256": "d57cddd38c3daf21f96c591d7ca645af5128c3254a126617255aef976db90469"
+  },
+  {
+    "path": "src/Savegame/Soldier.h",
+    "bytes": 4903,
+    "sha256": "8e4ec6cd254aaa90206a2ec2bb7b015854470f555c89e26fa441547e846fb3b0"
+  },
+  {
+    "path": "src/Savegame/SoldierDeath.cpp",
+    "bytes": 1904,
+    "sha256": "3443b6168d851e9cc1dea916246f25408e7ef03d7e2b0f784c2d0846f7253d2a"
+  },
+  {
+    "path": "src/Savegame/SoldierDeath.h",
+    "bytes": 1454,
+    "sha256": "c3efe877a6840377f1df2a89ea8b901822bae07e1fbc8e7389ef65946f203f39"
+  },
+  {
+    "path": "src/Savegame/SoldierDiary.cpp",
+    "bytes": 48045,
+    "sha256": "f59f8670958c1a238cc87b6225a56c42439ff97352f6ef8744cf3aaa1d8c9037"
+  },
+  {
+    "path": "src/Savegame/SoldierDiary.h",
+    "bytes": 7298,
+    "sha256": "8f1fa5b4620b18946bd5a610d889a7f48e4544c95525db067b8d20395cb1e568"
+  },
+  {
+    "path": "src/Savegame/Target.cpp",
+    "bytes": 5706,
+    "sha256": "112fadbfcb5e4bcea74b159049c321c4855736a672bacfaf1dd4f4715f64bba8"
+  },
+  {
+    "path": "src/Savegame/Target.h",
+    "bytes": 2935,
+    "sha256": "cca11b2e0f510c4ff9d047b82a05b66a300e9ff67c0398be721a0fdc3859d2fb"
+  },
+  {
+    "path": "src/Savegame/Tile.cpp",
+    "bytes": 25247,
+    "sha256": "7b84de956c3cfe9149d48925dfe9598a4c2433577c2372313d36e89def295636"
+  },
+  {
+    "path": "src/Savegame/Tile.h",
+    "bytes": 8063,
+    "sha256": "05ca20ed6a225fe40284bf75ab6aa4ffc10e4a1698645cf5a58644368621a379"
+  },
+  {
+    "path": "src/Savegame/Transfer.cpp",
+    "bytes": 6994,
+    "sha256": "06ca86e008d0a7e2015970d9b74bae5a2cb7e0953d13e7e6c91d5c540379ca08"
+  },
+  {
+    "path": "src/Savegame/Transfer.h",
+    "bytes": 2720,
+    "sha256": "fd2102b5d1520aee2f03cdeb5cc9f2d2734084c13b3f2438d3e28fd1038039a6"
+  },
+  {
+    "path": "src/Savegame/Ufo.cpp",
+    "bytes": 18021,
+    "sha256": "69d58a340b5142d0c6b1bb225a101db93584a14eafffb1aedf00fa26ff978f08"
+  },
+  {
+    "path": "src/Savegame/Ufo.h",
+    "bytes": 5853,
+    "sha256": "51fe3d50dd84ec5b7e5087f56c4c17d26a7895d40b0b8898e291721bf30da31a"
+  },
+  {
+    "path": "src/Savegame/Vehicle.cpp",
+    "bytes": 2231,
+    "sha256": "76b4bf94bc6dc7edc7dd2ce30d44cb40421e1ce3ce8679006a0646f872d43f14"
+  },
+  {
+    "path": "src/Savegame/Vehicle.h",
+    "bytes": 1552,
+    "sha256": "e5c303bf36afb5a9e846e92dd6f658c904078232b1690b7ee728c2e59cc8ba50"
+  },
+  {
+    "path": "src/Savegame/Waypoint.cpp",
+    "bytes": 1272,
+    "sha256": "bd60d7e00b5a3a332ad4dda6bc767aa4705bb5b94c8f3c70a86cbb74311769b5"
+  },
+  {
+    "path": "src/Savegame/Waypoint.h",
+    "bytes": 1175,
+    "sha256": "9a5e0700c55a761117a4049d767942063c7a99cd199a82fbeacb52c3bfa94e77"
+  },
+  {
+    "path": "src/Savegame/WeightedOptions.cpp",
+    "bytes": 3409,
+    "sha256": "e4717bd830253cf5da9847695e9a3524d9f87e597e6a2dcc1e2e517a34cd942b"
+  },
+  {
+    "path": "src/Savegame/WeightedOptions.h",
+    "bytes": 1803,
+    "sha256": "c0909cffb7054308e170ddb1606e244b6f29f6ffb635689434b54d6c318fd244"
+  },
+  {
+    "path": "src/Ufopaedia/ArticleState.cpp",
+    "bytes": 3682,
+    "sha256": "6ffae7bf6fe1d6e5f4727c9445143e8fe53d394de3ebd037389f076e2de650c4"
+  },
+  {
+    "path": "src/Ufopaedia/ArticleState.h",
+    "bytes": 1955,
+    "sha256": "54bee881b1364449001272ec676d47196598040bbdd9dbf0d4e4e034e491bbdd"
+  },
+  {
+    "path": "src/Ufopaedia/ArticleStateArmor.cpp",
+    "bytes": 4877,
+    "sha256": "5ae9a5257890e269bb1b0a03361375e40dd6ff16b12e0daa9ef9efbc4c4b9747"
+  },
+  {
+    "path": "src/Ufopaedia/ArticleStateArmor.h",
+    "bytes": 1453,
+    "sha256": "2eda46a33719488083edd9ff4c7080151d70d1dd62e19f3439f2cb121dd8b898"
+  },
+  {
+    "path": "src/Ufopaedia/ArticleStateBaseFacility.cpp",
+    "bytes": 4579,
+    "sha256": "3e8cf62ea6a7251d989a91f64e58b8bfb92069b6c79ee79d1132f13789b1716f"
+  },
+  {
+    "path": "src/Ufopaedia/ArticleStateBaseFacility.h",
+    "bytes": 1366,
+    "sha256": "8104ab2965824ce968716a4f9df49885eab9bd38cb5d61086a9bd9ad2986c65e"
+  },
+  {
+    "path": "src/Ufopaedia/ArticleStateCraft.cpp",
+    "bytes": 3125,
+    "sha256": "2f7ca3a0d06afb6ae3a20ce745f9f4271e819363cdada211b86f72318b5e9807"
+  },
+  {
+    "path": "src/Ufopaedia/ArticleStateCraft.h",
+    "bytes": 1314,
+    "sha256": "35475cde2e3096cdb5f9c628afff3271d423ad0d755ea66b7c123e23a3fe5f0e"
+  },
+  {
+    "path": "src/Ufopaedia/ArticleStateCraftWeapon.cpp",
+    "bytes": 3344,
+    "sha256": "ebe11ff18f19b78e95fcd3dfe1b8ffbeebdb6b74c4d5dcf65291e5f3807d2f07"
+  },
+  {
+    "path": "src/Ufopaedia/ArticleStateCraftWeapon.h",
+    "bytes": 1253,
+    "sha256": "74a7915ae9e7571971bf811cd2e409d71902cb4d2c8a09f8ed7232a45acafa42"
+  },
+  {
+    "path": "src/Ufopaedia/ArticleStateItem.cpp",
+    "bytes": 7866,
+    "sha256": "5dbd012ec7c2d51c6eb29b9d08d99ff86177b90ff22f9526e9713df57071b479"
+  },
+  {
+    "path": "src/Ufopaedia/ArticleStateItem.h",
+    "bytes": 1506,
+    "sha256": "ebea4b39e7339d3d973a3d734a0608e2a21cad32fdb91d9dde00fb3bb26fe524"
+  },
+  {
+    "path": "src/Ufopaedia/ArticleStateTFTD.cpp",
+    "bytes": 2751,
+    "sha256": "51c5aa580354f9dec0c6adddb865e46bd67219cdf40bd56499f6d02f315c4400"
+  },
+  {
+    "path": "src/Ufopaedia/ArticleStateTFTD.h",
+    "bytes": 1176,
+    "sha256": "6639685755076dde1ec6da3f4be3d447727198609c5a6f75bf0ae9af2df38578"
+  },
+  {
+    "path": "src/Ufopaedia/ArticleStateTFTDArmor.cpp",
+    "bytes": 3682,
+    "sha256": "261ef7292c218b7345199b43db275ab076335ac4dfb069ebbb0abf243e191458"
+  },
+  {
+    "path": "src/Ufopaedia/ArticleStateTFTDArmor.h",
+    "bytes": 1227,
+    "sha256": "b4e38423f5ce46606964674cb07f4ca7b47f1c14306632300e013c4ac1386319"
+  },
+  {
+    "path": "src/Ufopaedia/ArticleStateTFTDCraft.cpp",
+    "bytes": 2169,
+    "sha256": "aae1be4eaec08b9fad27e05c72f1ee907a34de9e8ba8204c6c503bda48ed1313"
+  },
+  {
+    "path": "src/Ufopaedia/ArticleStateTFTDCraft.h",
+    "bytes": 1065,
+    "sha256": "b0f2285caacfe8f6ee6add8da3f47c7ce771f1ea02049c9c11c87bfc68543359"
+  },
+  {
+    "path": "src/Ufopaedia/ArticleStateTFTDCraftWeapon.cpp",
+    "bytes": 2384,
+    "sha256": "237d3510974718cb196c057f72c758b90b73229aaa5e0e29f8a06f191e82653a"
+  },
+  {
+    "path": "src/Ufopaedia/ArticleStateTFTDCraftWeapon.h",
+    "bytes": 1090,
+    "sha256": "a67bc2342d945205df1349fb7902e072daaae61636f5a39dcfb7f0313a57d90c"
+  },
+  {
+    "path": "src/Ufopaedia/ArticleStateTFTDFacility.cpp",
+    "bytes": 2883,
+    "sha256": "eb243f88d54d9d7d35173cd1715236da9cf5b80a96163e282316258e370e1d28"
+  },
+  {
+    "path": "src/Ufopaedia/ArticleStateTFTDFacility.h",
+    "bytes": 1081,
+    "sha256": "97709f7b95e268818114c10a7a54cb796e0a9b6ea40e7476d9b12e77f4564818"
+  },
+  {
+    "path": "src/Ufopaedia/ArticleStateTFTDItem.cpp",
+    "bytes": 5622,
+    "sha256": "2bf0f12820699ac69937d3014e3bcc95f398077a09305b7bf15b3f314bf2bcba"
+  },
+  {
+    "path": "src/Ufopaedia/ArticleStateTFTDItem.h",
+    "bytes": 1204,
+    "sha256": "a2f0cdd201f6dc136eaf527fb09dada51871a2157f5fd06d80ab459415cfa9ae"
+  },
+  {
+    "path": "src/Ufopaedia/ArticleStateTFTDUso.cpp",
+    "bytes": 2133,
+    "sha256": "2cd0e0f4960be1a6fdd3818450d59439caef2c44e5c4f5ecf947d3c605421482"
+  },
+  {
+    "path": "src/Ufopaedia/ArticleStateTFTDUso.h",
+    "bytes": 1066,
+    "sha256": "bae976f0cd4b84f395d9d8fb4c0bfd693ec298a258255cefa661dc51fd9b80b5"
+  },
+  {
+    "path": "src/Ufopaedia/ArticleStateTFTDVehicle.cpp",
+    "bytes": 3973,
+    "sha256": "98940ac619ac54b77b1ee26e5ce2b4a4586593242d2e5f17d8aea1ed3c2c3ce4"
+  },
+  {
+    "path": "src/Ufopaedia/ArticleStateTFTDVehicle.h",
+    "bytes": 1092,
+    "sha256": "69714b30784ded48f33b756dedb31c6c391fa3f77e306811be2b23df048175ed"
+  },
+  {
+    "path": "src/Ufopaedia/ArticleStateText.cpp",
+    "bytes": 2000,
+    "sha256": "4f069fde00cc284b4b97cfd24ea30bc98f3bfe41583cf29f594de0e68920f241"
+  },
+  {
+    "path": "src/Ufopaedia/ArticleStateText.h",
+    "bytes": 1150,
+    "sha256": "7ba5d2929fc86f1d8b0b62a5298686d3ecda3220c6d9b750c3e3adf49aafe26d"
+  },
+  {
+    "path": "src/Ufopaedia/ArticleStateTextImage.cpp",
+    "bytes": 2177,
+    "sha256": "236cb85b3237df2fcff5e9ce66f948393a6d396c63cdf7f1f2bcf43e6220236f"
+  },
+  {
+    "path": "src/Ufopaedia/ArticleStateTextImage.h",
+    "bytes": 1220,
+    "sha256": "73062876a8c25a3d6b0eaf47e74b63a359c58d722bb2f3860daef33b743bc341"
+  },
+  {
+    "path": "src/Ufopaedia/ArticleStateUfo.cpp",
+    "bytes": 3852,
+    "sha256": "de5b4111a1780679e94df6e4560189e0b893cfad931bf0ba52af8b89849d3286"
+  },
+  {
+    "path": "src/Ufopaedia/ArticleStateUfo.h",
+    "bytes": 1298,
+    "sha256": "88e67fd0c1e011e8c57971cdb38760e8f67215c752cc9fabfdd11d6b47d2f87e"
+  },
+  {
+    "path": "src/Ufopaedia/ArticleStateVehicle.cpp",
+    "bytes": 4346,
+    "sha256": "28bd367b31f24324142551001906180dd8fc279ba46f4eeb1892ec562f3f29c0"
+  },
+  {
+    "path": "src/Ufopaedia/ArticleStateVehicle.h",
+    "bytes": 1218,
+    "sha256": "fc14bceeea38b62ba492c19aa5b3275201f6fd438c4ff031972a559009962028"
+  },
+  {
+    "path": "src/Ufopaedia/Ufopaedia.cpp",
+    "bytes": 9138,
+    "sha256": "5cc5bbd7175587d3f8f57cb1c577d4fd6c614b6562626a1ca91b6113a1dccef9"
+  },
+  {
+    "path": "src/Ufopaedia/Ufopaedia.h",
+    "bytes": 2913,
+    "sha256": "e5428c977180a0a0f6a53548f50f0660ce3e349d329e06a1ec786dda4b34f6df"
+  },
+  {
+    "path": "src/Ufopaedia/UfopaediaSelectState.cpp",
+    "bytes": 3351,
+    "sha256": "b7a331dd5c81118d9fa9c7ed3ddcbbbe541841c77cce10bc7c1bdd822ccdd29b"
+  },
+  {
+    "path": "src/Ufopaedia/UfopaediaSelectState.h",
+    "bytes": 1641,
+    "sha256": "60919bb3f48fb4aed5c4630a273e406ed601730da57c0ce65809c8af2cbbe428"
+  },
+  {
+    "path": "src/Ufopaedia/UfopaediaStartState.cpp",
+    "bytes": 6219,
+    "sha256": "7918724dfd2dfbb25fd6229326be08fc51b65191ec27b77eed449f90bbdcd190"
+  },
+  {
+    "path": "src/Ufopaedia/UfopaediaStartState.h",
+    "bytes": 2039,
+    "sha256": "6b6e87cee9fcb6659c3f9449f31c0b990298f2d0c34de995c3a46d6d20c43683"
+  },
+  {
+    "path": "src/apple/SDLMain.h",
+    "bytes": 388,
+    "sha256": "ddbb21c6fb4406a06d754e5c522e5f2c1c7096f4b96c9a05ed06258ec6d4c79c"
+  },
+  {
+    "path": "src/apple/SDLMain.m",
+    "bytes": 11565,
+    "sha256": "44ce4672c3cf50c62bd992f1d8c46f9f6ad8f22d60e4efbad848d83403db31d4"
+  },
+  {
+    "path": "src/dirent.h",
+    "bytes": 23270,
+    "sha256": "c8cf219587b7304b3f0cf868531edff4aa413766ed5262f24947f6fdae09cc6b"
+  },
+  {
+    "path": "src/fmath.h",
+    "bytes": 2171,
+    "sha256": "268d18c7903d6a2a9db4e20f4dd59ffe6b0959f25e3204177d9cac846636cf32"
+  },
+  {
+    "path": "src/git_version.h.in",
+    "bytes": 897,
+    "sha256": "e54cad59601a81d3672689aa714f6537ef147010c0b53156440bfaa15f1fcfae"
+  },
+  {
+    "path": "src/lodepng.cpp",
+    "bytes": 227164,
+    "sha256": "9a12897f8c5a58ef61eec353b0f8e17a06c884575bfae2a698414abbd309649c"
+  },
+  {
+    "path": "src/lodepng.h",
+    "bytes": 84628,
+    "sha256": "5da1c8ccec6ce8581e7192f0f1b50426b861f4ed694c3c5bb27b1d3f79f3204d"
+  },
+  {
+    "path": "src/main.cpp",
+    "bytes": 3934,
+    "sha256": "5e63f80272557913097bca06925a8b45d02fd36561cb91beca7531d44adc9cba"
+  },
+  {
+    "path": "src/resource.h",
+    "bytes": 451,
+    "sha256": "bf94a61dc01a883774ca02a85f19568b9df53460baf7a781d7f987fe2127c5ec"
+  },
+  {
+    "path": "src/version.h",
+    "bytes": 1044,
+    "sha256": "76063aadab02821c8a4ec98e6d9cf49457c65e9449a65220b641543128b3812a"
+  }
+]

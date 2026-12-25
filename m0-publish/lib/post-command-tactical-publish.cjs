@@ -3,7 +3,7 @@
 const YAML = require('yaml');
 const {
   loadAndValidateSnapshotFromText,
-  buildRelayPayload,
+  buildObservedRelayPayload,
 } = require('./tactical-publish.cjs');
 const { readSnapshotByteBuffer, sha256HexLower } = require('./briefing-snapshot.cjs');
 const { isTerminalStatus } = require('./tactical-command.cjs');
@@ -57,6 +57,18 @@ async function tryPublishPostCommandTacticalState(input) {
   }
   if (!POST_COMMAND_PUBLISH_STATUSES.has(result.status)) {
     return { action: 'skip', reason: 'status_not_publishable' };
+  }
+  // AUDIT-10 A10-04: the engine withdraws the digest when the snapshot named by a terminal was not
+  // published (snapshot_publication "unavailable"). The command outcome stands; only the post-command
+  // tactical publication is skipped, and the command is never repeated to obtain a snapshot.
+  if (result.snapshot_publication === 'unavailable') {
+    return {
+      action: 'fail_closed',
+      reason: 'result_snapshot_unavailable',
+      snapshot_unavailable_reason: typeof result.snapshot_unavailable_reason === 'string'
+        ? result.snapshot_unavailable_reason
+        : null,
+    };
   }
   if (typeof result.snapshot_sha256 !== 'string' || !SNAPSHOT_SHA_PATTERN.test(result.snapshot_sha256)) {
     return { action: 'fail_closed', reason: 'missing_result_snapshot_sha256' };
@@ -144,7 +156,7 @@ async function tryPublishPostCommandTacticalState(input) {
       relayOptions.lastDropOutcomeBrief = dropBrief;
     }
   }
-  const relay = buildRelayPayload(tactical, publishedAt, null, relayOptions);
+  const relay = await buildObservedRelayPayload(tactical, publishedAt, null, relayOptions);
 
   if (dryRun) {
     markCommandRecord(journal, commandId, {

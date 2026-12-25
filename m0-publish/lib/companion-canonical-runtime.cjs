@@ -6,17 +6,8 @@ const path = require('node:path');
 
 const SCHEMA_VERSION = 1;
 
-/**
- * Single source of truth for deploy + launcher SHA-256 gate (`deploy-openxcom.ps1`,
- * `Start-CompanionOpenXcom.ps1`, `verify-deploy-hash-gate.cjs`). When promoting a new
- * verified isolated Win32 Release binary, set this to the lowercase SHA-256 of that
- * `openxcom.exe` and commit together with any doc updates — do not deploy a build whose
- * hash is not reflected here.
- *
- * Verified Win32 Release build:
- * HWP name ownership color and snapshot mismatch HUD; build-aar-test.
- */
-const VERIFIED_BUILD_SHA256 = 'df474772111eb807ada95a39efbaf52dc3093e06cdf71986301849477823b46a';
+// UFO-B03 release pin, 2026-12-25
+const VERIFIED_BUILD_SHA256 = '9f7bf746d27e7ce46b8691a2d433fba706f0d4d504683b4b330ac859cafb8cdd';
 
 const TERMINAL_RESULT_STATUSES = new Set(['REJECTED', 'COMPLETED', 'INTERRUPTED', 'FAILED']);
 

@@ -1,5 +1,8 @@
 'use strict';
 
+const { setTimeout: delay } = require('node:timers/promises');
+const { currentOperation, MIN_CALL_START_MS } = require('./github-transport.cjs');
+
 const fs = require('node:fs');
 const path = require('node:path');
 
@@ -64,6 +67,7 @@ function createRelayRateLimitGate(options = {}) {
   const closeSync = options.closeSync ?? fs.closeSync;
   const unlinkSync = options.unlinkSync ?? fs.unlinkSync;
   const lockTimeoutMs = options.lockTimeoutMs ?? 30_000;
+  let observedCooldownUntil = 0;
 
   function mergeLockPath() {
     return `${gatePath}.merge.lock`;
@@ -106,17 +110,41 @@ function createRelayRateLimitGate(options = {}) {
     try {
       return fn();
     } finally {
+      unlock(lockFd, lockPath);
+    }
+  }
+
+  function unlock(fd, lockPath) {
+    try { closeSync(fd); } catch { /* already closed */ }
+    try { unlinkSync(lockPath); } catch { /* already removed */ }
+  }
+
+  async function withMergeLockAsync(budget, fn, minimum = 0) {
+    if (!gatePath) return fn();
+    mkdirSync(path.dirname(gatePath), { recursive: true });
+    const lockPath = mergeLockPath();
+    const end = performance.now() + lockTimeoutMs;
+    let backoff = 2;
+    while (performance.now() < end) {
+      budget.assertCanStart(minimum);
+      let fd;
       try {
-        closeSync(lockFd);
-      } catch {
-        /* ignore */
+        fd = openSync(lockPath, 'wx');
+      } catch (error) {
+        if (error.code !== 'EEXIST') throw error;
+        await delay(Math.min(backoff, Math.max(0, budget.remaining() - minimum)), undefined, {
+          signal: budget.signal,
+        });
+        backoff = Math.min(backoff * 2, 50);
+        continue;
       }
       try {
-        unlinkSync(lockPath);
-      } catch {
-        /* ignore */
+        return fn();
+      } finally {
+        unlock(fd, lockPath);
       }
     }
+    throw Object.assign(new Error('GitHub rate-limit gate merge lock timeout.'), { code: 'GATE_LOCK_TIMEOUT' });
   }
 
   function readState() {
@@ -152,13 +180,8 @@ function createRelayRateLimitGate(options = {}) {
 
   function cooldownUntilMs(now = nowFn()) {
     const state = readState();
-    if (!state) {
-      return 0;
-    }
-    if (state.cooldown_until_ms <= now) {
-      return 0;
-    }
-    return state.cooldown_until_ms;
+    const until = Math.max(state?.cooldown_until_ms ?? 0, observedCooldownUntil);
+    return until > now ? until : 0;
   }
 
   function msUntilOpen(now = nowFn()) {
@@ -181,7 +204,7 @@ function createRelayRateLimitGate(options = {}) {
 
   function recordError(error, now = nowFn()) {
     const blob = `${error && error.stderr ? error.stderr : ''}\n${error && error.message ? error.message : ''}`;
-    if (error && error.code !== 'RATE_LIMIT' && !isRateLimitBlob(blob)) {
+    if (error?.code ? error.code !== 'RATE_LIMIT' : !isRateLimitBlob(blob)) {
       return 0;
     }
     const waitMs = parseCooldownMsFromGhBlob(blob, now);
@@ -212,6 +235,27 @@ function createRelayRateLimitGate(options = {}) {
     };
   }
 
+  function wrapGhApiExecAsync(ghApiExec) {
+    return async (method, apiPath, body) => {
+      const budget = currentOperation();
+      await withMergeLockAsync(budget, assertOpenOrThrow, MIN_CALL_START_MS);
+      try {
+        return await ghApiExec(method, apiPath, body);
+      } catch (error) {
+        if (error.code === 'RATE_LIMIT' && !error.cooldown_ms) {
+          const now = nowFn();
+          const response = `${error.stdout ?? ''}\n${error.stderr ?? ''}`;
+          const until = now + parseCooldownMsFromGhBlob(response, now);
+          observedCooldownUntil = Math.max(observedCooldownUntil, until);
+          await withMergeLockAsync(budget, () => {
+            writeState(Math.max(readState()?.cooldown_until_ms ?? 0, until), 'RATE_LIMIT');
+          });
+        }
+        throw error;
+      }
+    };
+  }
+
   return {
     gatePath,
     parseCooldownMsFromGhBlob,
@@ -222,6 +266,7 @@ function createRelayRateLimitGate(options = {}) {
     recordError,
     assertOpenOrThrow,
     wrapGhApiExec,
+    wrapGhApiExecAsync,
     mergeCooldownUntil,
     readState,
   };

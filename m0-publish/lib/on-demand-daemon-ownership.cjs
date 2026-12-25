@@ -143,12 +143,11 @@ function isEstablishedDaemonContender(snapshotPath, procPid, snapshotDir, deps =
 
 function discoverLiveDaemonForSnapshot(snapshotPath, deps = {}) {
   const { verifyDaemonProcessIdentityForPid } = require('./on-demand-daemon-health.cjs');
-  const { isProcessRunning } = processApi();
   const snapshotDir = path.dirname(canonicalSnapshotPath(snapshotPath));
   const matches = findAllDaemonsForSnapshot(snapshotPath, deps);
   const live = [];
   for (const proc of matches) {
-    if (!isProcessRunning(proc.pid, deps.platform)) {
+    if (!pidIsRunningForOwnership(proc.pid, deps)) {
       continue;
     }
     const identity = verifyDaemonProcessIdentityForPid(snapshotPath, proc.pid, deps);
@@ -312,6 +311,7 @@ function releaseOwnershipIfTokenMatches(snapshotDir, token, io = {}) {
 
 module.exports = {
   OWNERSHIP_FILENAME,
+  resolveOwnershipPath,
   canonicalSnapshotPath,
   snapshotPathMatchesCommandLine,
   findAllDaemonsForSnapshot,

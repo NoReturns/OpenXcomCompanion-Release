@@ -1,6 +1,7 @@
 'use strict';
 
 const fs = require('node:fs');
+const { randomUUID } = require('node:crypto');
 const path = require('node:path');
 
 const JOURNAL_VERSION = 1;
@@ -34,6 +35,41 @@ function persistCommandJournal(stateDir, journal, writeFileSync = fs.writeFileSy
   renameSync(tmp, dest);
 }
 
+async function persistCommandJournalDurably(stateDir, journal, io = fs.promises) {
+  const dest = journalPath(stateDir);
+  const tmp = `${dest}.${randomUUID()}.tmp`;
+  const content = `${JSON.stringify(journal)}\n`;
+  await io.mkdir(stateDir, { recursive: true });
+  let renamed = false;
+  try {
+    const file = await io.open(tmp, 'wx');
+    try {
+      await file.writeFile(content, 'utf8');
+      await file.sync();
+    } finally {
+      await file.close();
+    }
+    await io.rename(tmp, dest);
+    renamed = true;
+    const committed = await io.open(dest, 'r+');
+    try {
+      await committed.sync();
+    } finally {
+      await committed.close();
+    }
+    if (process.platform !== 'win32') {
+      const parent = await io.open(stateDir, 'r');
+      try {
+        await parent.sync();
+      } finally {
+        await parent.close();
+      }
+    }
+  } finally {
+    if (!renamed) await io.unlink(tmp).catch(() => {});
+  }
+}
+
 function getCommandRecord(journal, commandId) {
   return journal.records[commandId] ?? null;
 }
@@ -64,6 +100,7 @@ module.exports = {
   journalPath,
   loadCommandJournal,
   persistCommandJournal,
+  persistCommandJournalDurably,
   getCommandRecord,
   isTerminalRelayRecord,
   isRetiredRemoteRecord,

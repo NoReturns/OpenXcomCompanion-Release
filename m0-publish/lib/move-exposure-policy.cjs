@@ -77,6 +77,11 @@ const MOVE_EXPOSURE_POLICY_RULES = [
       'After terminal INTERRUPTED/FAILED MOVE: runMandatoryPostCommandPrelude, refresh binding when recovery requires it, replan from final_position, re-read hostile observations, and avoid blind re-publish of the same destination with stale binding.',
   },
   {
+    id: 'outcome_uncertain',
+    rule:
+      'After an outcome-uncertain terminal (INTERRUPTED with outcome_certainty "uncertain"): refresh the battlefield first; never assume the move did not happen, claim no position from the result, and never reissue the same destination under a new command_id against the same binding.',
+  },
+  {
     id: 'incomplete_not_event',
     rule:
       'movement_incomplete and no_progress are engine fallback categories — not confirmed battlefield events (not synonymous with hostile spotted or reaction fire).',

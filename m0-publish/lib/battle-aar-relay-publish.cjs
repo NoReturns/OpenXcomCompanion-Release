@@ -1,13 +1,17 @@
 'use strict';
 
+const { assertOperationCurrent } = require('./github-transport.cjs');
+
 const fs = require('node:fs');
 const path = require('node:path');
 const { writeJsonAtomic } = require('./local-atomic.cjs');
 const { sha256HexLower } = require('./briefing-snapshot.cjs');
+const { isGhAuthBypassAllowed } = require('./test-isolation-guard.cjs');
 const {
   checkGhAuthReadiness,
   createRelayPublisher,
   createRelayContentClient,
+  observedPublication,
 } = require('./github-relay.cjs');
 const {
   DEFAULT_BATTLE_AAR_PATH,
@@ -530,8 +534,8 @@ function ingestLocalBattleAar(ctx, io = {}) {
     : { ingested: false, reason: enqueueResult.reason, report_id: validation.reportId };
 }
 
-function remoteArchiveUnchanged(client, archivePath, contentSha256) {
-  const remote = client.readFile(archivePath, DEFAULT_BATTLE_AAR_MAX_BYTES);
+async function remoteArchiveUnchanged(client, archivePath, contentSha256) {
+  const remote = await client.readFile(archivePath, DEFAULT_BATTLE_AAR_MAX_BYTES);
   if (!remote || !remote.text) {
     return false;
   }
@@ -539,11 +543,21 @@ function remoteArchiveUnchanged(client, archivePath, contentSha256) {
   return remoteDigest === contentSha256;
 }
 
+/**
+ * Stage 4 D4: latest-AAR freshness. The durable AAR queue is drained in order by one
+ * daemon, so the first-observation sequence of report_id (registered when the entry is
+ * published) follows queue order. A report already superseded is never republished over a
+ * newer one; remote content naming a later-observed report is never overwritten.
+ */
+function battleAarPublication(publisher, reportId) {
+  return observedPublication(publisher?.deps?.ledger, 'battle_aar', reportId, (value) => value?.snapshot_id ?? null);
+}
+
 async function publishBattleAarEntry(ctx, entry, doc, io = {}) {
   if (ctx.dryRun) {
     return { ok: true, dryRun: true, report_id: entry.report_id };
   }
-  if (!ctx.bypassGhAuth && !checkGhAuthReadiness()) {
+  if (!isGhAuthBypassAllowed(ctx) && !await checkGhAuthReadiness(ctx.dispatcher)) {
     return { ok: false, code: 'AUTH_FAILED', message: 'GitHub CLI not authenticated.' };
   }
 
@@ -560,7 +574,7 @@ async function publishBattleAarEntry(ctx, entry, doc, io = {}) {
     return { ok: false, code: 'ARTIFACT_DIGEST_MISMATCH', message: 'Queued artifact does not match content_sha256.' };
   }
 
-  const publishedAt = new Date(ctx.now()).toISOString();
+  const publishedAt = new Date(entry.publish_started_at_ms ?? ctx.now()).toISOString();
   const compactDoc = projectBattleAarForRelay(doc);
   validateCompactBattleAar(compactDoc);
   const envelope = buildBattleAarRelayEnvelope(compactDoc, { publishedAt, contentSha256: artifactDigest });
@@ -576,13 +590,15 @@ async function publishBattleAarEntry(ctx, entry, doc, io = {}) {
 
   const archivePath = archiveRelPath(entry.campaign_id, entry.tactical_battle_id, entry.mission_statistics_id);
   try {
-    const archiveSkip = remoteArchiveUnchanged(contentClient, archivePath, publishDigest);
+    const archiveSkip = await remoteArchiveUnchanged(contentClient, archivePath, publishDigest);
     if (!archiveSkip) {
-      contentClient.publishFile(
+      await contentClient.publishFile(
         archivePath,
         serialized,
         `M1 battle AAR archive ${entry.report_id.slice(0, 12)} mission ${entry.mission_statistics_id}`,
         DEFAULT_BATTLE_AAR_MAX_BYTES,
+        // Per-battle archive path whose content is fixed by the queued artifact digest.
+        { overwriteUnidentified: true },
       );
     }
   } catch (error) {
@@ -598,6 +614,7 @@ async function publishBattleAarEntry(ctx, entry, doc, io = {}) {
       statePath: DEFAULT_BATTLE_AAR_PATH,
       maxBytes: DEFAULT_BATTLE_AAR_MAX_BYTES,
       commitMessagePrefix: 'M1 battle AAR',
+      publication: battleAarPublication(publisher, entry.report_id),
     });
     return {
       ok: true,
@@ -665,7 +682,12 @@ async function processBattleAarQueueOnce(ctx, io = {}) {
     return { processed: true, ok: false, code: error.code, report_id: entry.report_id };
   }
 
+  if (!Number.isFinite(entry.publish_started_at_ms)) {
+    entry.publish_started_at_ms = ctx.now();
+    saveQueue(paths.queuePath, queue, io);
+  }
   const outcome = await publishBattleAarEntry(ctx, entry, doc, io);
+  assertOperationCurrent();
   if (!outcome.ok) {
     entry.attempts += 1;
     entry.last_error = outcome.code || 'publish_failed';

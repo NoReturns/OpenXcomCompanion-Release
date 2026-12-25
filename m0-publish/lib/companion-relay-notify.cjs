@@ -15,7 +15,15 @@ const NOTIFICATION_CODES = Object.freeze({
   RELAY_DISCONNECTED: 'RELAY_DISCONNECTED',
   RELAY_RECONNECTED: 'RELAY_RECONNECTED',
   MANUAL_UPLOAD_REQUIRED: 'MANUAL_UPLOAD_REQUIRED',
+  // REMEDIATION-P0 Stage 4 (§6.6.5, §6.6.6): non-terminal slot block, and a verified engine
+  // receipt that arrived after Node published an uncertain or not-executed terminal.
+  COMMAND_RECOVERY_REQUIRED: 'COMMAND_RECOVERY_REQUIRED',
+  COMMAND_LATE_OUTCOME: 'COMMAND_LATE_OUTCOME',
+  // §6.4: an INTERRUPTED result with outcome_certainty "uncertain" (neither success nor failure).
+  COMMAND_OUTCOME_UNCERTAIN: 'COMMAND_OUTCOME_UNCERTAIN',
 });
+
+const { isOutcomeUncertain, OUTCOME_UNCERTAIN_REASON_CODE } = require('./outcome-certainty.cjs');
 
 const STRUCTURED_PREFIX = '@COMPANION_NOTIFY\t';
 
@@ -36,7 +44,7 @@ const {
 function pickCorrelation(fields = {}) {
   const out = {};
   for (const key of ['command_id', 'command_type', 'session_id', 'request_id', 'turn', 'state_version', 'reason_code',
-    'reject_code', 'remote_sha256', 'inbox_sha256', 'result_sha256', 'channel', 'message',
+    'reject_code', 'error_code', 'outcome_certainty', 'remote_sha256', 'inbox_sha256', 'result_sha256', 'channel', 'message',
     'move_outcome_class', 'move_tactical_success', 'may_chain_next_command',
     'movement_stop_reason', 'move_interruption_cause', 'requires_fresh_binding',
     'remaining_tu', 'commanded_destination', 'final_position',
@@ -89,6 +97,7 @@ function classifyEngineTerminal(status, publicReason, rejectCode) {
 function terminalRequiresObservedResult(code) {
   return code === NOTIFICATION_CODES.COMMAND_COMPLETED
     || code === NOTIFICATION_CODES.COMMAND_INTERRUPTED
+    || code === NOTIFICATION_CODES.COMMAND_OUTCOME_UNCERTAIN
     || code === NOTIFICATION_CODES.COMMAND_FAILED
     || code === NOTIFICATION_CODES.COMMAND_REJECTED
     || code === NOTIFICATION_CODES.COMMAND_STALE
@@ -126,7 +135,9 @@ function notificationFromLocalResult(result, inboxSha256, context = {}) {
     }
   }
   const reasonCode = publicReason || rejectCode || result.sidecar_reject_code;
-  const code = classifyEngineTerminal(result.status, reasonCode, reasonCode);
+  const code = isOutcomeUncertain(result)
+    ? NOTIFICATION_CODES.COMMAND_OUTCOME_UNCERTAIN
+    : classifyEngineTerminal(result.status, reasonCode, reasonCode);
   if (!code) {
     return null;
   }
@@ -138,6 +149,10 @@ function notificationFromLocalResult(result, inboxSha256, context = {}) {
     inbox_sha256: result.inbox_sha256 || inboxSha256,
     reason_code: typeof reasonCode === 'string' ? reasonCode : result.status,
   };
+  if (isOutcomeUncertain(result)) {
+    fields.reason_code = OUTCOME_UNCERTAIN_REASON_CODE;
+    fields.outcome_certainty = 'uncertain';
+  }
   if (result.command_type === 'MOVE') {
     const moveEnrichment = enrichMoveResultNotification(result, context.command ?? null);
     if (moveEnrichment) {

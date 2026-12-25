@@ -9,6 +9,7 @@ const {
   RELAY_CONTENT_PATHS,
   createRelayContentClient,
   checkGhAuthReadiness,
+  observedPublication,
 } = require('./github-relay.cjs');
 const {
   validateRulesReferenceDocument,
@@ -268,11 +269,14 @@ async function publishRulesReferenceOnce(options = {}) {
     + `campaign ${summary.campaignId.slice(0, 8)}`;
 
   try {
-    client.publishFile(
+    await client.publishFile(
       remotePath,
       envelope,
       commitMessage,
       DEFAULT_RULES_REFERENCE_MAX_BYTES,
+      // Stage 4 D4: ordered by first observation of the rules content revision.
+      observedPublication(client.deps?.ledger, 'rules_reference', summary.contentRevisionSha256,
+        (value) => value?.content_revision_sha256 ?? null),
     );
   } catch (error) {
     const failedMarker = {

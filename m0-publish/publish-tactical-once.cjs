@@ -16,6 +16,7 @@ const {
   checkGhAuthReadiness,
   createRelayPublisher,
 } = require('./lib/github-relay.cjs');
+const { createTransportDispatcher } = require('./lib/github-transport.cjs');
 const { TacticalWatcher } = require('./lib/tactical-watcher.cjs');
 const { BriefingWatcher } = require('./lib/briefing-watcher.cjs');
 const { startTacticalRelaySidecar } = require('./lib/tactical-relay-sidecar.cjs');
@@ -28,6 +29,7 @@ const { createGithubQuotaConsoleMonitor } = require('./lib/github-quota-console.
 const { removeCompanionGithubQuotaHudFile, resolveCompanionGithubQuotaHudPath } = require('./lib/github-quota-hud-file.cjs');
 const { sha256HexLower, readSnapshotByteBuffer } = require('./lib/briefing-snapshot.cjs');
 const { createNotifyEmitter } = require('./lib/companion-relay-notify.cjs');
+const { resolveOperationalStatePath } = require('./lib/test-isolation-guard.cjs');
 
 function resolveStructuredSidecarNotify(customNotify) {
   if (typeof customNotify === 'function') {
@@ -48,7 +50,7 @@ const DEFAULT_COMMAND_RELAY_LOCK = path.resolve(__dirname, '.command-relay-sidec
 
 function createSharedRateLimitGate(options = {}) {
   return createRelayRateLimitGate({
-    gatePath: resolveSharedRelayRateLimitGatePath(__dirname),
+    gatePath: resolveOperationalStatePath(resolveSharedRelayRateLimitGatePath(__dirname)),
     now: options.now,
   });
 }
@@ -150,10 +152,11 @@ function parseArgs(argv) {
   }
 
   if (stateDir === null) {
+    // AUD-027 item 2: production defaults resolve to COMPANION_STATE_ROOT under test isolation.
     if (commandRelayWatch) {
-      stateDir = DEFAULT_COMMAND_RELAY_STATE_DIR;
+      stateDir = resolveOperationalStatePath(DEFAULT_COMMAND_RELAY_STATE_DIR);
     } else {
-      stateDir = DEFAULT_BRIEFING_STATE_DIR;
+      stateDir = resolveOperationalStatePath(DEFAULT_BRIEFING_STATE_DIR);
     }
   }
 
@@ -189,7 +192,7 @@ async function runWatch({ dryRun, inputPath }) {
     hudPath,
     snapshotPathEnv: inputPath,
   });
-  const publisherWithTelemetry = createRelayPublisher({ quotaTelemetryStore });
+  const publisherWithTelemetry = createRelayPublisher({ quotaTelemetryStore, dispatcher: createTransportDispatcher() });
   const controller = new AbortController();
   process.on('SIGINT', () => controller.abort());
   process.on('SIGTERM', () => controller.abort());
@@ -227,7 +230,7 @@ async function runBriefingWatch({ dryRun, inputPath, requestPath, stateDir }) {
     hudPath,
     snapshotPathEnv: inputPath,
   });
-  const publisher = createRelayPublisher({ rateLimitGate, quotaTelemetryStore });
+  const publisher = createRelayPublisher({ rateLimitGate, quotaTelemetryStore, dispatcher: createTransportDispatcher() });
   const controller = new AbortController();
   process.on('SIGINT', () => controller.abort());
   process.on('SIGTERM', () => controller.abort());
@@ -314,7 +317,7 @@ async function runCommandRelayWatch({ dryRun, inputPath, stateDir }) {
   let sidecarLock;
   try {
     sidecarLock = acquireCommandRelaySidecarLock({
-      lockPath: DEFAULT_COMMAND_RELAY_LOCK,
+      lockPath: resolveOperationalStatePath(DEFAULT_COMMAND_RELAY_LOCK),
       snapshotPath: inputPath,
     });
   } catch (error) {
@@ -365,6 +368,9 @@ async function main() {
   runOnce(args);
 }
 
+// Run only as a script. Requiring this module (tests import parseArgs) must not
+// start the CLI: it used to run runOnce() inside the requiring process, against
+// the default ../../local/m0 snapshot, and set process.exitCode.
 if (require.main === module) {
   main().catch((error) => {
     console.error(error.message || String(error));

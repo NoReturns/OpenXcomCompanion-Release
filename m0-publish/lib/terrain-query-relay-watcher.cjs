@@ -1,5 +1,7 @@
 'use strict';
 
+const { assertOperationCurrent, runWatchPoll, stopWatchPoll } = require('./github-transport.cjs');
+
 const fs = require('node:fs');
 const path = require('node:path');
 const YAML = require('yaml');
@@ -60,6 +62,7 @@ class TerrainQueryRelayWatcher {
   }
 
   persistJournal(journal) {
+    assertOperationCurrent();
     persistQueryJournal(this.stateDir, journal, this.writeFileSync, this.renameSync);
   }
 
@@ -184,7 +187,11 @@ class TerrainQueryRelayWatcher {
       if (!this.running) {
         return;
       }
-      await this._pollOnce();
+      try {
+        await runWatchPoll(this, () => this._pollOnce());
+      } catch (error) {
+        this.log(`Terrain query poll failed: ${error.message || String(error)}`);
+      }
       if (this.githubQuotaMonitor && typeof this.githubQuotaMonitor.tick === 'function') {
         this.githubQuotaMonitor.tick();
       }
@@ -197,6 +204,7 @@ class TerrainQueryRelayWatcher {
 
   stop() {
     this.running = false;
+    stopWatchPoll(this);
     if (this._timer) {
       clearTimeout(this._timer);
       this._timer = null;
