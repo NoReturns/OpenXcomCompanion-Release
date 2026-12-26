@@ -38,9 +38,16 @@ Live play needs an assistant that can, during one conversation:
 
 Uploading files into a chat, pasting text, or an assistant that only writes code for you to run is not enough for live play.
 
-**Tested so far:** ChatGPT with its GitHub connection, limited to the relay repository, has played live battles with this project. Whether your account offers a GitHub connection that can create files depends on OpenAI's current product, plan and settings. We cannot tell you which plans include it.
+**Do I need a paid plan?** GitHub Free is enough. You may need a paid AI plan for read/write access to a private repository. Before upgrading, check that the plan and chat mode you intend to use can create files in your relay. A GitHub connection that only reads files won't let your assistant send orders.
 
-**Not yet verified:** other assistants, including Claude, Gemini and Copilot. If one passes the capability test below, it may work. Reports are welcome.
+**Tested in live play**
+
+- **ChatGPT** played live battles with GitHub access limited to the private relay.
+- **Claude** started in a fresh web chat with just the public project link. It passed all four relay checks and helped win a UFO-B03 ground assault on turn 2 with no losses. The player spotted a Sectoid and Claude fired a guided blaster bomb. Of 12 orders, 11 completed and the game correctly rejected one with `NO_LINE_OF_FIRE`.
+
+In that test, Claude used `git push` to send orders because it couldn't create files through GitHub's Contents API. It checked for an empty inbox before sending orders. Both attempts to overwrite an existing file during the relay test were refused.
+
+**Still unverified** — Gemini, Copilot and other assistants. Reports are welcome.
 
 **Test before you install.** [RELAY-SETUP.md](RELAY-SETUP.md) sections R1 and R2 take about ten minutes: create your private relay from the [relay template](https://github.com/NoReturns/OpenXcom-Companion-Relay-Template), connect your assistant, and run a four-step read, create, refuse-to-overwrite and re-read test. If your assistant fails, you have lost nothing but that time.
 
